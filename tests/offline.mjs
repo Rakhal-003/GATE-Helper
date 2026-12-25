@@ -121,3 +121,26 @@ test('GH-005 first acquisition is silent, replacement offers a manual reload',as
  nodes['reload-update'].onclick()
  assert.equal(reloads,1)
 })
+
+test('P2 warm shell and scripts use the installed release without a network request',async()=>{
+ let network=0,release,install
+ const installed=new Set()
+ const cache={
+  addAll:async entries=>entries.forEach(r=>installed.add(r.url)),
+  match:async r=>installed.has(r.url.split('#')[0])?new Response('installed release'):undefined
+ }
+ const events=loadWorker({open:async name=>{
+  if(!release)release=name
+  assert.equal(name,release)
+  return cache
+ }},async()=>{network++;return new Response('incomplete next release')})
+ events.install({waitUntil:p=>install=p})
+ await install
+ for(const path of ['/','/#studio','/index.html','/js/app.js','/css/app.css','/js/c-worker.mjs']){
+  let reply,lifetime
+  events.fetch({request:new Request('http://localhost'+path),respondWith:p=>reply=p,waitUntil:p=>lifetime=p})
+  assert.equal(await (await reply).text(),'installed release')
+  await lifetime
+ }
+ assert.equal(network,0)
+})

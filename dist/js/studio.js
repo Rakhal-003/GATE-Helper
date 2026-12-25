@@ -1,6 +1,10 @@
+function writeStudioValue(key,value,warning){
+ try{localStorage.setItem(key,value);return true}
+ catch{if(warning)GD.toast(warning);return false}
+}
 window.openLesson=function(term){
  const lesson=lessons.find(l=>(l.id+' '+l.title).toLowerCase().includes(term.toLowerCase()))
- if(lesson)localStorage.setItem('gd.lesson',lesson.id)
+ if(lesson)writeStudioValue('gd.lesson',lesson.id,'Could not save the lesson selection.')
  GD.navigate('studio')
 }
 window.studio=function(main){
@@ -24,6 +28,7 @@ print(total)`}
 main.innerHTML=`<div class="page-head"><div><h1>Coding Studio</h1><p>Follow the numbered path or choose any lesson. Run uses your input. Check all tests the saved examples without changing your input.</p></div><select id="lesson" aria-label="Algorithm"></select></div>
 <div id="labProgress"></div><section class="guide card"></section>
 <div class="coding"><section class="card"><div class="tools"><select aria-label="Language"><option>C</option><option>Python</option></select><button class="btn" id="sample">Reset</button><button class="btn" id="download">Save file</button><button class="btn" id="run">▶ Run</button><button class="btn" id="checkAll">Check all</button></div>
+<div id="saveWarning" role="status"></div>
 <div class="sourceBox"><div id="numbers" aria-hidden="true"></div><textarea wrap="off" aria-describedby="editorKeys" spellcheck="false" autocapitalize="off" aria-label="Source code" id="src"></textarea></div><small id="editorKeys">Tab indents · Shift+Tab outdents · Esc then Tab leaves the editor</small>
 <label>Standard input<textarea rows="2" id="stdin"></textarea></label><small id="help"></small></section>
 <div><section class="card"><h2>Console</h2><p id="check" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><pre aria-live="polite" id="consoleOut"></pre><button class="btn" id="retryPython" hidden>Retry</button></section>
@@ -59,12 +64,23 @@ for(const [i,l] of lessons.entries()){
 }
 $('#labProgress').innerHTML='<progress max="'+lessons.length+'" value="'+count+'" aria-label="Lessons with all cases matched"></progress> '+lang.value+' · '+count+' of '+lessons.length+' lessons checked successfully · Recommended order from 1 to '+lessons.length
 }
+const saveWarning=$('#saveWarning')
+let codeUnsaved=false,inputUnsaved=false
+function showSaveWarning(){
+ const message=[
+   codeUnsaved?'Code not saved. Use Save file before leaving.':'',
+   inputUnsaved?'Standard input not saved. Copy it separately before leaving.':''
+ ].filter(Boolean).join(' ')
+ if(saveWarning.textContent!==message)saveWarning.textContent=message
+}
 function load(){
+codeUnsaved=inputUnsaved=false
+showSaveWarning()
 progress()
 clear()
 lesson=lessons.find(l=>l.id===picker.value)
-localStorage.setItem('gd.lesson',picker.value)
-localStorage.setItem('gd.language',lang.value)
+writeStudioValue('gd.lesson',picker.value,'Could not save the lesson selection.')
+writeStudioValue('gd.language',lang.value,'Could not save the language selection.')
 key='gd.code.'+lang.value+(lesson?'.'+lesson.id:'')
 src.value=localStorage.getItem(key)??(lesson||examples)[lang.value]
 numberLines()
@@ -96,8 +112,8 @@ const a=document.createElement('a')
 a.href=URL.createObjectURL(new Blob([lang.value==='C'?'#ifndef TRACE\n#define TRACE(x) ((void)0)\n#define ARRAY(a,n) ((void)0)\n#endif\n':'',src.value],{type:'text/plain'}))
 a.download=picker.value+(lang.value==='C'?'.c':'.py');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
-src.oninput=()=>{clear();numberLines();localStorage.setItem(key,src.value)}
-$('#stdin').oninput=()=>{clear();localStorage.setItem(key+'.input',$('#stdin').value)}
+src.oninput=()=>{clear();numberLines();codeUnsaved=!writeStudioValue(key,src.value);showSaveWarning()}
+$('#stdin').oninput=()=>{clear();inputUnsaved=!writeStudioValue(key+'.input',$('#stdin').value);showSaveWarning()}
 $('#sample').onclick=()=>{if(confirm('Restore the example code and input?')){localStorage.removeItem(key);localStorage.removeItem(key+'.input');load()}}
 function show(i){
 i=Math.max(0,Math.min(i,frames.length-1));slider.value=i
@@ -176,7 +192,7 @@ function execute(all){
          else if(i+1<tests.length){start(i+1);return}
          else{
            status.textContent='✓ All '+tests.length+' cases matched. Showing the last case for input '+JSON.stringify(test.input)
-           localStorage.setItem(checkedKey(lesson),'1')
+           writeStudioValue(checkedKey(lesson),'1','Tests passed, but lesson progress could not be saved.')
            progress()
            GD.recordActivity()
          }

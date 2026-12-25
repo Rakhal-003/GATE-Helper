@@ -5,8 +5,8 @@ import {readFileSync} from 'node:fs'
 import vm from 'node:vm'
 const load=f=>readFileSync(new URL('../dist/'+f,import.meta.url),'utf8')
 const KEY='gate-devudu-v1'
-function boot(state){
- const data=new Map(),nodes=new Map()
+function boot(state,data=new Map()){
+ const nodes=new Map()
  if(state)data.set(KEY,JSON.stringify(state))
  function el(id){
   if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',dataset:{},classList:{add(){},remove(){},toggle(){}},
@@ -131,4 +131,57 @@ test('GH-001 malformed schedules still fail without changing stored data',()=>{
   assert.deepEqual(Array.from(data),prior)
   assert.equal(gd.state.scratch,'original')
  }
+})
+
+test('P1 alternating tabs retain independent notes and progress even before storage events',()=>{
+ const {gd:a,data,api,ctx}=boot()
+ const other=boot(null,data),b=other.gd
+ const questions=Array.from({length:65},(_,i)=>'q'+i)
+ ctx.QUESTIONS=other.ctx.QUESTIONS=questions.map(id=>({id}))
+ const draft={id:'active',track:'CS',questions,index:0,answers:{},reviews:{},visited:{},
+  seconds:{},deadline:Date.now()+60000,startedAt:Date.now(),activeSince:null}
+ a.state.mockDraft=draft
+ a.state.notes.first='A'
+ a.state.progress.first={status:'learning'}
+ assert.ok(a.save())
+ b.state.notes.second='B'
+ b.state.progress.second={status:'mastered'}
+ assert.ok(b.save())
+ let saved=JSON.parse(data.get(KEY))
+ assert.deepEqual(saved.notes,{first:'A',second:'B'})
+ assert.equal(saved.progress.first.status,'learning')
+ assert.equal(saved.progress.second.status,'mastered')
+ assert.equal(saved.mockDraft.id,'active')
+ const backup=api.makeBackup(false)
+ assert.deepEqual({...backup.study.notes},{first:'A',second:'B'})
+ assert.equal(backup.study.mockDraft,null)
+ assert.equal(a.state.mockDraft,draft)
+ draft.answers.q0=2
+ a.state.notes.first='A2'
+ a.save()
+ assert.equal(a.state.mockDraft,draft)
+ b.state.theme='dark'
+ b.save()
+ saved=JSON.parse(data.get(KEY))
+ assert.deepEqual(saved.notes,{first:'A2',second:'B'})
+ assert.equal(saved.mockDraft.answers.q0,2)
+})
+
+test('P1 stale tab cannot resurrect deleted or replaced records on an unrelated save',()=>{
+ const {gd:a,data,api}=boot({version:1,notes:{first:'A',second:'B'}})
+ const {gd:b}=boot(null,data)
+ delete a.state.notes.first
+ a.save()
+ b.state.scratch='later'
+ b.save()
+ assert.deepEqual(JSON.parse(data.get(KEY)).notes,{second:'B'})
+ const {candidate,entries}=api.readBackup({version:1,progress:{},bookmarks:[],history:[],notes:{third:'C'}})
+ api.restoreBackup(candidate,entries)
+ b.state.progress.second={status:'mastered'}
+ b.save()
+ a.state.notes.fourth='D'
+ a.save()
+ const saved=JSON.parse(data.get(KEY))
+ assert.deepEqual(saved.notes,{third:'C',fourth:'D'})
+ assert.equal(saved.progress.second.status,'mastered')
 })

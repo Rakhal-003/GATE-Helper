@@ -59,7 +59,42 @@ function validQuestion(q){if(!obj(q)||typeof q.id!=='string'||typeof q.prompt!==
 let state=defaults(),storageProblem='';
 try{const raw=localStorage.getItem(KEY);if(raw)state=normalize(JSON.parse(raw))}catch(e){storageProblem='Stored data could not be read. A fresh temporary workspace is open.'}
 const originalQuestions=array(window.QUESTIONS).slice();function loadQuestions(){const ids=new Set(originalQuestions.map(q=>q.id));window.QUESTIONS=originalQuestions.concat(state.customQuestions.filter(q=>!ids.has(q.id)&&ids.add(q.id)))}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast('Unable to save. Export a backup before leaving.');return false}}
+// Compare with this tab's last successful snapshot. Read storage at save time
+// because the other tab's storage event may still be queued. Never replace
+// live editor or exam objects with another tab's references.
+let baseline=JSON.stringify(state)
+function mergedStudy(){
+ const raw=localStorage.getItem(KEY)
+ if(raw===baseline||storageProblem)return state
+ const before=JSON.parse(baseline)
+ const latest=raw?normalize(JSON.parse(raw)):defaults()
+ const result={...state}
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+ for(const key of Object.keys(defaults())){
+  if(['notes','progress','updates','activity','roadmaps'].includes(key)){
+   const map={...state[key]}, remote=latest[key]
+   for(const id of new Set([...Object.keys(before[key]),...Object.keys(remote)])){
+    if(badkey(id)||!same(state[key][id],before[key][id]))continue
+    if(Object.hasOwn(remote,id))map[id]=remote[id]
+    else delete map[id]
+   }
+   result[key]=map
+  }else if(same(state[key],before[key])){
+   result[key]=latest[key]
+  }
+ }
+ return result
+}
+function save(replace=false){
+ try{
+  const local=JSON.stringify(state)
+  const merged=replace===true?state:mergedStudy()
+  localStorage.setItem(KEY,merged===state?local:JSON.stringify(merged))
+  baseline=local
+  storageProblem=''
+  return true
+ }catch(e){toast('Unable to save. Export a backup before leaving.');return false}
+}
 function toast(msg){
  const el=document.getElementById('toast'),message=document.getElementById('toast-message')
  if(!el||!message)return
@@ -156,7 +191,9 @@ function download(data,name){const a=document.createElement('a');a.href=URL.crea
 // Keep the local schema at v1. The v2 export envelope can carry opt-in Studio files.
 const studioKey=/^gd\.(?:code\.(?:C|Python)(?:\.[\w-]+)?(?:\.input)?|checked\.v1\.(?:C|Python)\.[\w-]+)$/
 function makeBackup(includeStudio){
- const backup={version:2,app:'gate-devudu',study:{...state,mockDraft:null}}
+ let study=state
+ try{study=mergedStudy()}catch{} // Export local edits even when storage is inaccessible.
+ const backup={version:2,app:'gate-devudu',study:{...study,mockDraft:null}}
  if(includeStudio){
   backup.studio={}
   for(let i=0;i<localStorage.length;i++){
@@ -227,6 +264,8 @@ function restoreBackup(candidate,entries){
  }
  Object.keys(state).forEach(k=>delete state[k])
  Object.assign(state,candidate)
+ baseline=JSON.stringify(state)
+ storageProblem=''
  loadQuestions()
 }
 function previewBackup(main,raw,out){
@@ -260,7 +299,7 @@ main.querySelector('#import').onchange=async e=>{
  }catch(err){if(file===picker.files[0])out.textContent='Import rejected: '+err.message}
 };
 main.querySelector('#questions-import').onchange=async e=>{const file=e.target.files[0],out=main.querySelector('#question-status');if(!file)return;try{if(file.size>5*1024*1024)throw Error('Question file exceeds 5 MB.');const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.length||!data.every(validQuestion))throw Error('Invalid question schema. Use the example template.');const known=new Set(window.QUESTIONS.map(q=>q.id));let added=0;for(const q of data)if(!known.has(q.id)){state.customQuestions.push({...q,source:'User-imported'});known.add(q.id);added++}loadQuestions();save();out.textContent=added+' new questions imported. '+(data.length-added)+' duplicates skipped.'}catch(err){out.textContent=err.message}};
-main.querySelector('#reset').onclick=()=>{if(confirm('Delete all local learning records? Export a backup first.')){Object.assign(state,defaults());loadQuestions();save();applyTheme();updateStreak();settings(main);toast('Workspace reset.')}};
+main.querySelector('#reset').onclick=()=>{if(confirm('Delete all local learning records? Export a backup first.')){Object.assign(state,defaults());loadQuestions();save(true);applyTheme();updateStreak();settings(main);toast('Workspace reset.')}};
 }
 const nav=document.getElementById('nav');nav.innerHTML=pages.map(([id,title,icon])=>'<button class="nav-btn" data-page="'+id+'"><span aria-hidden="true">'+icon+'</span>'+title+'</button>').join('');
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>navigate(b.dataset.page));

@@ -178,3 +178,39 @@ for (const [label,answer,tolerance,response,expected] of [
       [expected,points,points,Number(expected)])
   })
 }
+
+test('P3 Studio keeps unsaved code and stdin visible and warns until both writes recover',()=>{
+ const {ctx,data,el}=boot()
+ const main=el('studio'),field=s=>main.querySelector(s)
+ ctx.lessons=[{id:'sum',steps:['start','end'],tests:[],C:'initial',Python:'pass'}]
+ ctx.Option=class{}
+ ctx.clearInterval=()=>{}
+ Object.assign(field('#lesson'),{options:[],add(o){this.options.push(o)}})
+ field('fieldset').querySelectorAll=()=>[{}, {}, {}]
+ main.querySelectorAll=()=>[{}, {}]
+ field('#variables').replaceChildren=()=>{}
+ field('#src').style={removeProperty(){}}
+ vm.runInContext(load('js/studio.js'),ctx)
+ ctx.studio(main)
+ const key='gd.code.C.sum',code=field('#src'),input=field('#stdin'),warning=field('#saveWarning')
+ const write=ctx.localStorage.setItem
+ code.value='previous'
+ code.oninput()
+ ctx.localStorage.setItem=()=>{throw new DOMException('full','QuotaExceededError')}
+ code.value='new code'
+ code.oninput()
+ assert.equal(data.get(key),'previous')
+ assert.equal(code.value,'new code')
+ assert.match(warning.textContent,/Save file/)
+ input.value='12'
+ input.oninput()
+ assert.equal(input.value,'12')
+ assert.match(warning.textContent,/input/i)
+ ctx.localStorage.setItem=write
+ code.oninput()
+ assert.equal(data.get(key),'new code')
+ assert.match(warning.textContent,/input/i)
+ input.oninput()
+ assert.equal(data.get(key+'.input'),'12')
+ assert.equal(warning.textContent,'')
+})
