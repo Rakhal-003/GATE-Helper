@@ -1,0 +1,13 @@
+Historical material. Use the root README.md for current v4 instructions.
+
+# Learning modules
+- `dist/js/study.js` exports `window.renderSyllabus(container)`, `window.renderLibrary(container)`, and utility functions on `GDStudy`.
+- The Knowledge Atlas supports paper and text filters, bookmarks, a zoomable SVG concept map, and subject navigation through clickable SVG nodes. Shared topic membership derives from canonical shared keys actually present in both paper families. Prerequisite links are suggested study order, not official eligibility requirements.
+- Subject practice links open the corresponding question bank filter. Topic practice links prioritize a question’s canonical syllabus topic ID, then use an exact label/ID match for imported items. If a canonical topic has multiple question-bank labels, the first matched label is selected. Unmatched topics explicitly fall back to the subject.
+- The library reads the complete audited syllabus dataset and exposes concise subject notes, topic explanations, topic-level status and confidence, revision dates, personal subject/topic scratchpads, bookmarks, source links, and editable future syllabus comparison notes. Shared progress is stored once under topic.sharedKey. Subject-specific content is preserved using its own topic ID.
+- Revision on demand schedules intervals of 1, 3, 7, 14, 30 and 60 days, with a local-calendar date string. Topic status explicitly supports Not started, Learning, Practiced, Needs revision, and Mastered. Marking Needs revision schedules today. After marking revised, status becomes Practiced unless already Mastered. Subject metrics count practiced or mastered topics; no simulated activity is generated.
+- Notes and future updates are separate from official syllabus data. Inputs are escaped when rendered. Source links render only HTTPS URLs. Subject/topic bookmarks use string IDs prefixed `subject:` or `topic:`.
+- SVG diagrams are vector diagrams with descriptive labels and accompanying relationship text. The library offers a print control which expands topic contents and hides interface widgets while printing.
+- The app-specific CSS uses both theme token sets and wraps content for mobile. The graph preserves readability by allowing scrolling and zoom rather than shrinking labels beyond usefulness.
+- Validation: `node --check dist/js/study.js`. Browser integration and cross-theme testing require full app + data and are to be performed by the integration coordinator.
+- Scope: diagrams in this module depict data-driven concept dependencies; specialized interactive algorithm simulations live in the separately developed Visual Lab. Revision notes are starter content, not a replacement for complete textbooks. Print behavior depends on browser support.

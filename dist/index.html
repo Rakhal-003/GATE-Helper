@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><meta name="description" content="GATE Helper — your personal CS and DA study workspace.">
+<title>GATE Helper | Personal study workspace</title>
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<script>try{let s=JSON.parse(localStorage.getItem('gate-devudu-v1')||'{}');if(s.theme==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="./css/app.css">
+<link rel="stylesheet" href="./css/study.css">
+<link rel="stylesheet" href="./css/visuals.css">
+<link rel="stylesheet" href="./css/assessment.css">
+</head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app-shell" id="shell">
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+<button class="brand" type="button" data-page="dashboard"><img src="./assets/logo.svg" alt="" width="42" height="42"><span>GATE <b>Helper</b><small>Personal study workspace</small></span></button>
+<div class="side-label">WORKSPACE</div>
+<nav id="nav"></nav>
+<div class="sidebar-bottom"><div class="sidebar-note"><span>☀</span><div><strong>Little steps, big goals.</strong><small>CS + DA · 2028–2030</small></div></div><button class="nav-btn" data-page="settings"><span aria-hidden="true">⚙</span> Settings & backup</button></div>
+</aside>
+<div class="workspace">
+<header class="topbar">
+<button class="menu-toggle icon-btn" id="menu" aria-label="Open navigation">☰</button>
+<div class="top-title" id="top-title">Study Hub</div>
+<div class="search-wrap"><button id="search-open" class="search-trigger" aria-label="Search topics, questions and notes"><span>⌕</span><span>Search anything…</span><kbd>Ctrl K</kbd></button></div>
+<div class="header-actions"><span class="streak" id="streak" title="Daily activity streak">☀ 0 days</span><button class="icon-btn theme-btn" id="theme" aria-label="Switch to dark theme">☾</button></div>
+</header>
+<main id="main" class="main-content" tabindex="-1"></main>
+</div>
+</div>
+<dialog id="command" class="dialog"><div class="dialog-head"><h2>Find your next concept</h2><button class="icon-btn" id="search-close" aria-label="Close search">×</button></div><input id="command-input" placeholder="Search topics, subjects, resources or questions" aria-label="Search workspace" autocomplete="off"><div id="search-results"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <div id="toast-message"></div>
+  <div id="update-ready" hidden>Update ready. <button type="button" id="reload-update" class="btn primary">Reload</button></div>
+</div>
+<script src="./data/syllabus.js"></script><script src="./data/questions.js"></script><script src="./data/resources.js"></script>
+<script src="./js/study.js"></script><script src="./js/assessment.js"></script><script src="./js/visuals.js"></script><script src="./js/resources.js"></script><script src="./data/lessons.js"></script><script src="./data/extra-lessons.js"></script><script src="./js/studio.js"></script><script src="./js/app.js"></script>
+</body></html>

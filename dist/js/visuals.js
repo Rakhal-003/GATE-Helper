@@ -1,0 +1,193 @@
+/* GATE Helper: local, deterministic visual learning laboratory. */
+(function(){
+'use strict';
+const esc = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(v,min,max,msg)=>{const n=Number(v);if(String(v).trim()===''||!Number.isFinite(n)||n<min||n>max)throw Error(msg);return n};
+const integer=(v,min,max,msg)=>{const n=num(v,min,max,msg);if(!Number.isInteger(n))throw Error(msg);return n};
+const copy=a=>JSON.parse(JSON.stringify(a));
+const color=['var(--orange)','var(--yellow)','var(--blue)','var(--green)','var(--red)','color-mix(in srgb,var(--blue) 42%, var(--green))','color-mix(in srgb,var(--orange) 50%, var(--red))'];
+const fmt=(n,d=2)=>Number(n.toFixed(d)).toString();
+function sortSteps(values,method){
+ let a=values.slice(),steps=[],comp=0,swaps=0,sorted=[];
+ const snap=(message,active=[],stage='compare')=>steps.push({a:[...a],message,active,stage,sorted:[...sorted],comp,swaps});
+ snap('Start with the unsorted array.',[],'start');
+ if(method==='bubble'){
+  for(let end=a.length-1;end>0;end--){let changed=false;for(let j=0;j<end;j++){comp++;snap('Compare '+a[j]+' and '+a[j+1]+'.',[j,j+1]);if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];swaps++;changed=true;snap('Swap adjacent values that are out of order.',[j,j+1],'swap')}}
+   sorted.push(end);snap('The largest remaining value is in its final position.',[end],'settled');if(!changed)break}
+ }else if(method==='selection'){
+  for(let i=0;i<a.length-1;i++){let k=i;for(let j=i+1;j<a.length;j++){comp++;snap('Compare candidate minimum '+a[k]+' with '+a[j]+'.',[k,j]);if(a[j]<a[k]){k=j;snap('A smaller minimum candidate is found.',[k],'settled')}}if(k!==i){[a[i],a[k]]=[a[k],a[i]];swaps++;snap('Place the smallest remaining element at index '+i+'.',[i,k],'swap')}sorted.push(i);snap('This position is final.',[i],'settled')}
+ }else {
+  for(let i=1;i<a.length;i++){let j=i;while(j>0){comp++;snap('Check whether '+a[j]+' belongs before '+a[j-1]+'.',[j-1,j]);if(a[j-1]<=a[j])break;[a[j],a[j-1]]=[a[j-1],a[j]];swaps++;snap('Move the element left into sorted prefix.',[j-1,j],'swap');j--}snap('The first '+(i+1)+' elements form a sorted prefix.',Array.from({length:i+1},(_,x)=>x),'settled')}
+ }
+ sorted=a.map((_,i)=>i);snap('Finished: the array is sorted in ascending order.',[],'done');return steps
+}
+function graphSteps(edgeText,start,mode){
+ let edges=edgeText.split(',').map(s=>s.trim().match(/^([A-Z0-9])-([A-Z0-9])$/i)).filter(Boolean).map(m=>[m[1].toUpperCase(),m[2].toUpperCase()]);
+ if(edges.length!==edgeText.split(',').length||edges.length<1||edges.length>18)throw Error('Enter 1–18 edges in A-B, B-C format (single letters or digits).');
+ if(edges.some(([a,b])=>a===b))throw Error('Use distinct endpoints; self-loops are not included in this demonstration.');
+ let nodes=[...new Set(edges.flat())].sort();if(nodes.length>9)throw Error('Use at most nine vertices.');start=start.trim().toUpperCase();if(!nodes.includes(start))throw Error('Choose a start vertex in the graph.');
+ let adj=Object.fromEntries(nodes.map(n=>[n,[]]));edges.forEach(([a,b])=>{if(!adj[a].includes(b)){adj[a].push(b);adj[b].push(a)}});Object.values(adj).forEach(x=>x.sort());
+ let discovered=new Set([start]),visited=[],steps=[],frontier=[start],tree=[];
+ const snap=(message,active=null)=>steps.push({message,nodes,edges,mode,active,discovered:[...discovered],visited:[...visited],frontier:[...frontier],tree:copy(tree)});
+ snap('Discover the source '+start+'.',start);
+ if(mode==='bfs'){while(frontier.length){let u=frontier.shift();visited.push(u);snap('Dequeue and visit '+u+'.',u);for(let v of adj[u])if(!discovered.has(v)){discovered.add(v);frontier.push(v);tree.push([u,v]);snap('Discover '+v+' from '+u+' and enqueue it.',v)}}}
+ else {function dfs(u){visited.push(u);snap('Visit '+u+'; explore its unvisited neighbors.',u);for(let v of adj[u])if(!discovered.has(v)){discovered.add(v);tree.push([u,v]);frontier.push(v);snap('Push '+v+' onto the recursion stack.',v);dfs(v)}frontier.pop();snap('Backtrack from '+u+'.',u)}dfs(start)}
+ snap(visited.length===nodes.length?'All vertices reached from '+start+'.':'Traversal complete; disconnected vertices remain unvisited.');return steps
+}
+function scheduleSteps(processText,algo,quantum){
+ let ps=processText.split(',').map((s,i)=>{let p=s.trim().match(/^(\d+):(\d+)$/);if(!p)throw Error('Use arrival:burst pairs, e.g. 0:5,1:3,2:2.');return{id:'P'+(i+1),arrival:integer(p[1],0,15,'Arrival must be 0–15.'),burst:integer(p[2],1,15,'Burst must be 1–15.'),remain:Number(p[2]),finish:null,first:null}});
+ if(!ps.length||ps.length>7)throw Error('Enter one to seven processes.');
+ let t=0,current=null,slice=0,queue=[],added=new Set(),timeline=[],steps=[];
+ const snap=(message)=>steps.push({message,t,ps:copy(ps),current:current?.id||null,queue:queue.map(p=>p.id),timeline:[...timeline],algo,quantum});
+ const add=()=>ps.filter(p=>p.arrival<=t&&!added.has(p.id)).sort((a,b)=>a.arrival-b.arrival||a.id.localeCompare(b.id)).forEach(p=>{queue.push(p);added.add(p.id)});
+ add();snap('Processes that have arrived enter the ready queue.');
+ while(ps.some(p=>p.remain>0)){
+  add();
+  if(algo==='srtf'){
+   if(current&&current.remain>0){queue.push(current);current=null}
+   queue.sort((a,b)=>a.remain-b.remain||a.arrival-b.arrival||a.id.localeCompare(b.id));current=queue.shift()||null
+  }else if(!current){if(algo==='sjf')queue.sort((a,b)=>a.burst-b.burst||a.arrival-b.arrival||a.id.localeCompare(b.id));current=queue.shift()||null;slice=0}
+  if(!current){timeline.push('idle');t++;add();snap('CPU idle; no process is ready.');continue}
+  let p=current;if(p.first===null)p.first=t;timeline.push(p.id);p.remain--;t++;slice++;add();
+  if(!p.remain){p.finish=t;current=null;snap(p.id+' completes at t = '+t+'.')}
+  else if(algo==='rr'&&slice>=quantum){queue.push(p);current=null;snap(p.id+' uses its time quantum; return it to ready queue.')}
+  else snap(p.id+' executes one CPU time unit.')
+ }
+ snap('All processes complete. Waiting = completion − arrival − burst.');return steps
+}
+function pageSteps(refs,count,algo){
+ let frames=Array(count).fill(null),stamps=Array(count).fill(-1),steps=[],faults=0,hits=0;
+ const snap=(message,i=-1,slot=-1,result='start')=>steps.push({message,i,slot,result,frames:[...frames],refs:[...refs],faults,hits});
+ snap('Start with '+count+' empty frames.');
+ refs.forEach((p,i)=>{let slot=frames.indexOf(p);if(slot>=0){hits++;if(algo==='lru')stamps[slot]=i;snap('Page '+p+' is already resident: hit.',i,slot,'hit');return}
+ faults++;slot=frames.indexOf(null);let old=null;if(slot<0){if(algo==='opt'){let next=frames.map(x=>{let k=refs.indexOf(x,i+1);return k<0?Infinity:k});slot=next.indexOf(Math.max(...next))}else slot=stamps.indexOf(Math.min(...stamps));old=frames[slot]}
+ frames[slot]=p;stamps[slot]=i;snap('Page '+p+' faults. '+(old===null?'Load into an empty frame.':'Evict page '+old+' and load '+p+'.'),i,slot,'fault')});
+ return steps
+}
+function gradientSteps(initialM,initialB,lr,iterations){
+ const points=[[-2,-3.1],[-1,-0.8],[0,1],[1,3.2],[2,4.8]],steps=[];let m=initialM,b=initialB;
+ const loss=()=>points.reduce((s,[x,y])=>s+(m*x+b-y)**2,0)/points.length;
+ const snap=(i,message)=>steps.push({i,message,m,b,loss:loss(),points:copy(points),lr});
+ snap(0,'Choose initial slope and intercept. Mean squared error measures fit.');
+ for(let i=1;i<=iterations;i++){let dm=0,db=0;for(let [x,y] of points){let e=m*x+b-y;dm+=2*e*x/points.length;db+=2*e/points.length}m-=lr*dm;b-=lr*db;snap(i,'Apply a batch update opposite the loss gradient. ∂MSE/∂m = '+fmt(dm,3)+', ∂MSE/∂b = '+fmt(db,3)+'.')}
+ return steps
+}
+function logicSteps(gate,a,b){
+ const fn={AND:(a,b)=>a&&b,OR:(a,b)=>a||b,XOR:(a,b)=>a!==b,NAND:(a,b)=>!(a&&b),NOR:(a,b)=>!(a||b),XNOR:(a,b)=>a===b,NOT:a=>!a};
+ const output=+fn[gate](Boolean(a),Boolean(b)),all=gate==='NOT'?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+ let vals=all.map(([x,y])=>[x,y,+fn[gate](Boolean(x),Boolean(y))]);return [{gate,a,b,output,vals,stage:0,message:'Set the binary inputs.'},{gate,a,b,output,vals,stage:1,message:gate+' evaluates its input'+(gate==='NOT'?'':'s')+'.'},{gate,a,b,output,vals,stage:2,message:'Output = '+output+'. Compare the highlighted truth-table row.'}]
+}
+function subnetSteps(ip,prefix){
+ let x=ip.trim().split('.');if(x.length!==4||x.some(y=>!/^\d{1,3}$/.test(y)||Number(y)>255))throw Error('Enter a valid dotted IPv4 address.');
+ let oct=x.map(Number),n=oct.reduce((a,b)=>((a<<8)|b)>>>0,0),suffix=32-prefix,mask=prefix?((0xffffffff<<suffix)>>>0):0,network=(n&mask)>>>0,broadcast=(network|(~mask>>>0))>>>0;
+ let dot=n=>[24,16,8,0].map(k=>(n>>>k)&255).join('.'),bit=n=>(n>>>0).toString(2).padStart(32,'0');
+ let size=2**suffix,first=prefix===32?network:prefix===31?network:network+1,last=prefix>=31?broadcast:broadcast-1;
+ let data={ip:dot(n),prefix,ipbits:bit(n),maskbits:bit(mask),netbits:bit(network),mask:dot(mask),network:dot(network),broadcast:dot(broadcast),size,hosts:prefix===31?2:prefix===32?1:size-2,first:dot(first),last:dot(last)};
+ return [{...data,stage:0,message:'Split the 32 address bits at the prefix boundary /'+prefix+'.'},{...data,stage:1,message:'Mask has '+prefix+' network bits set to 1; remaining bits are 0.'},{...data,stage:2,message:'Bitwise AND of address and subnet mask gives the network address.'},{...data,stage:3,message:'All host bits set to 1 gives the last address. '+(prefix>=31?'For /31 point-to-point or /32 host routes, conventional broadcast exclusions do not apply.':'Exclude first and last addresses from conventional host assignments.')}]
+}
+function probabilitySteps(prior,sensitivity,falsePositive){
+ let p=prior,s=sensitivity,f=falsePositive,positive=p*s+(1-p)*f;if(positive===0)throw Error('P(Evidence) is zero; posterior is undefined.');let post=p*s/positive;
+ let d={p,s,f,positive,post};return [{...d,stage:0,message:'Start with the prior P(H) = '+fmt(p,3)+'.'},{...d,stage:1,message:'Assign likelihoods P(E|H) and P(E|¬H) to the two branches.'},{...d,stage:2,message:'Total probability P(E) = P(H)·P(E|H) + P(¬H)·P(E|¬H).'}, {...d,stage:3,message:'Apply Bayes: P(H|E) = P(H)·P(E|H) / P(E) = '+fmt(post,4)+'.'}]
+}
+const svg=(content,view='0 0 760 320')=>'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Simulation diagram" viewBox="'+view+'">'+content+'</svg>';
+const metric=(k,v)=>'<div class="vl-metric"><span>'+esc(k)+'</span><strong>'+esc(v)+'</strong></div>';
+const label=(k,v)=>'<div class="vl-label"><span>'+esc(k)+'</span><strong>'+esc(v)+'</strong></div>';
+const sel=(id,opts,defaultValue='')=>'<select id="'+id+'" aria-label="'+id+'">'+opts.map(([v,t])=>'<option value="'+v+'"'+(v===defaultValue?' selected':'')+'>'+t+'</option>').join('')+'</select>';
+const field=(title,el)=>'<label class="vl-field"><span>'+title+'</span>'+el+'</label>';
+function drawSort(s){
+ let max=Math.max(...s.a),w=650/s.a.length,base=260;
+ let content='<line x1="42" y1="'+base+'" x2="718" y2="'+base+'" stroke="var(--border)" stroke-width="2"/>';
+ s.a.forEach((n,i)=>{let h=195*n/max,x=55+i*w+4,bw=Math.max(13,w-13),fill=s.sorted.includes(i)?'var(--green)':s.active.includes(i)?(s.stage==='swap'?'var(--orange)':'var(--yellow)'):'var(--blue)';content+='<rect x="'+x+'" y="'+(base-h)+'" width="'+bw+'" height="'+h+'" rx="7" fill="'+fill+'"/><text class="vl-value" x="'+(x+bw/2)+'" y="'+(base-h-9)+'" text-anchor="middle">'+n+'</text><text class="vl-small" x="'+(x+bw/2)+'" y="285" text-anchor="middle">'+i+'</text>'});
+ return {html:svg(content),metrics:metric('Comparisons',s.comp)+metric('Swaps',s.swaps)+metric('Items',s.a.length)}
+}
+function drawGraph(s,mode){
+ let pos={},cx=375,cy=156,rx=265,ry=118;
+ s.nodes.forEach((n,i)=>{let a=-Math.PI/2+i*2*Math.PI/s.nodes.length;pos[n]=[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]});
+ let content='';s.edges.forEach(([a,b])=>{let [x,y]=pos[a],[x2,y2]=pos[b],h=s.tree.some(([u,v])=>u===a&&v===b||u===b&&v===a);content+='<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(h?'var(--green)':'var(--border)')+'" stroke-width="'+(h?4:2)+'"/>'});
+ s.nodes.forEach(n=>{let [x,y]=pos[n],fill=n===s.active?'var(--orange)':s.visited.includes(n)?'var(--green)':s.discovered.includes(n)?'var(--yellow)':'var(--surface)';content+='<circle cx="'+x+'" cy="'+y+'" r="25" fill="'+fill+'" stroke="var(--border)" stroke-width="2"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" font-weight="800" fill="'+(s.discovered.includes(n)?'#24242a':'var(--text)')+'">'+n+'</text>'});
+ return {html:svg(content)+'<div class="vl-flow"><b>'+(mode==='bfs'?'Queue (front → rear)':'Stack (bottom → top)')+':</b> '+s.frontier.map(n=>'<span>'+n+'</span>').join('')+(s.frontier.length?'':'<em> empty</em>')+'</div>',metrics:metric('Visit order',s.visited.join(' → ')||'—')+metric('Discovered',s.discovered.length)+'<div class="vl-metric"><span>Time complexity</span><strong>O(V + E)</strong></div>'}
+}
+function drawSchedule(s){
+ const width=664,unit=width/Math.max(s.t,12),segments=[];
+ s.timeline.forEach((id,i)=>{let last=segments.at(-1);if(last&&last.id===id)last.end=i+1;else segments.push({id,start:i,end:i+1})});
+ let content='<text class="vl-value" x="22" y="22">CPU timeline</text>';
+ segments.forEach(seg=>{let x=42+seg.start*unit,w=(seg.end-seg.start)*unit,c=seg.id==='idle'?'var(--border)':color[Number(seg.id.slice(1))-1];content+='<rect x="'+x+'" y="41" width="'+Math.max(1,w-1)+'" height="64" rx="3" fill="'+(seg.id==='idle'?c:'color-mix(in srgb,'+c+' 64%,#fff)')+'"/>';if(w>23)content+='<text x="'+(x+w/2)+'" y="79" font-size="14" text-anchor="middle" fill="#23242a" font-weight="750">'+seg.id+'</text>';if(w>14)content+='<text class="vl-small" x="'+x+'" y="123" text-anchor="middle">'+seg.start+'</text>'});
+ content+='<text class="vl-small" x="'+(42+s.t*unit)+'" y="123" text-anchor="middle">'+s.t+'</text>';
+ let complete=s.ps.filter(p=>p.finish!==null),avg=complete.length?complete.reduce((a,p)=>a+p.finish-p.arrival-p.burst,0)/complete.length:null;
+ return {html:svg(content,'0 0 760 148')+'<div class="vl-flow"><b>Ready queue:</b> '+(s.queue.map(x=>'<span>'+esc(x)+'</span>').join('')||'<em> empty</em>')+'</div><div class="vl-table-wrap"><table class="vl-table"><thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Remaining</th><th>Finish</th><th>Waiting</th></tr></thead><tbody>'+s.ps.map((p,i)=>'<tr><td><i style="background:'+color[i]+'"></i>'+p.id+'</td><td>'+p.arrival+'</td><td>'+p.burst+'</td><td>'+p.remain+'</td><td>'+(p.finish??'—')+'</td><td>'+(p.finish===null?'—':p.finish-p.arrival-p.burst)+'</td></tr>').join('')+'</tbody></table></div>',metrics:metric('Clock (t)',s.t)+metric('Completed',complete.length+' / '+s.ps.length)+metric('Avg waiting (completed)',avg===null?'—':fmt(avg))}
+}
+function drawPaging(s){
+ let h='<div class="vl-subtitle">Reference string</div><div class="vl-flow vl-refs">'+s.refs.map((p,i)=>'<span class="'+(i===s.i?'vl-active':i<s.i?'vl-visited':'')+'">'+p+'</span>').join('')+'</div><div class="vl-subtitle">Physical memory frames</div><div class="vl-frame-grid">'+s.frames.map((p,i)=>'<div class="vl-frame '+(s.slot===i?(s.result==='hit'?'vl-hit':'vl-fault'):'')+'"><small>Frame '+i+'</small><b>'+(p===null?'—':p)+'</b></div>').join('')+'</div>';
+ return {html:h,metrics:metric('Hits',s.hits)+metric('Faults',s.faults)+metric('Hit ratio',s.hits+s.faults?fmt(100*s.hits/(s.hits+s.faults),1)+'%':'—')}
+}
+function drawGradient(s){
+ let X=x=>375+x*110,Y=y=>155-y*21;
+ let content='';for(let x=-3;x<=3;x++)content+='<line x1="'+X(x)+'" y1="18" x2="'+X(x)+'" y2="292" stroke="var(--border)" opacity=".65"/><text class="vl-small" text-anchor="middle" x="'+X(x)+'" y="308">'+x+'</text>';
+ for(let y=-6;y<=6;y+=2)content+='<line x1="45" y1="'+Y(y)+'" x2="705" y2="'+Y(y)+'" stroke="var(--border)" opacity=".65"/><text class="vl-small" x="27" y="'+(Y(y)+4)+'">'+y+'</text>';
+ content+='<defs><clipPath id="vl-gradient-clip"><rect x="45" y="18" width="660" height="274"/></clipPath></defs><g clip-path="url(#vl-gradient-clip)"><line x1="'+X(-3)+'" y1="'+Y(-3*s.m+s.b)+'" x2="'+X(3)+'" y2="'+Y(3*s.m+s.b)+'" stroke="var(--orange)" stroke-width="4"/>';
+ s.points.forEach(([x,y])=>{content+='<line x1="'+X(x)+'" y1="'+Y(y)+'" x2="'+X(x)+'" y2="'+Y(s.m*x+s.b)+'" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 5"/><circle cx="'+X(x)+'" cy="'+Y(y)+'" r="7" fill="var(--blue)" stroke="var(--surface)" stroke-width="3"/>'});
+ content+='</g>';return{html:svg(content),metrics:metric('Slope (m)',fmt(s.m,4))+metric('Intercept (b)',fmt(s.b,4))+metric('MSE',fmt(s.loss,5))}
+}
+function drawLogic(s){
+ let high='var(--green)',low='var(--red)',a=s.a?high:low,b=s.b?high:low,out=s.output?high:low;
+ const inv=['NAND','NOR','XNOR','NOT'].includes(s.gate);
+ let content='<g stroke-width="4" stroke-linecap="round"><path d="M95 95H280" stroke="'+a+'"/>'+(s.gate==='NOT'?'':'<path d="M95 205H280" stroke="'+b+'"/>')+'<path d="M480 150H620" stroke="'+(s.stage===2?out:'var(--border)')+'"/></g><rect x="280" y="66" width="200" height="168" rx="28" fill="var(--surface)" stroke="var(--blue)" stroke-width="4"/><text class="vl-value" x="380" y="142" text-anchor="middle" font-size="30">'+s.gate+'</text><text class="vl-small" x="380" y="172" text-anchor="middle">Logic gate</text>';
+ if(inv)content+='<circle cx="480" cy="150" r="10" stroke="var(--blue)" stroke-width="3" fill="var(--surface)"/>';
+ content+='<circle cx="75" cy="95" r="26" fill="'+a+'"/><text x="75" y="102" text-anchor="middle" font-size="20" font-weight="800" fill="#202129">'+s.a+'</text><text class="vl-small" x="75" y="58" text-anchor="middle">A</text>';
+ if(s.gate!=='NOT')content+='<circle cx="75" cy="205" r="26" fill="'+b+'"/><text x="75" y="211" text-anchor="middle" font-size="20" font-weight="800" fill="#202129">'+s.b+'</text><text class="vl-small" x="75" y="168" text-anchor="middle">B</text>';
+ content+='<circle cx="651" cy="150" r="34" fill="'+(s.stage===2?out:'var(--surface)')+'" stroke="var(--border)" stroke-width="2"/><text x="651" y="157" text-anchor="middle" font-size="24" font-weight="800" fill="'+(s.stage===2?'#202129':'var(--text)')+'">'+(s.stage===2?s.output:'?')+'</text><text class="vl-small" x="651" y="102" text-anchor="middle">Output</text>';
+ return {html:svg(content,'0 0 760 280')+'<table class="vl-table"><thead><tr><th>A</th>'+(s.gate!=='NOT'?'<th>B</th>':'')+'<th>Y</th></tr></thead><tbody>'+s.vals.map(([a,b,z])=>'<tr class="'+(a===s.a&&(s.gate==='NOT'||b===s.b)?'vl-current':'')+'"><td>'+a+'</td>'+(s.gate!=='NOT'?'<td>'+b+'</td>':'')+'<td>'+z+'</td></tr>').join('')+'</tbody></table>',metrics:metric('Gate',s.gate)+metric('Inputs',s.a+(s.gate==='NOT'?'':', '+s.b))+metric('Output',s.stage===2?s.output:'—')}
+}
+function drawSubnet(s){
+ const bits=(str,name)=>'<div class="vl-bit-label">'+name+'</div><div class="vl-bits">'+str.split('').map((x,i)=>'<span class="'+(i<s.prefix?'vl-network':'vl-host')+'">'+x+'</span>').join('')+'</div>';
+ let html=bits(s.ipbits,'IPv4 address · '+s.ip+'/'+s.prefix);if(s.stage>=1)html+=bits(s.maskbits,'Subnet mask · '+s.mask);if(s.stage>=2)html+=bits(s.netbits,'Network address · '+s.network);
+ if(s.stage>=3)html+='<div class="vl-address-grid">'+label('First address',s.network)+label('Last address',s.broadcast)+label('First assignable',s.first)+label('Last assignable',s.last)+'</div>';
+ return {html,metrics:metric('Prefix','/'+s.prefix)+metric('Block size',s.size)+metric('Usable hosts',s.stage>=3?s.hosts:'—')}
+}
+function drawProbability(s){
+ let a=s.stage>=1,show=s.stage>=2,done=s.stage>=3,p=s.p,q=1-p;
+ let edges=[[90,160,260,80,fmt(p,3)],[90,160,260,240,fmt(q,3)],[260,80,560,30,fmt(s.s,3)],[260,80,560,120,fmt(1-s.s,3)],[260,240,560,205,fmt(s.f,3)],[260,240,560,290,fmt(1-s.f,3)]];
+ let content='';edges.forEach(([x,y,u,v,t],i)=>{if(i>=2&&!a)return;let col=i===2||i===4?'var(--green)':'var(--muted)';content+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+col+'" stroke-width="3"/><text class="vl-value" x="'+((x+u)/2)+'" y="'+((y+v)/2-7)+'" text-anchor="middle">'+t+'</text>'});
+ [[90,160,'Start'],[260,80,'H'],[260,240,'¬H'],...(a?[[560,30,'E'],[560,120,'¬E'],[560,205,'E'],[560,290,'¬E']]:[])].forEach(([x,y,t])=>{content+='<rect x="'+(x-32)+'" y="'+(y-19)+'" width="64" height="38" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/><text class="vl-value" x="'+x+'" y="'+(y+5)+'" text-anchor="middle">'+t+'</text>'});
+ if(show){content+='<text class="vl-value" x="610" y="35">'+fmt(p*s.s,4)+'</text><text class="vl-value" x="610" y="210">'+fmt(q*s.f,4)+'</text>'}
+ return {html:svg(content,'0 0 760 320'),metrics:metric('Prior P(H)',fmt(p,3))+metric('Evidence P(E)',show?fmt(s.positive,4):'—')+metric('Posterior P(H|E)',done?fmt(s.post,4):'—')}
+}
+const simulations=[
+{id:'sorting',title:'Sorting',track:'CS + DA',icon:'↕',accent:'blue',descr:'Compare, swap, settle.',intro:'Watch an array transform as an algorithm compares and relocates values.',controls:()=>field('Algorithm',sel('vl-algo',[['bubble','Bubble sort'],['selection','Selection sort'],['insertion','Insertion sort']]))+field('Array (comma separated)','<input id="vl-array" value="8,3,6,1,9,2,5" autocomplete="off">'),build:get=>{let a=get('vl-array').split(',').map(x=>integer(x,1,99,'Use whole numbers 1–99.'));if(a.length<2||a.length>14)throw Error('Enter 2–14 values.');return sortSteps(a,get('vl-algo'))},draw:drawSort,learn:'Bubble and insertion sort can be stable with strict comparisons; standard selection sort is not stable. Worst-case time is O(n²) for these implementations. Bubble has an early-exit optimization.'},
+{id:'graph',title:'Graph traversal',track:'CS + DA',icon:'◎',accent:'green',descr:'Explore a graph frontier.',intro:'Follow discoveries and backtracking with BFS or DFS on an undirected graph.',controls:()=>field('Traversal',sel('vl-mode',[['bfs','Breadth-first search'],['dfs','Depth-first search']]))+field('Edges','<input id="vl-edges" value="A-B,A-C,B-D,B-E,C-F,E-F">')+field('Start vertex','<input id="vl-start" value="A" maxlength="1">'),build:get=>graphSteps(get('vl-edges'),get('vl-start'),get('vl-mode')),draw:s=>drawGraph(s,s.mode),learn:'BFS yields shortest paths by edge count in unweighted graphs. DFS follows a branch before backtracking. Both use O(V + E) time with adjacency lists.'},
+{id:'cpu',title:'CPU scheduling',track:'CS',icon:'◷',accent:'orange',descr:'See Gantt timelines.',intro:'Run a work-conserving single CPU scheduler with integer arrival and burst times; no context-switch overhead.',controls:()=>field('Scheduler',sel('vl-sched',[['rr','Round robin'],['fcfs','FCFS'],['sjf','Non-preemptive SJF'],['srtf','SRTF']]))+field('Arrival:burst pairs','<input id="vl-processes" value="0:5,1:3,2:2,4:4">')+field('RR quantum','<input id="vl-quantum" type="number" min="1" max="10" value="2">'),build:get=>scheduleSteps(get('vl-processes'),get('vl-sched'),integer(get('vl-quantum'),1,10,'Quantum must be an integer from 1 to 10.')),draw:drawSchedule,learn:'Turnaround = completion − arrival. Waiting = turnaround − burst. In round robin, arrivals at the quantum boundary enter the queue before the interrupted process is re-enqueued.'},
+{id:'paging',title:'Page replacement',track:'CS',icon:'▤',accent:'red',descr:'Follow memory faults.',intro:'Inspect references in a demand-paging system, one page at a time.',controls:()=>field('Policy',sel('vl-policy',[['fifo','FIFO'],['lru','LRU'],['opt','Optimal (offline oracle)']]))+field('Frames','<input id="vl-frames" type="number" min="1" max="5" value="3">')+field('Reference string','<input id="vl-refs" value="7,0,1,2,0,3,0,4,2,3,0,3,2">'),build:get=>{let refs=get('vl-refs').split(',').map(x=>integer(x,0,99,'Pages must be integers 0–99.'));if(!refs.length||refs.length>30)throw Error('Enter 1–30 references.');return pageSteps(refs,integer(get('vl-frames'),1,5,'Use 1–5 frames.'),get('vl-policy'))},draw:drawPaging,learn:'FIFO replaces the earliest-loaded page. LRU replaces the least recently used page. Optimal needs future references and gives a lower bound on faults.'},
+{id:'gradient',title:'Gradient descent',track:'DA',icon:'∿',accent:'green',descr:'Fit a regression line.',intro:'Watch batch gradient descent fit y = mx + b to five fixed observations using mean squared error.',controls:()=>field('Initial slope','<input id="vl-m" type="number" step=".1" value="-1" min="-5" max="5">')+field('Initial intercept','<input id="vl-b" type="number" step=".1" value="0" min="-5" max="5">')+field('Learning rate','<input id="vl-lr" type="number" step=".01" value="0.1" min=".001" max=".49">')+field('Iterations','<input id="vl-iters" type="number" value="30" min="1" max="100">'),build:get=>gradientSteps(num(get('vl-m'),-5,5,'Initial slope: −5 to 5.'),num(get('vl-b'),-5,5,'Initial intercept: −5 to 5.'),num(get('vl-lr'),.001,.49,'Learning rate: 0.001–0.49.'),integer(get('vl-iters'),1,100,'Iterations: 1–100.')),draw:drawGradient,learn:'MSE = Σ(ŷ − y)²/n. Batch gradients are ∂MSE/∂m = 2Σx(ŷ − y)/n and ∂MSE/∂b = 2Σ(ŷ − y)/n. A too-large learning rate may prevent convergence.'},
+{id:'logic',title:'Logic gates',track:'CS',icon:'⊕',accent:'yellow',descr:'Evaluate binary inputs.',intro:'Switch inputs and inspect output and truth-table rows for Boolean operators.',controls:()=>field('Gate',sel('vl-gate',['AND','OR','XOR','NAND','NOR','XNOR','NOT'].map(x=>[x,x])))+field('Input A',sel('vl-a',[['0','0 — Low'],['1','1 — High']],'1'))+field('Input B (ignored by NOT)',sel('vl-binput',[['0','0 — Low'],['1','1 — High']])),build:get=>logicSteps(get('vl-gate'),+get('vl-a'),+get('vl-binput')),draw:drawLogic,learn:'NAND and NOR are universal gates. XOR is true when its two inputs differ; XNOR is true when they agree. NOT has only one input.'},
+{id:'subnet',title:'IPv4 subnetting',track:'CS',icon:'▦',accent:'blue',descr:'Split address bits.',intro:'Visualize network bits and host bits, then compute the mask and address range.',controls:()=>field('IPv4 address','<input id="vl-ip" value="192.168.10.73">')+field('CIDR prefix','<input id="vl-prefix" type="number" min="0" max="32" value="27">'),build:get=>subnetSteps(get('vl-ip'),integer(get('vl-prefix'),0,32,'Prefix must be an integer 0–32.')),draw:drawSubnet,learn:'Network = IP AND mask. For ordinary /0 through /30 networks, assignable hosts = 2^(32 − prefix) − 2. /31 permits two point-to-point endpoints; /32 is a host route.'},
+{id:'bayes',title:'Bayes theorem',track:'CS + DA',icon:'⑂',accent:'yellow',descr:'Update a probability.',intro:'Use a two-stage probability tree to calculate evidence and a posterior hypothesis probability.',controls:()=>field('Prior P(H)','<input id="vl-prior" type="number" value=".3" step=".05" min="0" max="1">')+field('P(E | H)','<input id="vl-sens" type="number" value=".8" step=".05" min="0" max="1">')+field('P(E | ¬H)','<input id="vl-fp" type="number" value=".2" step=".05" min="0" max="1">'),build:get=>probabilitySteps(num(get('vl-prior'),0,1,'Prior must lie between 0 and 1.'),num(get('vl-sens'),0,1,'Likelihood must lie between 0 and 1.'),num(get('vl-fp'),0,1,'Likelihood must lie between 0 and 1.')),draw:drawProbability,learn:'Bayes changes a prior into a posterior using observed evidence. P(H|E) = P(E|H)P(H)/P(E), provided P(E) > 0. Tree terminal branches multiply conditional probabilities.'}
+];
+let activeTimer=null,renderToken=0;
+function renderVisualLab(container){
+ if(activeTimer)clearInterval(activeTimer);const token=++renderToken;let current=simulations[0],steps=[],index=0,playing=false;
+ container.innerHTML='<section class="vl-page"><div class="vl-heading"><div><span class="vl-kicker">Interactive learning</span><h1>Visual Lab</h1><p>Explore the mechanics behind the formulas, one step at a time.</p></div><span class="vl-count">'+simulations.length+' simulators</span></div><div class="vl-tabs" role="tablist" aria-label="Choose a simulator">'+simulations.map(s=>'<button type="button" role="tab" class="vl-tab" data-sim="'+s.id+'" aria-selected="false" style="--vl-accent:var(--'+s.accent+')"><span class="vl-icon" aria-hidden="true">'+s.icon+'</span><span><strong>'+s.title+'</strong><small>'+s.descr+'</small></span></button>').join('')+'</div><div id="vl-workspace"></div></section>';
+ const workspace=container.querySelector('#vl-workspace');
+ const get=id=>workspace.querySelector('#'+id)?.value||'';
+ function stop(){if(activeTimer)clearInterval(activeTimer);activeTimer=null;playing=false;let b=workspace.querySelector('[data-vl="play"]');if(b){b.innerText='Play';b.setAttribute('aria-pressed','false')}}
+ function record(){try{window.GD?.recordActivity?.()}catch{}}
+ function load(id){stop();current=simulations.find(s=>s.id===id)||simulations[0];container.querySelectorAll('[data-sim]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.sim===current.id)));
+ workspace.innerHTML='<div class="vl-work-grid"><article class="vl-stage"><header class="vl-stage-header"><div><span class="vl-chip" style="--vl-accent:var(--'+current.accent+')">'+current.track+'</span><h2>'+current.title+'</h2><p>'+current.intro+'</p></div></header><div class="vl-canvas" id="vl-diagram"></div><div class="vl-metrics" id="vl-metrics"></div><div class="vl-player"><div class="vl-player-row"><button type="button" data-vl="prev" class="vl-btn" aria-label="Previous step">←</button><button type="button" data-vl="play" class="vl-btn vl-primary" aria-pressed="false">Play</button><button type="button" data-vl="next" class="vl-btn" aria-label="Next step">→</button><button type="button" data-vl="reset" class="vl-btn">Reset</button><label class="vl-speed">Speed '+sel('vl-speed',[['1300','0.5×'],['700','1×'],['350','2×'],['170','4×']],'700')+'</label></div><div class="vl-progress-row"><input type="range" id="vl-progress" min="0" max="0" value="0" aria-label="Simulation step"><span id="vl-counter">0 / 0</span></div><div class="vl-explain" role="status" aria-live="polite" id="vl-explain"></div></div></article><div class="vl-side"><section class="vl-panel"><h3>Experiment settings</h3><form id="vl-inputs">'+current.controls()+'<button class="vl-btn vl-primary" type="submit">Apply inputs</button><p id="vl-error" class="vl-error" role="alert"></p></form></section><section class="vl-panel vl-concept"><span class="vl-kicker">Remember</span><h3>Concept note</h3><p>'+current.learn+'</p></section><section class="vl-panel"><h3>Study actively</h3><p>Predict the next step before pressing Next. Change one input and compare the outcome.</p></section></div></div>';
+ if(['sorting','graph'].includes(id)){
+ const code=document.createElement('button');code.className='btn';code.textContent='Open matching code example →'
+ code.onclick=()=>window.openLesson(get(id==='sorting'?'vl-algo':'vl-mode'))
+ workspace.querySelector('.vl-stage').append(code)
+ }
+ workspace.querySelector('#vl-inputs').addEventListener('submit',e=>{e.preventDefault();rebuild(true)});
+ workspace.querySelector('.vl-player-row').addEventListener('click',e=>{let k=e.target.closest('[data-vl]')?.dataset.vl;if(!k)return;if(k==='prev'){stop();if(index>0){index--;show()}}else if(k==='next'){stop();if(index<steps.length-1){index++;show();record()}}else if(k==='reset'){stop();index=0;show()}else if(k==='play'){if(playing)stop();else play()}});
+ workspace.querySelector('#vl-progress').addEventListener('input',e=>{stop();index=Number(e.target.value);show()});
+ workspace.querySelector('#vl-speed').addEventListener('change',()=>{if(playing){stop();play()}});
+ rebuild(false)}
+ function show(){if(!steps.length)return;const output=current.draw(steps[index],get);workspace.querySelector('#vl-diagram').innerHTML=output.html;workspace.querySelector('#vl-metrics').innerHTML=output.metrics;workspace.querySelector('#vl-explain').textContent=steps[index].message;const p=workspace.querySelector('#vl-progress');p.max=steps.length-1;p.value=index;workspace.querySelector('#vl-counter').textContent=(index+1)+' / '+steps.length;workspace.querySelector('[data-vl="prev"]').disabled=index===0;workspace.querySelector('[data-vl="next"]').disabled=index===steps.length-1;}
+ function rebuild(user){stop();try{let newSteps=current.build(get);if(!newSteps.length)throw Error('No simulation steps could be generated.');steps=newSteps;index=0;workspace.querySelector('#vl-error').textContent='';show();if(user)record()}catch(e){workspace.querySelector('#vl-error').textContent=e.message}}
+ function play(){if(!steps.length)return;if(index>=steps.length-1){index=0;show()}playing=true;let b=workspace.querySelector('[data-vl="play"]');b.innerText='Pause';b.setAttribute('aria-pressed','true');record();activeTimer=setInterval(()=>{if(!workspace.isConnected||token!==renderToken){stop();return}if(index<steps.length-1){index++;show()}else stop()},Number(get('vl-speed'))||700)}
+ container.querySelector('.vl-tabs').addEventListener('click',e=>{let tab=e.target.closest('[data-sim]');if(tab)load(tab.dataset.sim)});
+ load(current.id)
+}
+window.renderVisualLab=renderVisualLab;
+window.VisualLabAlgorithms={sortSteps,graphSteps,scheduleSteps,pageSteps,gradientSteps,logicSteps,subnetSteps,probabilitySteps};
+})();

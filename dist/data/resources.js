@@ -1,0 +1,39 @@
+/* Curated resource links verified using public indexed sources on 2026-12-21.
+ * Provider access and prices may change. Coverage tags identify useful topics,
+ * not a promise that every official syllabus item is covered. */
+(function () {
+  const date = '2026-12-21';
+  const cs = ['cs-math','cs-dl','cs-coa','cs-ds','cs-alg','cs-toc','cs-compiler','cs-os','cs-db','cs-cn'];
+  const da = ['da-prob','da-la','da-opt','da-ds','da-db','da-ml','da-ai'];
+  const all = [...cs,...da,'ga'];
+  window.RESOURCES = [
+    ['official-syllabus','GATE 2027 · official syllabus','https://gate2027.iitm.ac.in/exam_papers_and_syllabus','All',all,'Official syllabus','Free','IIT Madras official paper list and revised syllabi. Select CS, DA or General Aptitude. Future years may change.'],
+    ['official-pattern','GATE 2027 · examination pattern','https://gate2027.iitm.ac.in/question_paper_pattern','All',all,'Official rules','Free','Official duration, marks, question types and marking rules. Recheck for your target year.'],
+    ['official-pyq','GATE official question paper archive','https://gate2027.iitm.ac.in/download','All',all,'PYQ archive','Free','Bulk archive 2007–2026 and year-wise question papers with keys for 2021–2026. Select CS or DA where available.'],
+    ['official-mock','GATE 2027 · official CBT familiarization','https://gate2027.iitm.ac.in/mock_test_links','All',all,'Mock test','Free','Official mock interfaces for CS and DA. These are interface familiarization only; answers are not scored.'],
+    ['go-pyq','GATE Overflow · previous-year discussions','https://gateoverflow.in/previous-years','All',all,'PYQ discussions','Free','Community archive of previous-year CS and DA papers; useful for solution discussion. Refer to official keys when answers differ.'],
+    ['go-da','GATE Overflow · DA papers and keys','https://gateoverflow.in//blog/15970/previous-year-gate-da-papers-with-official-keys','DA',da,'PYQ discussions','Free','DA paper discussion links, paper references and official key references.'],
+    ['nptel-gate','NPTEL GATE · CSE video solutions','https://gate.nptel.ac.in/video.php?branchID=2&cid=1','CS',cs,'Video lectures','Free','Select CSE subject and topic on the NPTEL video-solution portal.'],
+    ['mit-discrete','MIT · Mathematics for Computer Science','https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/','CS',['cs-math'],'Open course','Free','Discrete mathematics, definitions, proofs, sets, relations, counting, graphs and probability; lectures and exercises.'],
+    ['mit-linear','MIT · Linear Algebra (18.06)','https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/','All',['cs-math','da-la'],'Open course','Free','Matrix algebra, vector spaces, linear maps, determinants and eigenvalues; useful for both papers.'],
+    ['mit-prob','MIT · Introduction to Probability and Statistics','https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/','All',['cs-math','da-prob'],'Open course','Free','Probability, random variables, distributions, statistical inference, and worked course exercises.'],
+    ['mit-calc','MIT · Single Variable Calculus','https://www.ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/','All',['cs-math','da-opt'],'Open course','Free','Independent study course covering differentiation, integration and series; builds calculus foundations for optimization.'],
+    ['mit-structures','MIT · Computation Structures','https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/','CS',['cs-dl','cs-coa'],'Open course','Free','Gates, digital systems, architecture, instruction execution, concurrency and pipelining.'],
+    ['nptel-c','NPTEL · Introduction to Programming in C','https://www.nptel.ac.in/courses/106104128','CS',['cs-ds'],'Open course','Free','C programming and algorithm-to-code translation. Course access is open; certification may have a fee.'],
+    ['mit-alg','MIT · Introduction to Algorithms (6.006)','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/','All',['cs-ds','cs-alg','da-ds'],'Open course','Free','Algorithm design, analysis, data structures, graph problems and dynamic programming, with problem sets.'],
+    ['mit-toc','MIT · Theory of Computation','https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/','CS',['cs-toc'],'Open course','Free','Finite automata, languages, computability and complexity. Focus on GATE syllabus before advanced material.'],
+    ['stanford-compiler','Stanford CS143 · Compiler handouts','https://web.stanford.edu/class/archive/cs/cs143/cs143.1128/','CS',['cs-compiler'],'Lecture notes','Free','Archived compiler course handouts on lexical analysis, parsing, translation and optimization.'],
+    ['mit-xv6','MIT · xv6 teaching operating system','https://pdos.csail.mit.edu/6.1810/2024/xv6.html','CS',['cs-os'],'Open textbook','Free','A teaching kernel and associated textbook for processes, synchronization, memory and filesystems; read with syllabus guidance.'],
+    ['berkeley-db','UC Berkeley CS186 · Database notes','https://cs186berkeley.net/notes/','All',['cs-db','da-db'],'Lecture notes','Free','Interactive course notes for database fundamentals, storage, indexes, queries and transactions.'],
+    ['nptel-db','NPTEL · Database Management System','https://nptel.ac.in/courses/106105175','All',['cs-db','da-db'],'Open course','Free','Database concepts and course lessons; certification may carry a fee.'],
+    ['nptel-dw','NPTEL · Management Information System','https://nptel.ac.in/courses/110105148','DA',['da-db'],'Open course','Free','Week 2 includes data warehousing and business intelligence foundations; supplementary, not a full database syllabus.'],
+    ['mit-cn','MIT · Computer Networks (6.829)','https://www.ocw.mit.edu/courses/6-829-computer-networks-fall-2002/','CS',['cs-cn'],'Open course','Free','Network protocol design and architecture. Older advanced course; useful selectively for fundamentals.'],
+    ['python-tut','Python · official tutorial','https://docs.python.org/3/tutorial/','DA',['da-ds'],'Reference','Free','Python syntax, collections, functions and modules. Designed for people who already know basic programming.'],
+    ['google-ml','Google · Machine Learning Crash Course','https://developers.google.com/machine-learning/crash-course/','DA',['da-ml'],'Interactive course','Free','Machine learning concepts, regression, classification and practical exercises.'],
+    ['berkeley-ai','UC Berkeley CS188 · AI textbook source','https://github.com/BerkeleyAI/textbook/blob/main/index.md','DA',['da-ai'],'Open textbook','Free','AI textbook covering search, decision making and logical and probabilistic inference.'],
+    ['khan-ga','Khan Academy · Mathematics','https://www.khanacademy.org/math','GA',['ga'],'Practice platform','Free','Arithmetic, fractions, ratios, algebra and probability. Use for quantitative aptitude foundations.'],
+    ['goclasses','GO Classes · CS and DA complete courses','https://www.goclasses.in/s/pages/gatecompletecourse','All',all,'Coaching course','Paid','Commercial coaching provider listing CS and DA complete courses. Confirm current target-year coverage, pricing and terms.'],
+    ['goclasses-ind','GO Classes · individual CSE courses','https://www.goclasses.in/s/store/courses/GATE%20CSE%20Individual%20Courses','CS',[...cs,'ga'],'Coaching course','Paid','Subject-specific CS course options including aptitude. Confirm current syllabus and price before purchasing.'],
+    ['madeeasy','MADE EASY · test series portal','https://studentportal.madeeasy.in/','CS',cs,'Test series','Paid','Commercial exam test-series portal. CS availability is listed; confirm dates and prices with the provider.']
+  ].map(([id,name,url,track,subjects,type,price,description])=>({id,name,url,track,subjects,type,price,description,verifiedDate:date}));
+})();

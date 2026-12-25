@@ -1,0 +1,37 @@
+Historical material. Use the root README.md for current v4 instructions.
+
+PASS all JavaScript sources parse
+PASS index relative scripts, styles, assets exist
+PASS offline precache lists actual existing files + index dependencies
+PASS PWA manifest valid and icon available offline
+PASS data/syllabus.js executes in JS sandbox
+PASS data/questions.js executes in JS sandbox
+PASS data/resources.js executes in JS sandbox
+PASS js/study.js executes in JS sandbox
+PASS js/assessment.js executes in JS sandbox
+PASS js/visuals.js executes in JS sandbox
+PASS js/resources.js executes in JS sandbox
+PASS all 18 subject IDs present and distinct
+PASS syllabus topics, notes, diagram links and sources valid
+  21 actual CS/DA canonical overlaps
+PASS shared concepts include actual cross-paper overlap
+  28 links covering 18 subject IDs
+PASS resources have unique IDs, valid URLs and applicable subject mappings
+PASS question bank reaches minimum count and uses unique IDs/prompts
+PASS all questions obey marks/answer/subject/source schema
+  inventory GA 1/2: 13/11 CS: 102/83 DA: 71/57 CS Math: 10/9 CS other: 92/74
+PASS question-bank inventory can generate exact CS and DA distributions
+PASS module route renderer exports exist
+PASS visual lab deterministic outputs
+PASS app startup and theme persistence through GD state
+  152 mapped topics, 131 unique mastery keys
+PASS canonical progress keys agree between app and study module
+PASS actual mock generator: 25 CS and 25 DA balanced draws
+PASS actual scoring: MCQ negatives, exact-set MSQ, NAT tolerance, summary
+PASS scientific calculator safe grammar and timer format
+PASS malformed persisted roadmap and mock draft are discarded safely
+PASS valid active mock survives state normalization on reload
+
+27 checks passed; 0 failed.
+LIMITATION: Node-based contract checks do not exercise actual browser layout, keyboard interactions, service-worker cache activation/offline operation, or mobile rendering.
+LIMITATION: Question schemas, scoring and allocation checked; not an independent manual mathematical review of all 337 questions, official future syllabi, or individual external resource access.

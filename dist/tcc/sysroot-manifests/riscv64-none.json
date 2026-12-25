@@ -1,0 +1,346 @@
+{
+  "name": "tinyc-sysroot",
+  "version": 1,
+  "target": "riscv64-none",
+  "binPath": "/sysroot/bin/tinyc",
+  "includeDir": "/sysroot/include",
+  "libDir": "/sysroot/lib",
+  "outputs": {
+    "exe": {
+      "format": "flat binary image",
+      "ext": ".bin"
+    },
+    "obj": {
+      "format": "ELF relocatable",
+      "ext": ".o"
+    },
+    "ar": {
+      "format": "ar archive",
+      "ext": ".a"
+    }
+  },
+  "includeFiles": [
+    {
+      "path": "/sysroot/include/arm_neon.h",
+      "source": "include/arm_neon.h"
+    },
+    {
+      "path": "/sysroot/include/avx2intrin.h",
+      "source": "include/avx2intrin.h"
+    },
+    {
+      "path": "/sysroot/include/avx512bwintrin.h",
+      "source": "include/avx512bwintrin.h"
+    },
+    {
+      "path": "/sysroot/include/avx512cdintrin.h",
+      "source": "include/avx512cdintrin.h"
+    },
+    {
+      "path": "/sysroot/include/avx512dqintrin.h",
+      "source": "include/avx512dqintrin.h"
+    },
+    {
+      "path": "/sysroot/include/avx512fintrin.h",
+      "source": "include/avx512fintrin.h"
+    },
+    {
+      "path": "/sysroot/include/avx512vbmiintrin.h",
+      "source": "include/avx512vbmiintrin.h"
+    },
+    {
+      "path": "/sysroot/include/avx512vlintrin.h",
+      "source": "include/avx512vlintrin.h"
+    },
+    {
+      "path": "/sysroot/include/avx512vnniintrin.h",
+      "source": "include/avx512vnniintrin.h"
+    },
+    {
+      "path": "/sysroot/include/avxintrin.h",
+      "source": "include/avxintrin.h"
+    },
+    {
+      "path": "/sysroot/include/dirent.h",
+      "source": "include/dirent.h"
+    },
+    {
+      "path": "/sysroot/include/emmintrin.h",
+      "source": "include/emmintrin.h"
+    },
+    {
+      "path": "/sysroot/include/errno.h",
+      "source": "include/errno.h"
+    },
+    {
+      "path": "/sysroot/include/f16cintrin.h",
+      "source": "include/f16cintrin.h"
+    },
+    {
+      "path": "/sysroot/include/fcntl.h",
+      "source": "include/fcntl.h"
+    },
+    {
+      "path": "/sysroot/include/float.h",
+      "source": "include/float.h"
+    },
+    {
+      "path": "/sysroot/include/fmaintrin.h",
+      "source": "include/fmaintrin.h"
+    },
+    {
+      "path": "/sysroot/include/immintrin.h",
+      "source": "include/immintrin.h"
+    },
+    {
+      "path": "/sysroot/include/iso646.h",
+      "source": "include/iso646.h"
+    },
+    {
+      "path": "/sysroot/include/limits.h",
+      "source": "include/limits.h"
+    },
+    {
+      "path": "/sysroot/include/pmmintrin.h",
+      "source": "include/pmmintrin.h"
+    },
+    {
+      "path": "/sysroot/include/riscv_vector.h",
+      "source": "include/riscv_vector.h"
+    },
+    {
+      "path": "/sysroot/include/shaintrin.h",
+      "source": "include/shaintrin.h"
+    },
+    {
+      "path": "/sysroot/include/smmintrin.h",
+      "source": "include/smmintrin.h"
+    },
+    {
+      "path": "/sysroot/include/stdalign.h",
+      "source": "include/stdalign.h"
+    },
+    {
+      "path": "/sysroot/include/stdarg.h",
+      "source": "include/stdarg.h"
+    },
+    {
+      "path": "/sysroot/include/stdatomic.h",
+      "source": "include/stdatomic.h"
+    },
+    {
+      "path": "/sysroot/include/stdbool.h",
+      "source": "include/stdbool.h"
+    },
+    {
+      "path": "/sysroot/include/stddef.h",
+      "source": "include/stddef.h"
+    },
+    {
+      "path": "/sysroot/include/stdint.h",
+      "source": "include/stdint.h"
+    },
+    {
+      "path": "/sysroot/include/stdio.h",
+      "source": "include/stdio.h"
+    },
+    {
+      "path": "/sysroot/include/stdnoreturn.h",
+      "source": "include/stdnoreturn.h"
+    },
+    {
+      "path": "/sysroot/include/sys/stat.h",
+      "source": "include/sys/stat.h"
+    },
+    {
+      "path": "/sysroot/include/sys/types.h",
+      "source": "include/sys/types.h"
+    },
+    {
+      "path": "/sysroot/include/tccdefs.h",
+      "source": "include/tccdefs.h"
+    },
+    {
+      "path": "/sysroot/include/tcclib.h",
+      "source": "tcclib.h"
+    },
+    {
+      "path": "/sysroot/include/tinyccca.h",
+      "source": "include/tinyccca.h"
+    },
+    {
+      "path": "/sysroot/include/tinycove.h",
+      "source": "include/tinycove.h"
+    },
+    {
+      "path": "/sysroot/include/tinycplat-cc.h",
+      "source": "include/tinycplat-cc.h"
+    },
+    {
+      "path": "/sysroot/include/tinycplat-ccflow.h",
+      "source": "include/tinycplat-ccflow.h"
+    },
+    {
+      "path": "/sysroot/include/tinycplat-display.h",
+      "source": "include/tinycplat-display.h"
+    },
+    {
+      "path": "/sysroot/include/tinycplat-ev.h",
+      "source": "include/tinycplat-ev.h"
+    },
+    {
+      "path": "/sysroot/include/tinycplat-fwenv.h",
+      "source": "include/tinycplat-fwenv.h"
+    },
+    {
+      "path": "/sysroot/include/tinycplat-heap.h",
+      "source": "include/tinycplat-heap.h"
+    },
+    {
+      "path": "/sysroot/include/tinycplat-input.h",
+      "source": "include/tinycplat-input.h"
+    },
+    {
+      "path": "/sysroot/include/tinycplat-pci.h",
+      "source": "include/tinycplat-pci.h"
+    },
+    {
+      "path": "/sysroot/include/tinycplat-stdio.h",
+      "source": "include/tinycplat-stdio.h"
+    },
+    {
+      "path": "/sysroot/include/tinycplat-wq.h",
+      "source": "include/tinycplat-wq.h"
+    },
+    {
+      "path": "/sysroot/include/tinycplat.h",
+      "source": "include/tinycplat.h"
+    },
+    {
+      "path": "/sysroot/include/tinycsec-fwenv.h",
+      "source": "include/tinycsec-fwenv.h"
+    },
+    {
+      "path": "/sysroot/include/tinycsec.h",
+      "source": "include/tinycsec.h"
+    },
+    {
+      "path": "/sysroot/include/tinycsecfw.h",
+      "source": "include/tinycsecfw.h"
+    },
+    {
+      "path": "/sysroot/include/tinycsev.h",
+      "source": "include/tinycsev.h"
+    },
+    {
+      "path": "/sysroot/include/tinycsha384.h",
+      "source": "include/tinycsha384.h"
+    },
+    {
+      "path": "/sysroot/include/tinycsnp-ld.h",
+      "source": "include/tinycsnp-ld.h"
+    },
+    {
+      "path": "/sysroot/include/tinycsvc-peer.h",
+      "source": "include/tinycsvc-peer.h"
+    },
+    {
+      "path": "/sysroot/include/tinycsvc-pipe.h",
+      "source": "include/tinycsvc-pipe.h"
+    },
+    {
+      "path": "/sysroot/include/tinycsvc-proto.h",
+      "source": "include/tinycsvc-proto.h"
+    },
+    {
+      "path": "/sysroot/include/tinyctdx.h",
+      "source": "include/tinyctdx.h"
+    },
+    {
+      "path": "/sysroot/include/tinycvirt-cove.h",
+      "source": "include/tinycvirt-cove.h"
+    },
+    {
+      "path": "/sysroot/include/tinycvirt-plat.h",
+      "source": "include/tinycvirt-plat.h"
+    },
+    {
+      "path": "/sysroot/include/tinycvirt-pt.h",
+      "source": "include/tinycvirt-pt.h"
+    },
+    {
+      "path": "/sysroot/include/tinycvirt-sev.h",
+      "source": "include/tinycvirt-sev.h"
+    },
+    {
+      "path": "/sysroot/include/tinycvirt-sgx.h",
+      "source": "include/tinycvirt-sgx.h"
+    },
+    {
+      "path": "/sysroot/include/tinycvirt-svc.h",
+      "source": "include/tinycvirt-svc.h"
+    },
+    {
+      "path": "/sysroot/include/tinycvirt-tdx.h",
+      "source": "include/tinycvirt-tdx.h"
+    },
+    {
+      "path": "/sysroot/include/tinycvirt.h",
+      "source": "include/tinycvirt.h"
+    },
+    {
+      "path": "/sysroot/include/tmmintrin.h",
+      "source": "include/tmmintrin.h"
+    },
+    {
+      "path": "/sysroot/include/unistd.h",
+      "source": "include/unistd.h"
+    },
+    {
+      "path": "/sysroot/include/varargs.h",
+      "source": "include/varargs.h"
+    },
+    {
+      "path": "/sysroot/include/wmmintrin.h",
+      "source": "include/wmmintrin.h"
+    },
+    {
+      "path": "/sysroot/include/xmmintrin.h",
+      "source": "include/xmmintrin.h"
+    }
+  ],
+  "libcIncludeRoot": "freestanding-include",
+  "builtinHeadersFirst": true,
+  "libFiles": [
+    {
+      "binary": true,
+      "path": "/sysroot/lib/libtcc1.a",
+      "source": "lib/riscv64-none/libtcc1.a"
+    },
+    {
+      "binary": true,
+      "path": "/sysroot/lib/libtinycplat.a",
+      "source": "lib/riscv64-none/libtinycplat.a"
+    },
+    {
+      "binary": true,
+      "path": "/sysroot/lib/flatstart.o",
+      "source": "lib/riscv64-none/flatstart.o"
+    },
+    {
+      "binary": true,
+      "path": "/sysroot/lib/libtcc.a",
+      "source": "lib/riscv64-none/libtcc.a"
+    }
+  ],
+  "serviceImage": {
+    "binary": true,
+    "path": "/sysroot/lib/service-riscv64-peer-none.img",
+    "source": "lib/riscv64-none/service-riscv64-peer-none.img"
+  },
+  "servicePlan": {
+    "binary": true,
+    "path": "/sysroot/lib/peerplan-riscv64.bin",
+    "source": "lib/riscv64-none/peerplan-riscv64.bin"
+  }
+}

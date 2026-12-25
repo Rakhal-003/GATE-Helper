@@ -1,0 +1,36 @@
+const CACHE='gate-helper-v4-1-1-rc1-classic4';
+const ASSETS=['./data/lessons.js','./data/extra-lessons.js','./tcc/vfs-store.mjs','./tcc/wasi-fd-layer.mjs','./tcc/tcc-wasm32-wasi.tinyc.js','./tcc/sysroot-manifests.mjs','./tcc/runtime-shims-files.mjs','./tcc/worker.mjs','./tcc/package.json','./tcc/runtime-core.mjs','./tcc/index.mjs','./tcc/runtime-shims.mjs','./tcc/sysroot-manifest.json','./tcc/threads.mjs','./tcc/sysroot-manifests/riscv64-linux-gnu.json','./tcc/sysroot-manifests/arm64-apple-darwin.json','./tcc/sysroot-manifests/aarch64-linux-android.json','./tcc/sysroot-manifests/x86_64-apple-darwin.json','./tcc/sysroot-manifests/x86_64-linux-android.json','./tcc/sysroot-manifests/aarch64-none.json','./tcc/sysroot-manifests/wasm32-wasi.json','./tcc/sysroot-manifests/aarch64-linux-gnu.json','./tcc/sysroot-manifests/x86_64-linux-gnu.json','./tcc/sysroot-manifests/x86_64-windows.json','./tcc/sysroot-manifests/x86_64-none.json','./tcc/sysroot-manifests/riscv64-none.json','./js/studio.js','./js/python-worker.js','./js/c-worker.mjs','./','./index.html','./manifest.webmanifest','./assets/logo.svg','./assets/study.svg','./css/app.css','./css/study.css','./css/visuals.css','./css/assessment.css','./data/syllabus.js','./data/questions.js','./data/resources.js','./js/app.js','./js/study.js','./js/assessment.js','./js/visuals.js','./js/resources.js'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(path=>new Request(new URL(path,self.location.href||self.location.origin),{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('gate-devudu-')||k.startsWith('gate-helper-'))&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{const request=event.request
+if(request.method!=='GET')return
+if(request.url.startsWith('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/')){
+  event.respondWith((async()=>{
+    let cache
+    try{
+      cache=await caches.open('pyodide-0.27.7')
+      const hit=await cache.match(request)
+      if(hit)return hit
+    }catch{} // A disabled or unreadable cache must not block an online run.
+    const response=await fetch(request)
+    if(cache && (response.ok || response.type==='opaque')){
+      try{await cache.put(request,response.clone())}catch{}
+    }
+    return response
+  })())
+  return
+}
+if(new URL(request.url).origin!==self.location.origin)return;
+// A fresh precache must not be overwritten by an older HTTP-cached script.
+const network=fetch(request,{cache:'reload'})
+event.waitUntil(network.then(response=>{
+  if(response.ok&&response.type==='basic'){
+    const copy=response.clone()
+    return caches.open(CACHE).then(cache=>cache.put(request,copy))
+  }
+}).catch(()=>{}))
+event.respondWith(network.catch(async()=>{
+  const cache=await caches.open(CACHE)
+  return await cache.match(request)||(request.mode==='navigate'?await cache.match('./index.html'):Response.error())
+}))
+})

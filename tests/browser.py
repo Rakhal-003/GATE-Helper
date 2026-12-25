@@ -1,0 +1,177 @@
+"""Serve dist at 127.0.0.1:8181 and run from the repository root with Playwright Chromium and axe-core."""
+import json
+import os
+from pathlib import Path
+from playwright.sync_api import expect, sync_playwright
+
+URL = 'http://127.0.0.1:8181/#'
+ROUTES = 'dashboard syllabus library visuals practice mock mistakes resources roadmap personal settings studio'.split()
+
+
+def visit(page, route, target=None):
+    page.goto(URL + route)
+    page.wait_for_function("route => window.GD?.page === route", arg=target or route)
+    content = page.locator('#main').inner_text().strip()
+    assert content and 'module is unavailable' not in content and 'could not open' not in content, route
+
+
+def audit(page):
+    results, overflow = [], []
+    page.add_script_tag(path='node_modules/axe-core/axe.min.js')
+    try:
+        for width, height in [(320,640),(360,800),(390,844),(768,1024),(1280,800),(1920,1080),(1366,768)]:
+            page.set_viewport_size(dict(width=width, height=height))
+            for route in ROUTES:
+                visit(page, route)
+                if page.evaluate('document.documentElement.scrollWidth > innerWidth'):
+                    overflow.append((width, route))
+                violations = page.evaluate("""async () => {
+                    const result = await axe.run(document, {resultTypes:['violations']})
+                    return result.violations
+                }""")
+                results.append(dict(route=route, width=width, violations=violations))
+    finally:
+        Path('axe-report.json').write_text(json.dumps(results, indent=2), encoding='utf-8')
+    print('Total axe violations across route/width pairs:', sum(len(r['violations']) for r in results))
+    serious = [(r['route'], r['width'], v['id']) for r in results
+               for v in r['violations'] if v['impact'] in ('serious', 'critical')]
+    assert not serious, serious
+    assert not overflow, overflow
+
+
+def check_theme_and_exam(page):
+    original = page.locator('html').get_attribute('data-theme')
+    wanted = 'light' if original == 'dark' else 'dark'
+    page.locator('#theme').click()
+    expect(page.locator('html')).to_have_attribute('data-theme', wanted)
+    page.reload()
+    expect(page.locator('html')).to_have_attribute('data-theme', wanted)
+    visit(page, 'assessment', 'mock')
+    expect(page.locator('#top-title')).to_have_text('Exam Studio')
+    page.once('dialog', lambda dialog: dialog.accept())
+    page.locator('[data-start="CS"]').click()
+    expect(page.locator('#as-time')).to_be_visible()
+    assert page.evaluate('GD.state.mockDraft.questions.length') == 65
+    page.once('dialog', lambda dialog: dialog.accept())
+    page.locator('#as-submit').click()
+    expect(page.locator('.as-result-banner')).to_be_visible()
+    assert page.evaluate('GD.state.mockDraft === null && GD.state.history.length === 1')
+    visit(page, 'nope', 'not-found')
+    page.locator('#main a[href="#dashboard"]').click()
+    page.wait_for_function("GD.page === 'dashboard'")
+
+
+def check_studio(page):
+    visit(page, 'studio')
+    page.locator('#lesson').select_option('sum')
+    for count in (1, 2, 3):
+        page.locator('#hint').click()
+        expect(page.locator('#hintSteps li')).to_have_count(count)
+    page.locator('#run').click()
+    status = page.locator('#check')
+    expect(status).to_contain_text('Sample output matches', timeout=20000)
+    src = page.locator('#src')
+    assert src.evaluate("s => s.style.getPropertyValue('--replay')")
+    meter = page.locator('#labProgress progress')
+    expect(meter).to_have_attribute('value', '0')
+    reference = src.input_value()
+    stdin = page.locator('#stdin')
+    stdin.fill('9 8 7 6 5')
+    src.fill('#include <stdio.h>\nint main(void){puts("26");return 0;}')
+    page.locator('#checkAll').click()
+    expect(status).to_contain_text('Expected', timeout=30000)
+    expect(status).to_contain_text('Actual')
+    expect(meter).to_have_attribute('value', '0')
+    src.fill(reference)
+    page.locator('#checkAll').click()
+    expect(status).to_contain_text('All 3 cases matched', timeout=30000)
+    expect(stdin).to_have_value('9 8 7 6 5')
+    page.reload()
+    expect(meter).to_have_attribute('value', '1')
+    src.fill('one\ntwo')
+    src.press('Control+a')
+    src.press('Tab')
+    expect(src).to_have_value('    one\n    two')
+    src.press('Shift+Tab')
+    expect(src).to_have_value('one\ntwo')
+    src.press('Escape')
+    src.press('Tab')
+    expect(stdin).to_be_focused()
+
+
+    src.fill("#include <stdio.h>\nint main(void){ int x = ; return 0; }")
+    page.locator("#run").click()
+    expect(page.locator("#consoleOut")).to_contain_text("main.c:2: error")
+    assert src.evaluate("s => s.value.slice(s.selectionStart,s.selectionEnd)").startswith("int main")
+
+
+def check_offline(page):
+    page.wait_for_function('!!navigator.serviceWorker.controller')
+    page.context.set_offline(True)
+    page.reload()
+    page.locator('select[aria-label=Language]').select_option('Python')
+    page.locator('#run').click()
+    retry = page.locator('#retryPython')
+    expect(retry).to_be_visible(timeout=10000)
+    expect(page.locator('#consoleOut')).to_contain_text('Connect')
+    retry.click()
+    expect(retry).to_be_visible(timeout=10000)
+
+
+def check_warm_python(browser):
+    # Separate profile from the cold-cache Retry test. Use only with CDN access.
+    context = browser.new_context()
+    try:
+        page = context.new_page()
+        visit(page, 'studio')
+        page.wait_for_function('!!navigator.serviceWorker.controller')
+        page.reload()
+        page.locator('select[aria-label=Language]').select_option('Python')
+        page.locator('#src').fill('print(37 * 13)')
+        for offline in [False, True]:
+            context.set_offline(offline)
+            if offline:
+                page.reload()
+            page.locator('#run').click()
+            expect(page.locator('#consoleOut')).to_have_text('481', timeout=65000)
+            print('PASS Python execution', 'warm offline' if offline else 'online')
+    finally:
+        context.close()
+
+
+with sync_playwright() as pw:
+    channel = os.environ.get('GATE_BROWSER', 'chromium')
+    if channel in ('chrome', 'msedge'):
+        browser = pw.chromium.launch(channel=channel)
+    elif channel in ('chromium','firefox','webkit'):
+        browser = getattr(pw, channel).launch()
+    else:
+        raise ValueError('Unknown GATE_BROWSER')
+    print('Testing', channel, browser.version, 'with emulated viewport sizes')
+    try:
+        page = browser.new_page()
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+
+        def console_error(message):
+            if message.type == 'error':
+                errors.append((page.url, message.text))
+
+        page.on('console', console_error)
+        visit(page, 'studio')
+        page.wait_for_function('!!navigator.serviceWorker.controller')
+        audit(page)
+        check_theme_and_exam(page)
+        check_studio(page)
+        assert not errors, errors
+        # The cold offline CDN request intentionally fails. Still check uncaught page errors.
+        page.remove_listener('console', console_error)
+        check_offline(page)
+        assert not errors, errors
+        print('PASS routes, theme, mock, studio, keyboard, offline reload and retry')
+        if os.environ.get('GATE_TEST_PYODIDE') == '1':
+            check_warm_python(browser)
+        else:
+            print('UNVERIFIED warm Python. Use GATE_TEST_PYODIDE=1 with CDN access.')
+    finally:
+        browser.close()
