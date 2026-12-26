@@ -231,3 +231,27 @@ test('Guided examples match the expected results and point to both reference pro
   }
  }
 })
+
+test('Detailed lessons use unique paper-specific IDs and meaningful complete example data',()=>{
+ const ctx=teachingContext()
+ vm.runInContext(load('data/concepts.js'),ctx)
+ const ids=new Set()
+ for(const l of ctx.deepLessons){
+  assert.ok(!ids.has(l.id),l.id);ids.add(l.id)
+  const [subject,topic,child]=l.id.split('/')
+  assert.ok(child && ctx.SYLLABUS.find(s=>s.id===subject)?.topics.some(t=>t.id===topic),l.id)
+  assert.ok(l.idea.length>100 && l.reasoning.length>=3 && l.worked.steps.length>=3 && l.practice.length>=3,l.id)
+  assert.ok(l.visual.rows.every(r=>r.length===l.visual.headers.length),l.id)
+  for(const [q,a] of l.practice)assert.ok(q && a,l.id)
+ }
+ assert.equal(ids.size,9)
+ const cs=ctx.deepLessons.find(l=>l.id==='cs-math/prob/conditional-probability-and-bayes')
+ const da=ctx.deepLessons.find(l=>l.id==='da-prob/prob/conditional-probability-and-bayes')
+ assert.notEqual(cs.worked.question,da.worked.question)
+ ctx.GD={escape:s=>String(s)}
+ vm.runInContext(load('js/concept-lessons.js'),ctx)
+ assert.match(ctx.renderConceptLessons('cs-math','sets'),/Sets and set operations/)
+ assert.doesNotMatch(ctx.renderConceptLessons('cs-math','prob'),/spam/i)
+ assert.match(ctx.renderConceptLessons('da-prob','prob'),/spam/i)
+ assert.equal(ctx.renderConceptLessons('cs-os','cpu'),'')
+})

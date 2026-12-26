@@ -78,6 +78,34 @@ def check_atlas(page):
     page.set_viewport_size(dict(width=1280, height=800))
 
 
+def check_concepts(page):
+    visit(page, 'library')
+    for width in (320,390,1280):
+     page.set_viewport_size(dict(width=width,height=900))
+     for paper,subject,topic,expected,count in [('CS','cs-math','sets','Sets and set operations',3),('CS','cs-math','logic','Propositional logic',2),('CS','cs-math','prob','Conditional probability and Bayes theorem',1),('DA','da-ai','logic','Propositional logic for an AI knowledge base',2),('DA','da-prob','prob','Bayes theorem and conditional evidence in DA',1)]:
+      page.select_option('#library-track',paper)
+      page.locator('[data-library-subject="'+subject+'"]').click()
+      page.locator('[data-learn-topic="'+topic+'"]').click()
+      host=page.locator('[data-topic="'+topic+'"]')
+      expect(host.locator('.concept-lesson')).to_have_count(count)
+      expect(host.locator('.concept-lesson').first.locator('summary').first).to_have_text(expected)
+      host.locator('.concept-lesson').evaluate_all("(els)=>els.forEach(e=>{e.open=true;e.querySelectorAll('details').forEach(d=>d.open=true)})")
+      if page.evaluate('document.documentElement.scrollWidth>innerWidth'):raise Exception('overflow '+subject+' '+str(width))
+      page.add_script_tag(path='node_modules/axe-core/axe.min.js')
+      errs=page.evaluate("async()=> (await axe.run(document,{resultTypes:['violations']})).violations.map(v=>[v.id,v.impact])")
+      print(width,subject,topic,errs)
+      assert not any(e[1] in ['serious','critical'] for e in errs)
+    page.wait_for_function('!!navigator.serviceWorker.controller')
+    page.context.set_offline(True);page.reload()
+    page.wait_for_selector('#library-track')
+    page.select_option('#library-track','DA')
+    page.locator('[data-library-subject=da-prob]').click()
+    page.locator('[data-learn-topic=prob]').click()
+    expect(page.locator('[data-topic=prob] .concept-lesson')).to_contain_text('Bayes theorem and conditional evidence in DA')
+    print('OFFLINE PASS')
+    page.context.set_offline(False)
+    page.set_viewport_size(dict(width=1280,height=800))
+
 def check_studio(page):
     visit(page, 'studio')
     page.locator('#lesson').select_option('bfs')
@@ -216,6 +244,7 @@ with sync_playwright() as pw:
         audit(page)
         check_theme_and_exam(page)
         check_atlas(page)
+        check_concepts(page)
         check_studio(page)
         assert not errors, errors
         # The cold offline CDN request intentionally fails. Still check uncaught page errors.
