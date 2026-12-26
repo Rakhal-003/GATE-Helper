@@ -284,9 +284,8 @@
       topicHost.querySelectorAll("[data-topic]").forEach(el=>{
         const t=topics.find(x=>x.id===el.dataset.topic),k=keyOf(t);
         if(!t)return;
-        if(/algorithm|programming|data structures/i.test(selected.title)){
-          const related=window.lessons.filter(l=>l.title.toLowerCase().split(/[^a-z]+/).some(w=>w.length>3&&t.title.toLowerCase().includes(w)))
-          for(const l of related.slice(0,4)){
+        {
+          for(const l of window.studioLinks?.(selected.id,t.title)||[]){
             const b=document.createElement('button');b.className='btn';b.textContent='Run '+l.title;b.onclick=()=>window.openLesson(l.id);el.append(b)
           }
         }

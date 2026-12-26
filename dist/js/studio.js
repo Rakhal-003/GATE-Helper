@@ -3,7 +3,7 @@ function writeStudioValue(key,value,warning){
  catch{if(warning)GD.toast(warning);return false}
 }
 window.openLesson=function(term){
- const lesson=lessons.find(l=>(l.id+' '+l.title).toLowerCase().includes(term.toLowerCase()))
+ const lesson=lessons.find(l=>l.id===term)||lessons.find(l=>(l.id+' '+l.title).toLowerCase().includes(term.toLowerCase()))
  if(lesson)writeStudioValue('gd.lesson',lesson.id,'Could not save the lesson selection.')
  GD.navigate('studio')
 }
@@ -27,12 +27,13 @@ for i in range(len(a)):
 print(total)`}
 main.innerHTML=`<div class="page-head"><div><h1>Coding Studio</h1><p>Follow the numbered path or choose any lesson. Run uses your input. Check all tests the saved examples without changing your input.</p></div><select id="lesson" aria-label="Algorithm"></select></div>
 <div id="labProgress"></div><section class="guide card"></section>
+<details class="studio-demo card"><summary>Visual Lab · Simulated demonstrations</summary><div id="studioLab"></div></details>
 <div class="coding"><section class="card"><div class="tools"><select aria-label="Language"><option>C</option><option>Python</option></select><button class="btn" id="sample">Reset</button><button class="btn" id="download">Save file</button><button class="btn" id="run">▶ Run</button><button class="btn" id="checkAll">Check all</button></div>
 <div id="saveWarning" role="status"></div>
 <div class="sourceBox"><div id="numbers" aria-hidden="true"></div><textarea wrap="off" aria-describedby="editorKeys" spellcheck="false" autocapitalize="off" aria-label="Source code" id="src"></textarea></div><small id="editorKeys">Tab indents · Shift+Tab outdents · Esc then Tab leaves the editor</small>
 <label>Standard input<textarea rows="2" id="stdin"></textarea></label><small id="help"></small></section>
 <div><section class="card"><h2>Console</h2><p id="check" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><pre aria-live="polite" id="consoleOut"></pre><button class="btn" id="retryPython" hidden>Retry</button></section>
-<section class="card"><h2>Execution replay</h2><p id="step"></p><pre id="current"></pre><div id="variables"></div><fieldset disabled><input aria-label="Execution step" type="range" min="0" value="0"><div class="tools"><button class="btn">Back</button><button class="btn">Play</button><button class="btn">Next</button><select aria-label="Replay speed"><option>1×</option><option>2×</option><option>4×</option></select></div></fieldset></section></div></div>`
+<section class="card"><h2>Execution replay</h2><p id="step"></p><pre id="current"></pre><p id="explainStep"></p><div id="variables"></div><fieldset disabled><input aria-label="Execution step" type="range" min="0" value="0"><div class="tools"><button class="btn">Back</button><button class="btn">Play</button><button class="btn">Next</button><select aria-label="Replay speed"><option>1×</option><option>2×</option><option>4×</option></select></div></fieldset></section></div></div>`
 const $=s=>main.querySelector(s),lang=$('.coding select'),src=$('#src'),run=$('#run'),out=$('#consoleOut'),fs=$('fieldset'),slider=$('fieldset input'),[back,play,next]=fs.querySelectorAll('button')
 const checkAll=$('#checkAll'),status=$('#check')
 const checkedKey=l=>'gd.checked.v1.'+lang.value+'.'+l.id
@@ -47,9 +48,14 @@ function numberLines(){
  numbers.scrollTop=src.scrollTop
 }
 src.onscroll=()=>{numbers.scrollTop=src.scrollTop}
-function clear(){src.style.removeProperty('--replay');stop();retry.hidden=true;fs.disabled=true;$('#check').textContent='';out.textContent='Ready';$('#variables').replaceChildren();$('#current').textContent='';$('#step').textContent='Run to see up to 400 steps.'}
+function clear(){$('#explainStep').textContent='';src.style.removeProperty('--replay');stop();retry.hidden=true;fs.disabled=true;$('#check').textContent='';out.textContent='Ready';$('#variables').replaceChildren();$('#current').textContent='';$('#step').textContent='Run to see up to 400 steps.'}
 const picker=$('#lesson'),esc=GD.escape
-let lesson
+let lesson,closeLab
+const demo=$('.studio-demo')
+demo.ontoggle=()=>{
+ if(!demo.open){closeLab?.();return}
+ if(!closeLab)closeLab=window.renderVisualLab($('#studioLab'),lesson?.id)
+}
 for(const l of lessons)picker.add(new Option(l.group+' · '+l.title,l.id))
 picker.add(new Option('Personal scratchpad','custom'))
 picker.value=localStorage.getItem('gd.lesson')||lessons[0].id
@@ -74,6 +80,7 @@ function showSaveWarning(){
  if(saveWarning.textContent!==message)saveWarning.textContent=message
 }
 function load(){
+if(closeLab){closeLab();closeLab=null;$('#studioLab').replaceChildren();demo.open=false}
 codeUnsaved=inputUnsaved=false
 showSaveWarning()
 progress()
@@ -92,6 +99,21 @@ if(lesson){
  const hints=[l.steps[0],l.steps.slice(1,-1).join(' '),l.steps.at(-1)+' Watch for · '+l.trap]
  checkAll.textContent='Check all ('+l.tests.length+')'
  $('.guide').innerHTML=`<div><h2>${esc(l.title)}</h2><p>${esc(l.idea)}</p><div class="metrics"><span>Time · ${esc(l.time)}</span><span>Space · ${esc(l.space)}</span></div></div><div><button class="btn" id="hint">Show hint 1 of 3</button><ol id="hintSteps" aria-live="polite"></ol></div><details><summary>Compare reference programs</summary><div class="coding"><div>C<pre></pre></div><div>Python<pre></pre></div></div></details>`
+ const teaching=window.studioTeaching?.[l.id]
+ if(teaching){
+   const [c,py,why,predict,answer]=teaching
+   const test=l.tests[1]
+   const statement=(lang,n)=>'<strong>'+lang+' · '+n+'</strong><code>'+esc(l[lang].split('\n')[n-1].trim())+'</code>'
+   $('.guide').insertAdjacentHTML('beforeend',`
+    <details class="studio-concept"><summary>Why it works · Compare C and Python</summary>
+    <p>${esc(why)}</p><ol>${l.steps.map(step=>'<li>'+esc(step)+'</li>').join('')}</ol>
+    <p>Same idea in the reference programs</p>${statement('C',c)}${statement('Python',py)}
+    <p><strong>Common mistake</strong> · ${esc(l.trap)}</p></details>
+    <details class="studio-concept"><summary>Predict before running · ${esc(predict)}</summary>
+    <details><summary>Show answer</summary><p>${esc(answer)}</p></details>
+    <p>Practice on paper. What will the reference program print for this input? Explain your answer.</p>
+    <code>${esc(test.input)}</code><details><summary>Check my prediction</summary><code>${esc(test.expected)}</code></details></details>`)
+ }
  let level=0
  const hint=$('#hint')
  hint.onclick=()=>{
@@ -115,10 +137,44 @@ a.download=picker.value+(lang.value==='C'?'.c':'.py');a.click();setTimeout(()=>U
 src.oninput=()=>{clear();numberLines();codeUnsaved=!writeStudioValue(key,src.value);showSaveWarning()}
 $('#stdin').oninput=()=>{clear();inputUnsaved=!writeStudioValue(key+'.input',$('#stdin').value);showSaveWarning()}
 $('#sample').onclick=()=>{if(confirm('Restore the example code and input?')){localStorage.removeItem(key);localStorage.removeItem(key+'.input');load()}}
+// Compare actual snapshots only. C checkpoints may retain earlier values.
+function explainStep(f,previous){
+ const changes=[]
+ for(const [name,value] of Object.entries(f.vars)){
+   const prior=previous?.vars[name]
+   if(Array.isArray(value)){
+     const j=value.findIndex((v,j)=>JSON.stringify(v)!==JSON.stringify(prior?.[j]))
+     if(Array.isArray(prior)&&prior.length!==value.length)changes.push(name+' length '+prior.length+' → '+value.length)
+     if(j>=0&&Array.isArray(prior))changes.push(name+'['+j+'] '+JSON.stringify(prior[j]??'—')+' → '+JSON.stringify(value[j]))
+     else if(!Array.isArray(prior))changes.push(name+' has '+value.length+' recorded entries')
+   }else if(prior!==value)changes.push(name+(prior===undefined?' = '+JSON.stringify(value):' '+JSON.stringify(prior)+' → '+JSON.stringify(value)))
+ }
+ const python=lang.value==='Python'
+ const label=python?(f.event==='return'?'Returning from this call':'Before this line runs'):'C · last recorded values only'
+ const note=window.studioTeaching?.[lesson?.id]
+ const reference=note&&src.value===lesson[lang.value]
+ const watched=reference&&(python?f.line===note[1]&&f.event==='line':f.line===window.studioCheckpoints[lesson.id])
+ let context=''
+ if(watched){
+   const v=f.vars
+   const n=python?note[1]:note[0]
+   const statement=lines[n-1].trim()
+   context=' Line '+n+' · '+statement+' — '+note[2]
+   if(lesson.id==='sum'&&Array.isArray(v.a)&&Number.isInteger(v.i)&&Number.isFinite(v.total)){
+     const x=v.a[v.i],before=python?v.total:v.total-x
+     context=' Line '+n+' · '+statement+' uses a['+v.i+'] = '+x+'. '+before+' + ('+x+') = '+(before+x)+'.'
+   }
+   if(lesson.id==='linear'&&Array.isArray(v.a)&&Number.isInteger(v.i)){
+     context=' Line '+n+' compares a['+v.i+'] = '+v.a[v.i]+' with the target. An equal value ends the search. Otherwise advance one position.'
+   }
+ }
+ return label+'. '+(changes.slice(0,3).join(' · ')||'No new values in this snapshot.')+context
+}
 function show(i){
 i=Math.max(0,Math.min(i,frames.length-1));slider.value=i
 const f=frames[i];back.disabled=i===0;next.disabled=i===frames.length-1;if(next.disabled)pause()
 $('#step').textContent='Step '+(i+1)+' / '+frames.length+' · Line '+f.line+' · '+(f.stack?.join(' → ')||f.function||'C checkpoint')
+$('#explainStep').textContent=explainStep(f,frames[i-1])
 $('#current').textContent=lines[f.line-1]||''
 src.style.setProperty('--replay',((f.line-1)*24+12)+'px')
 const start=lines.slice(0,f.line-1).reduce((n,l)=>n+l.length+1,0)
@@ -153,7 +209,12 @@ function mismatch(test,output){
    .find(i=>expected[i]!==actual[i])
  if(index===undefined)return ''
  const display=line=>line===undefined?'(missing line)':JSON.stringify(line.slice(0,200))+(line.length>200?'…':'')
- return 'Line '+(index+1)+' differs\nExpected  '+display(expected[index])+'\nActual  '+display(actual[index])
+ const want=expected[index],got=actual[index]
+ const reason=got===undefined?'Missing output line. Check when the program exits.':
+   want===undefined?'Extra output line. Check for debug prints or prompts.':
+   want.trim().split(/\s+/).join(' ')===got.trim().split(/\s+/).join(' ')?'The values match. Check spaces between them.':
+   'Check your logic. '+(window.studioTeaching?.[lesson?.id]?.[5]||lesson?.trap||'Trace the first different value.')
+ return 'Line '+(index+1)+' differs\nExpected  '+display(expected[index])+'\nActual  '+display(actual[index])+'\n'+reason
 }
 function execute(all){
  if(worker){stop();status.textContent='';out.textContent='Stopped';return}

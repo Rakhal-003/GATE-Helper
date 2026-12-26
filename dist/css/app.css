@@ -346,3 +346,8 @@ img.hero-art{width:min(39%,360px);max-height:222px;object-fit:contain;display:bl
 #retryPython[hidden]{display:none}
 
 #reload-update{pointer-events:auto;margin-left:8px}
+.studio-demo{margin-bottom:18px}
+.studio-demo summary{cursor:pointer;font-weight:650;color:var(--blue-ink)}
+.studio-demo[open] summary{margin-bottom:16px}
+.studio-concept code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface2);padding:9px;margin:6px 0 12px;border-radius:8px}
+#explainStep{font-size:14px;line-height:1.5;overflow-wrap:anywhere}

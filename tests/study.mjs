@@ -185,3 +185,32 @@ test('P1 stale tab cannot resurrect deleted or replaced records on an unrelated 
  assert.deepEqual(saved.notes,{third:'C',fourth:'D'})
  assert.equal(saved.progress.second.status,'mastered')
 })
+
+function teachingContext(){
+ const ctx=vm.createContext({})
+ ctx.window=ctx
+ for(const name of ['lessons','extra-lessons','teaching','questions','syllabus'])
+  vm.runInContext(load('data/'+name+'.js'),ctx)
+ return ctx
+}
+test('Every lesson pairs C and Python statements with a real C checkpoint and prediction',()=>{
+ const {lessons,studioTeaching,studioCheckpoints}=teachingContext()
+ assert.equal(lessons.length,39)
+ for(const l of lessons){
+  const [c,py,...text]=studioTeaching[l.id]
+  assert.equal(text.length,4)
+  assert.ok(text.every(v=>v.trim().length>8),l.id)
+  for(const [program,n] of [[l.C,c],[l.Python,py]])
+   assert.match(program.split('\n')[n-1].trim(),/[a-z]/i,l.id)
+  assert.match(l.C.split('\n')[studioCheckpoints[l.id]-1],/TRACE\(|ARRAY\(/,l.id)
+ }
+})
+test('Teaching links cover CS and DA without confusing AI or database trees with BSTs',()=>{
+ const {SYLLABUS,QUESTIONS,studioLinks}=teachingContext()
+ assert.ok(SYLLABUS.flatMap(s=>s.topics.filter(t=>studioLinks(s.id,t.title).length)).length>=28)
+ assert.ok(QUESTIONS.filter(q=>studioLinks(q.subject,q.topic).length).length>=52)
+ assert.equal(studioLinks('cs-ds','Binary search trees')[0].id,'bst')
+ assert.equal(studioLinks('da-ds','Stacks & queues')[1].id,'queue')
+ assert.equal(studioLinks('da-ml','Decision trees').length,0)
+ assert.equal(studioLinks('cs-db','Trees').length,0)
+})

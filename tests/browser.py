@@ -63,7 +63,23 @@ def check_theme_and_exam(page):
 
 def check_studio(page):
     visit(page, 'studio')
+    page.locator('#lesson').select_option('bfs')
+    page.locator('.studio-demo summary').click()
+    expect(page.locator('#vl-mode')).to_have_value('bfs')
+    for demo in ('cpu','paging','gradient','logic','subnet','bayes','sorting','graph'):
+        page.locator('[data-sim="'+demo+'"]').click()
+        expect(page.locator('#studioLab .vl-heading .vl-kicker')).to_contain_text('Simulated')
+        expect(page.locator('#vl-diagram')).to_be_visible()
+    page.locator('.studio-demo summary').click()
     page.locator('#lesson').select_option('sum')
+    expect(page.locator('.studio-concept')).to_have_count(2)
+    expect(page.locator('.studio-concept').first).to_contain_text('total += a[i]')
+    predict = page.locator('.studio-concept').nth(1)
+    predict.locator('summary').first.click()
+    answer = predict.get_by_text('10. The next item is 9')
+    expect(answer).to_be_hidden()
+    predict.get_by_text('Show answer').click()
+    expect(answer).to_be_visible()
     for count in (1, 2, 3):
         page.locator('#hint').click()
         expect(page.locator('#hintSteps li')).to_have_count(count)
@@ -72,6 +88,9 @@ def check_studio(page):
     expect(status).to_contain_text('Sample output matches', timeout=20000)
     src = page.locator('#src')
     assert src.evaluate("s => s.style.getPropertyValue('--replay')")
+    for _ in range(2):
+        page.get_by_role('button', name='Next', exact=True).click()
+    expect(page.locator('#explainStep')).to_contain_text('0 + (7) = 7')
     meter = page.locator('#labProgress progress')
     expect(meter).to_have_attribute('value', '0')
     reference = src.input_value()
@@ -81,6 +100,7 @@ def check_studio(page):
     page.locator('#checkAll').click()
     expect(status).to_contain_text('Expected', timeout=30000)
     expect(status).to_contain_text('Actual')
+    expect(status).to_contain_text('Start at 0')
     expect(meter).to_have_attribute('value', '0')
     src.fill(reference)
     page.locator('#checkAll').click()

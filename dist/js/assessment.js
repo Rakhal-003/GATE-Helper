@@ -135,7 +135,15 @@ window.renderPractice=function(main){
  main.querySelector('#as-shuffle').onclick=()=>go(pool.length>1?shuffle(pool.filter(x=>x.id!==q.id))[0]:q);
  main.querySelector('#as-bookmark').onclick=()=>{let key='question:'+q.id,i=G.state.bookmarks.indexOf(key);if(i<0)G.state.bookmarks.push(key);else G.state.bookmarks.splice(i,1);G.save();window.renderPractice(main)};
  if(!checked){bindAnswer(main,q,()=>practiceAnswer,a=>practiceAnswer=a);main.querySelector('#as-check').onclick=()=>{if(!answered(q,practiceAnswer)){G.toast('Choose an answer first.');return}let status=classify(q,practiceAnswer);G.state.attempts.push({id:q.id,track:q.track,subject:q.subject,answer:practiceAnswer,correct:status==='correct',confidence:main.querySelector('#as-confidence').value,date:new Date().toISOString()});if(status==='incorrect')G.logMistake(q,'Incorrect practice answer');G.recordActivity();G.save();checked=true;window.renderPractice(main)}}
- else{main.querySelector('#as-retry').onclick=()=>go(q);main.querySelector('#as-mistake').onclick=()=>{G.logMistake(q,'Manual review');G.toast('Saved to Mistake Lab.')};main.querySelector('#as-study-concept').onclick=()=>{G.state.subject=q.subject;G.state.track='All';G.save();G.navigate('library')}}
+ else{
+ const study=main.querySelector('#as-study-concept')
+ for(const lesson of window.studioLinks?.(q.subject,q.topic)||[]){
+   const link=document.createElement('button')
+   link.type='button';link.className='btn';link.textContent='Trace '+lesson.title
+   link.onclick=()=>window.openLesson(lesson.id)
+   study.parentElement.append(link)
+ }
+ main.querySelector('#as-retry').onclick=()=>go(q);main.querySelector('#as-mistake').onclick=()=>{G.logMistake(q,'Manual review');G.toast('Saved to Mistake Lab.')};main.querySelector('#as-study-concept').onclick=()=>{G.state.subject=q.subject;G.state.track='All';G.save();G.navigate('library')}}
 };
 // Safe expression parser, no dynamic evaluation. 
 function calculate(expr,degree=false){

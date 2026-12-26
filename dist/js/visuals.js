@@ -163,9 +163,9 @@ const simulations=[
 {id:'bayes',title:'Bayes theorem',track:'CS + DA',icon:'⑂',accent:'yellow',descr:'Update a probability.',intro:'Use a two-stage probability tree to calculate evidence and a posterior hypothesis probability.',controls:()=>field('Prior P(H)','<input id="vl-prior" type="number" value=".3" step=".05" min="0" max="1">')+field('P(E | H)','<input id="vl-sens" type="number" value=".8" step=".05" min="0" max="1">')+field('P(E | ¬H)','<input id="vl-fp" type="number" value=".2" step=".05" min="0" max="1">'),build:get=>probabilitySteps(num(get('vl-prior'),0,1,'Prior must lie between 0 and 1.'),num(get('vl-sens'),0,1,'Likelihood must lie between 0 and 1.'),num(get('vl-fp'),0,1,'Likelihood must lie between 0 and 1.')),draw:drawProbability,learn:'Bayes changes a prior into a posterior using observed evidence. P(H|E) = P(E|H)P(H)/P(E), provided P(E) > 0. Tree terminal branches multiply conditional probabilities.'}
 ];
 let activeTimer=null,renderToken=0;
-function renderVisualLab(container){
+function renderVisualLab(container,example){
  if(activeTimer)clearInterval(activeTimer);const token=++renderToken;let current=simulations[0],steps=[],index=0,playing=false;
- container.innerHTML='<section class="vl-page"><div class="vl-heading"><div><span class="vl-kicker">Interactive learning</span><h1>Visual Lab</h1><p>Explore the mechanics behind the formulas, one step at a time.</p></div><span class="vl-count">'+simulations.length+' simulators</span></div><div class="vl-tabs" role="tablist" aria-label="Choose a simulator">'+simulations.map(s=>'<button type="button" role="tab" class="vl-tab" data-sim="'+s.id+'" aria-selected="false" style="--vl-accent:var(--'+s.accent+')"><span class="vl-icon" aria-hidden="true">'+s.icon+'</span><span><strong>'+s.title+'</strong><small>'+s.descr+'</small></span></button>').join('')+'</div><div id="vl-workspace"></div></section>';
+ container.innerHTML='<section class="vl-page"><div class="vl-heading"><div><span class="vl-kicker">Simulated · Independent of program output</span>'+(container.id==='studioLab'?'<h2>Visual Lab</h2>':'<h1>Visual Lab</h1>')+'<p>Explore the mechanics behind the formulas, one step at a time.</p></div><span class="vl-count">'+simulations.length+' simulators</span></div><div class="vl-tabs" role="tablist" aria-label="Choose a simulator">'+simulations.map(s=>'<button type="button" role="tab" class="vl-tab" data-sim="'+s.id+'" aria-selected="false" style="--vl-accent:var(--'+s.accent+')"><span class="vl-icon" aria-hidden="true">'+s.icon+'</span><span><strong>'+s.title+'</strong><small>'+s.descr+'</small></span></button>').join('')+'</div><div id="vl-workspace"></div></section>';
  const workspace=container.querySelector('#vl-workspace');
  const get=id=>workspace.querySelector('#'+id)?.value||'';
  function stop(){if(activeTimer)clearInterval(activeTimer);activeTimer=null;playing=false;let b=workspace.querySelector('[data-vl="play"]');if(b){b.innerText='Play';b.setAttribute('aria-pressed','false')}}
@@ -186,7 +186,13 @@ function renderVisualLab(container){
  function rebuild(user){stop();try{let newSteps=current.build(get);if(!newSteps.length)throw Error('No simulation steps could be generated.');steps=newSteps;index=0;workspace.querySelector('#vl-error').textContent='';show();if(user)record()}catch(e){workspace.querySelector('#vl-error').textContent=e.message}}
  function play(){if(!steps.length)return;if(index>=steps.length-1){index=0;show()}playing=true;let b=workspace.querySelector('[data-vl="play"]');b.innerText='Pause';b.setAttribute('aria-pressed','true');record();activeTimer=setInterval(()=>{if(!workspace.isConnected||token!==renderToken){stop();return}if(index<steps.length-1){index++;show()}else stop()},Number(get('vl-speed'))||700)}
  container.querySelector('.vl-tabs').addEventListener('click',e=>{let tab=e.target.closest('[data-sim]');if(tab)load(tab.dataset.sim)});
- load(current.id)
+ const graph=['bfs','dfs'].includes(example)
+ load(graph?'graph':current.id)
+ const choice=workspace.querySelector(graph?'#vl-mode':'#vl-algo')
+ if(choice&&Array.from(choice.options).some(o=>o.value===example)){
+   choice.value=example;rebuild(false)
+ }
+ return stop
 }
 window.renderVisualLab=renderVisualLab;
 window.VisualLabAlgorithms={sortSteps,graphSteps,scheduleSteps,pageSteps,gradientSteps,logicSteps,subnetSteps,probabilitySteps};
