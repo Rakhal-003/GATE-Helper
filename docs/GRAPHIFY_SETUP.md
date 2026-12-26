@@ -1,89 +1,39 @@
-# Graphify for GATE Helper — codebase search
+# Graphify for GATE Helper — reusable codebase search
 
-This is an **optional developer tool**, not part of the student-facing GATE Helper website. Graphify builds a persistent code knowledge graph that you can search instead of re-reading the entire repository for every question.
+Graphify is an optional developer tool, not a new website dependency. A source-code snapshot can be generated locally as `graphify-out/graph.json` and `graphify-out/GRAPH_REPORT.md`. A concise [file index](CODEBASE_INDEX.md) is available even without the graph.
 
-Official project: https://github.com/Graphify-Labs/graphify
+## Use a generated graph
 
-## Requirements
-
-- Python 3.11.5–3.14 (Graphify v8 packaging requires >=3.11.5, <3.15).
-- `uv` (recommended) or `pipx`.
-- Git and a local checkout of GATE Helper.
-- An AI coding assistant (e.g. Codex, Claude Code, Cursor) if you want to invoke the assistant skill and extract documentation concepts. **The code-only graph works locally without an LLM.**
-
-## Install locally (Windows PowerShell)
-
-In your terminal:
+With Python 3.11.5–3.14 and uv installed:
 
 ```powershell
-python --version
-uv --version
-uv tool install graphifyy
-uv tool update-shell
+uv tool install graphifyy==0.9.133
+graphify query "Where is the library topic search implemented?"
+graphify def renderLibrary
+graphify outline dist/js/study.js
 ```
 
-Open a **new** PowerShell terminal if `graphify` is not found.
+Run from the repository root after building the graph using the refresh command below. If the CLI is not on PATH, run `uv tool update-shell`, restart the terminal, or use `uvx --from graphifyy==0.9.133 graphify query "Where is library search?"`.
 
-Clone the repository if it is not already present:
+## Refresh after editing source
 
 ```powershell
-git clone https://github.com/Rakhal-003/GATE-Helper.git
-cd GATE-Helper
+uv run --script scripts/graphify_index.py
 ```
 
-**Graphify is intentionally not added to `package.json`**. It is a Python developer CLI; the website remains dependency-free.
+This script pins the verified Graphify release, includes the actual application code under `dist/` (normally ignored by Graphify), excludes `dist/tcc/`, and runs the local AST-only extractor with semantic backends disabled. It refreshes the graph, report and interactive HTML. It checks for core application modules after building. The optional `--force` argument does a full re-extraction. Use this script rather than plain `graphify update .`, because the latter would skip the app's source folder.
 
-For the Codex assistant, install the project-scoped skill:
+The Graphify CLI is separate from Node; `npm start` and `npm test` are unaffected. All generated graph artifacts and caches remain untracked and private. Share a graph only with the owner’s explicit approval.
 
-```powershell
-graphify install --project --platform codex
-```
+## Codex and other coding assistants
 
-For Claude Code, instead run `graphify install --project --platform claude`. For Cursor, use `graphify cursor install --project`. The assistant-specific skill command for Codex is `$graphify`, while Claude Code uses `/graphify`.
+Root AGENTS.md gives graph-first navigation guidance even when the assistant skill is not installed. To install Graphify's optional Codex skill locally, use `graphify install --project --platform codex` and restart Codex. Its generic update guidance must be superseded by the project-specific refresh command above. Do not configure a strict hook that prevents checking source. ChatGPT cloud sessions still need access to the repository and a usable Graphify CLI to query the saved graph.
 
-## Build the persistent index
+## Scope and limitations
 
-Start with the deterministic local source-code pass:
+- The graph maps code symbols and structural relationships. Inferred connections are not guaranteed; verify against source.
+- Study data such as question text, lesson descriptions, and the syllabus may yield zero AST symbols; use the file index and targeted text search for that material. No semantic model was called for the initial build.
+- This setup does not create a new student-facing full-text search UI or index the user's private ChatGPT Library files.
+- Graph queries can reduce repeated reading, but do not guarantee a reduction in ChatGPT/Codex billing or usage.
 
-```powershell
-graphify extract . --code-only
-```
-
-For a complete graph with project documentation, open the repository in your configured AI assistant and run the Graphify skill against `.`; documentation/media semantic extraction requires an appropriately configured model backend. For Codex, request `$graphify .`; for Claude Code, run `/graphify .`.
-
-Typical generated outputs are inside `graphify-out/`:
-
-- `graph.json` — persistent graph you can query later.
-- `graph.html` — interactive graph for navigating modules and dependencies.
-- `GRAPH_REPORT.md` — overview of important connected components.
-
-To investigate how code is connected, use:
-
-```powershell
-graphify query "How are the coding studio lessons connected to the visual lab?"
-graphify query "Which files implement the library and search?"
-graphify explain "Studio"
-```
-
-To refresh after changes, use the assistant's `--update` workflow or `graphify update .` (see current upstream help for available flags). An optional developer-only `graphify hook install` can refresh graph data after commits.
-
-Keep `graphify-out/` on disk to reuse the graph between sessions. It is ignored by Git so that generated/possibly sensitive local indexes are not published accidentally.
-
-## Important distinctions
-
-1. Graphify is for **searching and understanding the project source code and connected technical documentation**. Installing it does **not** automatically create a full-text search box for the GATE exam resource library visible to students.
-2. For student-facing library search, index your existing lessons, notes, questions and resources into a separate on-device search index, and connect that index to the website's Library UI. Do not load the Python CLI in the browser.
-3. Don't assume Graphify lowers ChatGPT token costs. It can reduce repeat codebase-reading work for compatible coding agents, but savings depend on project size and workflow.
-4. Check licensing/privacy before sending any proprietary PDF, notes, or screenshots through a model-backed semantic pass.
-
-## Verify
-
-```powershell
-graphify --help
-graphify query "coding studio"
-npm test
-```
-
-The existing GATE Helper website still runs with `npm start` (Node 24), independently of Graphify.
-
-*Graphify CLI details are based on the Graphify v8 README, checked December 26, 2026.*
+Official Graphify docs: https://github.com/Graphify-Labs/graphify/tree/v8 and https://docs.graphify.com/.

@@ -16,3 +16,9 @@ dist/**/*.map
 *.webp
 *.mp4
 *.webm
+
+# The shipped TCC compiler is third-party runtime, not GATE Helper source.
+dist/tcc/
+
+# Local assistant configuration
+.codex/

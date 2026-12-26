@@ -1,4 +1,4 @@
-# Local Graphify knowledge graph, cache, and reports.
+# Local Graphify graph, report, HTML and caches.
 graphify-out/
 # Python local environments and caches.
 .venv/
