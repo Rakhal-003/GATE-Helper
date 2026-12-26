@@ -61,8 +61,41 @@ def check_theme_and_exam(page):
     page.wait_for_function("GD.page === 'dashboard'")
 
 
+def check_atlas(page):
+    page.set_viewport_size(dict(width=390, height=844))
+    visit(page, 'syllabus')
+    frame = page.locator('.atlas-map-frame')
+    for _ in range(4):
+        page.locator('#atlas-zoomout').click()
+    assert frame.evaluate('f => f.scrollWidth') < 680, 'zoom out does not shrink the map'
+    page.locator('#atlas-fit').click()
+    assert frame.evaluate('f => f.scrollWidth <= f.clientWidth + 1 && f.scrollHeight <= f.clientHeight + 1')
+    page.locator('#atlas-track').select_option('CS')
+    assert frame.evaluate('f => f.scrollWidth <= f.clientWidth + 1 && f.scrollHeight <= f.clientHeight + 1')
+    page.locator('#atlas-track').select_option('All')
+    page.locator('#atlas-reset').click()
+    expect(page.locator('#atlas-reset')).to_have_text('100%')
+    page.set_viewport_size(dict(width=1280, height=800))
+
+
 def check_studio(page):
     visit(page, 'studio')
+    page.locator('#lesson').select_option('bfs')
+    walk = page.locator(".lesson-walk")
+    expect(walk.locator(".walk-map")).to_be_hidden()
+    walk.locator("summary").first.click()
+    expect(walk.locator(".walk-map")).to_be_visible()
+    walk.locator("[data-next]").click()
+    walk.locator("[data-next]").click()
+    expect(walk.locator(".walk-source strong")).to_have_text("Add 1 to the back")
+    walk.locator("[data-lang=Python]").click()
+    expect(walk.locator(".walk-active")).to_contain_text("q.append(v)")
+    walk.locator("[data-reset]").click()
+    expect(walk.locator(".walk-active")).to_contain_text("q = [start]")
+    page.locator('#lesson').select_option('bits')
+    walk.locator("summary").first.click()
+    walk.locator("[data-next]").click()
+    expect(walk.locator(".walk-row").first.locator(".focus-cell i")).to_have_text("0")
     page.locator('#lesson').select_option('bfs')
     page.locator('.studio-demo summary').click()
     expect(page.locator('#vl-mode')).to_have_value('bfs')
@@ -182,6 +215,7 @@ with sync_playwright() as pw:
         page.wait_for_function('!!navigator.serviceWorker.controller')
         audit(page)
         check_theme_and_exam(page)
+        check_atlas(page)
         check_studio(page)
         assert not errors, errors
         # The cold offline CDN request intentionally fails. Still check uncaught page errors.

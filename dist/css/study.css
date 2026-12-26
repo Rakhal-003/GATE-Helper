@@ -35,7 +35,7 @@
  radial-gradient(circle,color-mix(in srgb,var(--muted) 17%,transparent) 1px,transparent 1px);
  background-size:20px 20px;overscroll-behavior:contain;scrollbar-width:thin;cursor:grab}
 .atlas-map-frame:active{cursor:grabbing}
-#atlas-map {min-width:680px;width:100%;padding:.6rem;box-sizing:border-box}
+#atlas-map {width:max(680px,100%);margin:0 auto;padding:.6rem;box-sizing:border-box}
 .atlas-map-svg {width:100%;height:auto;display:block;max-width:none}
 .atlas-column-title{fill:var(--text);font-size:15px;font-weight:750}
 .atlas-edge{stroke:color-mix(in srgb,var(--muted) 60%,var(--border));stroke-width:1.35;fill:none;opacity:.65}

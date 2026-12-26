@@ -351,3 +351,26 @@ img.hero-art{width:min(39%,360px);max-height:222px;object-fit:contain;display:bl
 .studio-demo[open] summary{margin-bottom:16px}
 .studio-concept code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface2);padding:9px;margin:6px 0 12px;border-radius:8px}
 #explainStep{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+
+.lesson-walk{grid-column:1/-1;min-width:0;border-top:1px solid var(--border);padding-top:14px;overflow-wrap:anywhere}
+.walk-top,.walk-nav,.walk-top .tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.walk-top{justify-content:space-between;font-size:1.05rem}
+.walk-top button[aria-pressed=true],.walk-row .focus-cell,.walk-active{background:var(--yellow);color:#22232b;border-color:#735a13}
+.walk-input,.walk-result{font:14px/1.6 monospace;white-space:pre-wrap;padding:6px 0}
+.walk-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.walk-scene,.walk-source{padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.walk-map{display:block;width:100%;max-width:310px;height:auto;margin:auto}
+.walk-row>div{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 12px}
+.walk-row span{display:flex;flex-direction:column;align-items:center;min-width:34px;padding:4px 7px;background:var(--surface2);border:1px solid var(--border);border-radius:7px;font:600 15px/1.4 monospace}
+.walk-row i,.walk-source i{font:12px/1.6 monospace;color:var(--muted)}
+.focus-cell i,.walk-active i{color:inherit}
+.walk-source code{display:block;font:13px/1.65 monospace;background:var(--surface2);margin-top:5px;padding:6px 0;border-radius:7px}
+.walk-source code span{display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:2px 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.walk-nav{margin-top:12px;font-variant-numeric:tabular-nums}
+.walk-nav input{flex:1;min-width:90px;accent-color:var(--blue-ink)}
+@media(max-width:800px){
+ .walk-pair{grid-template-columns:minmax(0,1fr)}
+ .walk-nav input{order:-2;flex-basis:70%}
+ .walk-nav span{order:-1}
+ .walk-nav .btn{font-size:13px;padding:7px}
+}

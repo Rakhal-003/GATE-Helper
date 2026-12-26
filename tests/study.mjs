@@ -214,3 +214,20 @@ test('Teaching links cover CS and DA without confusing AI or database trees with
  assert.equal(studioLinks('da-ml','Decision trees').length,0)
  assert.equal(studioLinks('cs-db','Trees').length,0)
 })
+
+test('Guided examples match the expected results and point to both reference programs',()=>{
+ const ctx=teachingContext()
+ vm.runInContext(load('js/walkthrough.js'),ctx)
+ for(const l of ctx.lessons) for(const t of l.tests){
+  const w=ctx.lessonWalk(l.id,t.input)
+  assert.equal(w.output,t.expected.trim(),l.id)
+  assert.ok(w.steps.length,l.id)
+  for(const s of w.steps){
+   assert.ok(s.action && s.reason && (s.rows.length || s.graph),l.id)
+   for(const [src,n] of [[l.C,s.c],[l.Python,s.py]]){
+    const line=src.split('\n')[n-1]?.trim()
+    assert.ok(line && line!=='}',l.id+' line '+n)
+   }
+  }
+ }
+})

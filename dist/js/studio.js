@@ -25,15 +25,14 @@ total = 0
 for i in range(len(a)):
     total += a[i]
 print(total)`}
-main.innerHTML=`<div class="page-head"><div><h1>Coding Studio</h1><p>Follow the numbered path or choose any lesson. Run uses your input. Check all tests the saved examples without changing your input.</p></div><select id="lesson" aria-label="Algorithm"></select></div>
+main.innerHTML=`<div class="page-head"><div><h1>Coding Studio</h1><p>Choose a concept and step through its example in C or Python. Run uses your input. Check all tests the saved examples without changing your input.</p></div><select id="lesson" aria-label="Algorithm"></select></div>
 <div id="labProgress"></div><section class="guide card"></section>
-<details class="studio-demo card"><summary>Visual Lab · Simulated demonstrations</summary><div id="studioLab"></div></details>
 <div class="coding"><section class="card"><div class="tools"><select aria-label="Language"><option>C</option><option>Python</option></select><button class="btn" id="sample">Reset</button><button class="btn" id="download">Save file</button><button class="btn" id="run">▶ Run</button><button class="btn" id="checkAll">Check all</button></div>
 <div id="saveWarning" role="status"></div>
 <div class="sourceBox"><div id="numbers" aria-hidden="true"></div><textarea wrap="off" aria-describedby="editorKeys" spellcheck="false" autocapitalize="off" aria-label="Source code" id="src"></textarea></div><small id="editorKeys">Tab indents · Shift+Tab outdents · Esc then Tab leaves the editor</small>
 <label>Standard input<textarea rows="2" id="stdin"></textarea></label><small id="help"></small></section>
 <div><section class="card"><h2>Console</h2><p id="check" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><pre aria-live="polite" id="consoleOut"></pre><button class="btn" id="retryPython" hidden>Retry</button></section>
-<section class="card"><h2>Execution replay</h2><p id="step"></p><pre id="current"></pre><p id="explainStep"></p><div id="variables"></div><fieldset disabled><input aria-label="Execution step" type="range" min="0" value="0"><div class="tools"><button class="btn">Back</button><button class="btn">Play</button><button class="btn">Next</button><select aria-label="Replay speed"><option>1×</option><option>2×</option><option>4×</option></select></div></fieldset></section></div></div>`
+<section class="card"><h2>Execution replay</h2><p id="step"></p><pre id="current"></pre><p id="explainStep"></p><div id="variables"></div><fieldset disabled><input aria-label="Execution step" type="range" min="0" value="0"><div class="tools"><button class="btn">Back</button><button class="btn">Play</button><button class="btn">Next</button><select aria-label="Replay speed"><option>1×</option><option>2×</option><option>4×</option></select></div></fieldset></section></div></div><details class="studio-demo card"><summary>Visual Lab · Simulated demonstrations</summary><div id="studioLab"></div></details>`
 const $=s=>main.querySelector(s),lang=$('.coding select'),src=$('#src'),run=$('#run'),out=$('#consoleOut'),fs=$('fieldset'),slider=$('fieldset input'),[back,play,next]=fs.querySelectorAll('button')
 const checkAll=$('#checkAll'),status=$('#check')
 const checkedKey=l=>'gd.checked.v1.'+lang.value+'.'+l.id
@@ -99,6 +98,14 @@ if(lesson){
  const hints=[l.steps[0],l.steps.slice(1,-1).join(' '),l.steps.at(-1)+' Watch for · '+l.trap]
  checkAll.textContent='Check all ('+l.tests.length+')'
  $('.guide').innerHTML=`<div><h2>${esc(l.title)}</h2><p>${esc(l.idea)}</p><div class="metrics"><span>Time · ${esc(l.time)}</span><span>Space · ${esc(l.space)}</span></div></div><div><button class="btn" id="hint">Show hint 1 of 3</button><ol id="hintSteps" aria-live="polite"></ol></div><details><summary>Compare reference programs</summary><div class="coding"><div>C<pre></pre></div><div>Python<pre></pre></div></div></details>`
+ if(window.mountLessonWalk){
+  const box=document.createElement('details'),walk=document.createElement('div')
+  box.className='lesson-walk'
+  box.innerHTML='<summary>Step-by-step walkthrough</summary>'
+  box.append(walk)
+  $('.guide details').before(box)
+  window.mountLessonWalk(walk,l,lang.value)
+ }
  const teaching=window.studioTeaching?.[l.id]
  if(teaching){
    const [c,py,why,predict,answer]=teaching

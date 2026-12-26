@@ -174,16 +174,27 @@
   function renderSyllabus(container) {
     const state=getState();
     let track=state.track||"All", query="", mode="shared", scale=1, showOnlyBookmarked=false;
-    container.innerHTML='<div class="study-module atlas-page"><div class="page-head"><div><p class="study-kicker">Knowledge Atlas</p><h1>Find your next concept</h1><p class="muted">Explore the CS and DA syllabus, shared foundations and recommended prerequisites.</p></div></div><section class="study-syllabus-meta"><div><strong id="atlas-baseline"></strong><p class="muted" id="atlas-meta"></p></div><div class="study-baseline-links" id="atlas-sources"></div></section><div class="atlas-controls"><label class="study-label">Track <select id="atlas-track">'+options([["All","All papers"],["CS","Computer Science"],["DA","Data Science & AI"],["Overlap","CS + DA overlap"],["GA","General Aptitude"]],track)+'</select></label><label class="study-label grow">Search topics <input type="search" id="atlas-query" placeholder="Try dynamic programming or paging"></label><label class="study-label atlas-check"><input type="checkbox" id="atlas-bookmarks"> Bookmarked subjects</label></div><section class="study-panel"><div class="atlas-panel-head"><div><h2>Knowledge map</h2><p class="muted">Select a subject to open its study notes. Shared topic links follow canonical syllabus IDs.</p></div><div class="atlas-mode"><button type="button" data-mode="shared" class="active">Shared topics</button><button type="button" data-mode="prereq">Prerequisites</button></div></div><div class="atlas-map-frame"><div id="atlas-map"></div></div><div class="atlas-graph-controls"><span class="atlas-legend"><i class="dot-blue"></i> CS <i class="dot-green"></i> DA <i class="dot-yellow"></i> Shared / GA</span><div><button type="button" id="atlas-zoomout" aria-label="Zoom out">−</button><button type="button" id="atlas-reset" aria-label="Reset zoom">100%</button><button type="button" id="atlas-zoomin" aria-label="Zoom in">+</button></div></div><div id="atlas-inspector" class="atlas-inspector" aria-live="polite"></div></section><section class="atlas-subjects"><div class="section-head"><h2>Explore subjects</h2><span id="atlas-count" class="muted"></span></div><div id="atlas-subject-grid" class="atlas-subject-grid"></div></section></div>';
+    container.innerHTML='<div class="study-module atlas-page"><div class="page-head"><div><p class="study-kicker">Knowledge Atlas</p><h1>Find your next concept</h1><p class="muted">Explore the CS and DA syllabus, shared foundations and recommended prerequisites.</p></div></div><section class="study-syllabus-meta"><div><strong id="atlas-baseline"></strong><p class="muted" id="atlas-meta"></p></div><div class="study-baseline-links" id="atlas-sources"></div></section><div class="atlas-controls"><label class="study-label">Track <select id="atlas-track">'+options([["All","All papers"],["CS","Computer Science"],["DA","Data Science & AI"],["Overlap","CS + DA overlap"],["GA","General Aptitude"]],track)+'</select></label><label class="study-label grow">Search topics <input type="search" id="atlas-query" placeholder="Try dynamic programming or paging"></label><label class="study-label atlas-check"><input type="checkbox" id="atlas-bookmarks"> Bookmarked subjects</label></div><section class="study-panel"><div class="atlas-panel-head"><div><h2>Knowledge map</h2><p class="muted">Select a subject to open its study notes. Shared topic links follow canonical syllabus IDs.</p></div><div class="atlas-mode"><button type="button" data-mode="shared" class="active">Shared topics</button><button type="button" data-mode="prereq">Prerequisites</button></div></div><div class="atlas-map-frame"><div id="atlas-map"></div></div><div class="atlas-graph-controls"><span class="atlas-legend"><i class="dot-blue"></i> CS <i class="dot-green"></i> DA <i class="dot-yellow"></i> Shared / GA</span><div><button type="button" id="atlas-zoomout" aria-label="Zoom out">−</button><button type="button" id="atlas-reset" aria-label="Reset zoom">100%</button><button type="button" id="atlas-zoomin" aria-label="Zoom in">+</button><button type="button" id="atlas-fit">Fit</button></div></div><div id="atlas-inspector" class="atlas-inspector" aria-live="polite"></div></section><section class="atlas-subjects"><div class="section-head"><h2>Explore subjects</h2><span id="atlas-count" class="muted"></span></div><div id="atlas-subject-grid" class="atlas-subject-grid"></div></section></div>';
     const meta=window.SYLLABUS_META||{};
     container.querySelector("#atlas-baseline").textContent=meta.title || ("Official baseline: GATE "+(meta.year||meta.baselineYear||"latest verified syllabus")+(meta.organizer?" · "+meta.organizer:""));
     container.querySelector("#atlas-meta").textContent=meta.description||meta.status||meta.note||"Future-year syllabi are provisional until officially released. Subject prerequisites are suggested study dependencies.";
     const baseSources=arr(meta.sources).map(s=>({name:s.name||s.title,url:s.url}));
     container.querySelector("#atlas-sources").innerHTML=baseSources.filter(s=>/^https:\/\//.test(s.url||"")).slice(0,4).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.name||"Official source")+'</a>').join("");
     const frame=container.querySelector(".atlas-map-frame");
+    let fitted=false;
+    // Scale that shows the whole diagram inside the frame. 100% is at least 680px wide.
+    function fitScale(){
+      const map=container.querySelector("#atlas-map"),svg=map.querySelector("svg");
+      if(!svg)return 1;
+      const box=svg.viewBox.baseVal,pad=parseFloat(getComputedStyle(map).paddingLeft)*2;
+      const height=parseFloat(getComputedStyle(frame).maxHeight)||frame.clientHeight;
+      const width=Math.min(frame.clientWidth,(height-pad)*box.width/box.height+pad);
+      return Math.min(1,width/Math.max(680,frame.clientWidth));
+    }
+    function fit(){fitted=true;setScale(fitScale());frame.scrollLeft=0;frame.scrollTop=0}
     function setScale(n){
-      scale=Math.max(.65,Math.min(2.2,n));
-      container.querySelector("#atlas-map").style.width=Math.round(scale*100)+"%";
+      scale=Math.max(Math.min(.65,fitScale()),Math.min(2.2,n));
+      container.querySelector("#atlas-map").style.width="calc(max(680px, 100%) * "+scale+")";
       container.querySelector("#atlas-reset").textContent=Math.round(scale*100)+"%";
     }
     function update() {
@@ -201,15 +212,16 @@
         };
         n.addEventListener("click",open);n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
       });
-      setScale(scale);
+      if(fitted)fit();else setScale(scale);
     }
     container.querySelector("#atlas-track").addEventListener("change",e=>{track=e.target.value;if(track!=="GA"){state.track=track;D().save();}update()});
     container.querySelector("#atlas-query").addEventListener("input",e=>{query=e.target.value;update()});
     container.querySelector("#atlas-bookmarks").addEventListener("change",e=>{showOnlyBookmarked=e.target.checked;update()});
     container.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;container.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));update();}));
-    container.querySelector("#atlas-zoomin").addEventListener("click",()=>setScale(scale+.15));
-    container.querySelector("#atlas-zoomout").addEventListener("click",()=>setScale(scale-.15));
-    container.querySelector("#atlas-reset").addEventListener("click",()=>{setScale(1);frame.scrollLeft=0;frame.scrollTop=0});
+    container.querySelector("#atlas-zoomin").addEventListener("click",()=>{fitted=false;setScale(scale+.15)});
+    container.querySelector("#atlas-zoomout").addEventListener("click",()=>{fitted=false;setScale(scale-.15)});
+    container.querySelector("#atlas-fit").addEventListener("click",fit);
+    container.querySelector("#atlas-reset").addEventListener("click",()=>{fitted=false;setScale(1);frame.scrollLeft=0;frame.scrollTop=0});
     // Drag-to-pan; preserve SVG node clicks and natural touch scrolling.
     let drag=null;
     frame.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&!e.target.closest("[data-open-subject],[data-shared-hub]")){drag={x:e.clientX,y:e.clientY,left:frame.scrollLeft,top:frame.scrollTop};frame.setPointerCapture(e.pointerId)}});
