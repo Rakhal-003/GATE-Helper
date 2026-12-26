@@ -1,0 +1,24 @@
+# Graphify should focus on maintained source and study resources.
+# Exclude generated, binary and third-party runtime assets only.
+graphify-out/
+node_modules/
+.git/
+dist/vendor/
+dist/*.wasm
+dist/**/*.wasm
+dist/*.zip
+dist/**/*.zip
+dist/**/*.map
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.mp4
+*.webm
+
+# The shipped TCC compiler is third-party runtime, not GATE Helper source.
+dist/tcc/
+
+# Local assistant configuration
+.codex/
