@@ -1,6 +1,8 @@
 # GATE Helper — CS syllabus coverage
 
 Status: full tracker-level CS and common GA **learning drafts**, not independent academic certification.
+
+Historical CS release snapshot: the subsequent DA update is documented in [DA_COMPLETE_COVERAGE.md](DA_COMPLETE_COVERAGE.md).
 Baseline: official GATE 2027 syllabus (IIT Madras); do not assume a later examination has an unchanged syllabus. College R25 is outside this scope.
 
 ## Coverage

@@ -1,7 +1,7 @@
 // The Study Library reads one chapter at a time. No new persisted state or interpreter.
 (() => {
   'use strict';
-  const courses=()=>[...(window.csProgrammingLessons||[]),...(window.csAlgorithmLessons||[]),...(window.daProgrammingLessons||[]),...(window.csHardwareLessons||[]),...(window.csTheoryLessons||[]),...(window.csSystemsLessons||[]),...(window.csNetworkLessons||[]),...(window.gaLessons||[])];
+  const courses=()=>[...(window.csProgrammingLessons||[]),...(window.csAlgorithmLessons||[]),...(window.daProgrammingLessons||[]),...(window.csHardwareLessons||[]),...(window.csTheoryLessons||[]),...(window.csSystemsLessons||[]),...(window.csNetworkLessons||[]),...(window.gaLessons||[]),...(window.daDatabaseLessons||[]),...(window.daMachineLearningLessons||[]),...(window.daArtificialIntelligenceLessons||[])];
   const topicLessons=(subject,topic)=>courses().filter(l=>l.id.startsWith(subject+'/'+topic+'/'));
   const esc=x=>window.GD.escape(String(x??''));
   const paragraphs=items=>items.map(x=>'<p>'+esc(x)+'</p>').join('');

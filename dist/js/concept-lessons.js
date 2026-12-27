@@ -49,7 +49,7 @@
    body=line(42,y(0),300,y(0))+line(x(0),26,x(0),166);
    for(let i=0;i<=4;i++){const xv=xmin+(xmax-xmin)*i/4,yv=ymin+(ymax-ymin)*i/4;body+=line(x(xv),166,x(xv),170)+label(x(xv),181,round(xv),'font-size="10"')+line(38,y(yv),42,y(yv))+label(34,y(yv)+4,round(yv),'text-anchor="end" font-size="10"')}
    body+='<polyline points="'+points.map(p=>safeNum(x(p[0]))+','+safeNum(y(p[1]))).join(' ')+'" fill="none" class="concept-curve"/>'+points.map(p=>'<circle cx="'+safeNum(x(p[0]))+'" cy="'+safeNum(y(p[1]))+'" r="3" class="concept-point"/>').join('');
-   body+=label(300,195,d.xLabel||'x')+label(40,15,d.yLabel||'y');height=205;
+   body+=label(300,195,d.xLabel||'x','text-anchor="end"')+label(40,15,d.yLabel||'y');height=205;
   }
   if(!body)return '';
   return '<div class="concept-illustration"><svg class="concept-figure generated-diagram" viewBox="'+(viewBox||'0 0 320 '+height)+'" role="img" aria-label="'+e(d.caption)+'" text-anchor="middle">'+body+'</svg><p class="muted">'+e(d.caption)+'</p></div>';
