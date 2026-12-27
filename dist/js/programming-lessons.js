@@ -1,7 +1,7 @@
 // The Study Library reads one chapter at a time. No new persisted state or interpreter.
 (() => {
   'use strict';
-  const courses=()=>[...(window.csProgrammingLessons||[]),...(window.csAlgorithmLessons||[]),...(window.daProgrammingLessons||[])];
+  const courses=()=>[...(window.csProgrammingLessons||[]),...(window.csAlgorithmLessons||[]),...(window.daProgrammingLessons||[]),...(window.csHardwareLessons||[]),...(window.csTheoryLessons||[]),...(window.csSystemsLessons||[]),...(window.csNetworkLessons||[]),...(window.gaLessons||[])];
   const topicLessons=(subject,topic)=>courses().filter(l=>l.id.startsWith(subject+'/'+topic+'/'));
   const esc=x=>window.GD.escape(String(x??''));
   const paragraphs=items=>items.map(x=>'<p>'+esc(x)+'</p>').join('');
@@ -21,8 +21,9 @@
     return '<article class="course-chapter"><header class="course-head"><p class="course-context">'+esc(l.title)+'</p><h5 tabindex="-1" data-chapter-heading>'+esc(c.title)+'</h5><p>'+esc(l.goal)+'</p>'+(l.prerequisites?.length?'<p class="muted course-prerequisite"><strong>Prerequisites:</strong> '+esc(l.prerequisites.join(' · '))+'</p>':'')+'</header>'+
       '<section class="course-section"><h6>Understand the concept</h6>'+paragraphs(c.explanation)+'</section>'+
       '<section class="course-section"><h6>How it works</h6>'+list(c.steps)+window.renderLessonDiagram(c.diagram)+'<h6>Dry run</h6>'+trace(c.trace,c.title)+'</section>'+
+      (c.formulas?.length?'<section class="course-section"><h6>Formulas and why they work</h6>'+c.formulas.map(f=>'<div class="formula-line">'+esc(f.expression)+'</div><p>'+esc(f.meaning)+'</p>').join('')+'</section>':'')+
       (code?'<section class="course-section"><div class="course-code-header"><h6>'+esc(language)+' implementation</h6><button type="button" class="study-action" data-course-copy>Copy code</button></div><p class="muted">Complete example. Predict the output before revealing it.</p><pre class="course-code" role="region" aria-label="'+esc(c.title+' source code')+'" tabindex="0"><code>'+esc(code.source)+'</code></pre>'+reveal('Expected output','<pre class="course-output" tabindex="0" role="region" aria-label="'+esc(c.title+' expected output')+'">'+esc(code.output)+'</pre>')+'</section>':'')+
-      '<section class="course-section"><h6>Efficiency and correctness</h6><p>'+esc(c.complexity)+'</p></section>'+
+      '<section class="course-section"><h6>'+(code?'Efficiency and correctness':'Key properties and assumptions')+'</h6><p>'+esc(c.complexity)+'</p></section>'+
       (links.length?'<section class="course-section course-studio"><h6>Try it in Coding Studio</h6><p>Open a related runnable lesson with step controls. Your existing drafts stay saved.</p><div class="library-tools">'+links.map(x=>'<button class="study-action" type="button" data-course-studio="'+esc(x.id)+'">'+esc(x.title)+' · '+esc(language)+'</button>').join('')+'</div></section>':'')+
       '<section class="course-section course-exam"><h6>GATE-style worked question</h6><p class="course-type">'+esc(q.type)+' · original practice</p><p>'+esc(q.question)+'</p>'+reveal('Show step-by-step solution',list(q.steps)+'<p><strong>Answer:</strong> '+esc(q.answer)+'</p><div class="study-trap"><strong>Exam trap</strong><p>'+esc(q.trap)+'</p></div>')+'</section>'+
       '<section class="course-section"><h6>Practice independently</h6>'+c.practice.map(([prompt,answer])=>'<div class="course-practice"><p>'+esc(prompt)+'</p>'+reveal('Check answer','<p>'+esc(answer)+'</p>')+'</div>').join('')+'</section>'+
