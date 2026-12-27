@@ -118,9 +118,9 @@
 .subject-diagram-scroll{overflow:auto;margin-top:.5rem}
 .subject-diagram svg{min-width:380px;width:100%;display:block;height:auto}
 .subject-diagram-edge{fill:none;stroke:var(--muted);stroke-width:1.4}
-.subject-diagram-node rect{fill:color-mix(in srgb,var(--dc) 22%,var(--surface));stroke:color-mix(in srgb,var(--dc) 65%,var(--border));stroke-width:1.15}
+.subject-diagram-node rect{fill:var(--dc-bg,var(--surface2));stroke:var(--dc-stroke,var(--muted));stroke-width:1.15}
 .subject-diagram-node text{fill:var(--text);font-size:11.5px;font-weight:650}
-.diagram-color-0{--dc:var(--orange)}.diagram-color-1{--dc:var(--blue)}.diagram-color-2{--dc:var(--green)}.diagram-color-3{--dc:var(--yellow)}.diagram-color-4{--dc:var(--red)}
+.diagram-color-0{--dc-bg:var(--orange-soft);--dc-stroke:var(--orange-ink)}.diagram-color-1{--dc-bg:var(--blue-soft);--dc-stroke:var(--blue-ink)}.diagram-color-2{--dc-bg:var(--green-soft);--dc-stroke:var(--green-ink)}.diagram-color-3{--dc-bg:var(--yellow-soft);--dc-stroke:var(--yellow-ink)}.diagram-color-4{--dc-bg:var(--red-soft);--dc-stroke:var(--red-ink)}
 .study-diagram-text{font-size:.78rem;line-height:1.4;color:var(--muted);margin:.35rem 0;padding-left:1.25rem;columns:2;column-gap:1.7rem}
 .study-topic-filters{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:.45rem 0 .8rem}
 .study-topic-filters input[type=search]{flex:1;min-width:min(100%,12rem)}
@@ -192,3 +192,11 @@
 .concept-figure{display:block;width:min(100%,320px);height:auto;margin:auto}
 .concept-practice{border-top:1px solid var(--border);margin-top:10px}
 .study-topic{scroll-margin-top:100px}
+
+.formula-lesson{border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0;background:var(--surface);min-width:0}
+.formula-lesson>summary{font-weight:700;cursor:pointer}
+.formula-lesson h4{font-size:1rem;margin:12px 0 6px}
+.formula-line{font-family:var(--font-mono);font-size:1rem;line-height:1.6;background:var(--blue-soft);color:var(--text);border-left:3px solid var(--blue-ink);padding:10px;margin:10px 0 4px;border-radius:5px;overflow-wrap:anywhere}
+.formula-lesson ol{padding-left:22px;line-height:1.65}
+.formula-lesson li{margin:6px 0}
+.formula-lesson p{line-height:1.65;overflow-wrap:anywhere}

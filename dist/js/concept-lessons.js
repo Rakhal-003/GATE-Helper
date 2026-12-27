@@ -16,9 +16,17 @@ const render=(subject,topic)=>{
   const v=l.visual;
   return '<figure class="concept-visual"><figcaption>'+e(v.caption)+'</figcaption>'+diagram(l)+'<div class="concept-table-scroll" role="region" aria-label="'+e(l.title+' example table')+'" tabindex="0"><table><thead><tr>'+v.headers.map(h=>'<th scope="col">'+e(h)+'</th>').join('')+'</tr></thead><tbody>'+v.rows.map((r,i)=>'<tr'+(v.focus===i?' class="concept-focus"':'')+'><th scope="row">'+e(r[0])+'</th>'+r.slice(1).map(cell=>'<td>'+e(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></figure>';
  }
- return '<section class="concept-lessons" aria-label="Detailed learning lessons"><h4>Learn step by step</h4>'+lessons.map(l=>
+ return '<section class="concept-lessons" aria-label="Detailed learning lessons for '+e(lessons[0].title)+'"><h4>Learn step by step</h4>'+lessons.map(l=>
   '<details class="concept-lesson" data-concept-id="'+e(l.id)+'"><summary>'+e(l.title)+'</summary><p class="concept-goal"><strong>Learning goal</strong> '+e(l.goal)+'</p><p><strong>Predict before reading</strong> '+e(l.predict)+'</p>'+disclosure('Understand the concept',para(l.idea)+'<h5>How and why it works</h5>'+list(l.reasoning))+visual(l)+'<h5>Worked example</h5>'+para(l.worked.question)+disclosure('Show the reasoning',list(l.worked.steps))+'<div class="study-trap"><strong>Common mistake</strong>'+para(l.mistake)+'</div><h5>Check your understanding</h5>'+l.practice.map(([q,a])=>'<div class="concept-practice">'+para(q)+disclosure('Check answer',para(a))+'</div>').join('')+'<h5>Revision</h5>'+para(l.revision)+'<small class="muted">Reference: '+e(l.source)+'. Original examples. Draft pending independent educational review.</small></details>'
  ).join('')+'</section>';
 };
 window.renderConceptLessons=render;
+window.renderFormulaLesson=(subject,topic)=>{
+ const f=window.formulaLessons?.[subject+'/'+topic];
+ if(!f)return '';
+ const e=window.GD.escape;
+ return '<details class="formula-lesson" data-formula-topic="'+e(subject+'/'+topic)+'" open><summary>Formulas and GATE-style worked question</summary><h4>Key formulas</h4>'+
+ f.formulas.map(([formula,meaning])=>'<div class="formula-line">'+e(formula)+'</div><p>'+e(meaning)+'</p>').join('')+
+ '<h4>'+e(f.type)+' original practice</h4><p>'+e(f.question)+'</p><details class="concept-disclosure"><summary>How to solve this question</summary><ol>'+f.steps.map(step=>'<li>'+e(step)+'</li>').join('')+'</ol><p><strong>Answer</strong> '+e(f.answer)+'</p><p><strong>Common exam trap</strong> '+e(f.trap)+'</p></details><small class="muted">Original GATE-style illustration, not a verified previous-year question. Formula revision aid; full lesson coverage and independent review remain pending.</small></details>';
+};
 })();

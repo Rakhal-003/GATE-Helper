@@ -255,3 +255,21 @@ test('Detailed lessons use unique paper-specific IDs and meaningful complete exa
  assert.match(ctx.renderConceptLessons('da-prob','prob'),/spam/i)
  assert.equal(ctx.renderConceptLessons('cs-os','cpu'),'')
 })
+
+test('Every CS and DA mathematics parent has paper-specific symbolic formulas and an original solved question',()=>{
+ const ctx=teachingContext()
+ vm.runInContext(load('data/math-formulas.js'),ctx)
+ const expected=ctx.SYLLABUS.filter(s=>['cs-math','da-prob','da-la','da-opt'].includes(s.id)).flatMap(s=>s.topics.map(t=>s.id+'/'+t.id))
+ assert.deepEqual(Object.keys(ctx.formulaLessons).sort(),Array.from(expected).sort())
+ assert.equal(expected.length,38)
+ for(const [id,f] of Object.entries(ctx.formulaLessons)){
+  assert.ok(f.formulas.length>=2 && f.formulas.every(([eq,meaning])=>eq.length>3&&meaning.length>10),id)
+  assert.ok(f.question && f.steps.length>=3 && f.answer && f.trap,id)
+ }
+ ctx.GD={escape:s=>String(s)}
+ vm.runInContext(load('js/concept-lessons.js'),ctx)
+ assert.match(ctx.renderFormulaLesson('cs-math','prob'),/62\.5/)
+ assert.match(ctx.renderFormulaLesson('da-prob','prob'),/class A/)
+ assert.match(ctx.renderFormulaLesson('cs-math','sets'),/2ⁿ/)
+ assert.equal(ctx.renderFormulaLesson('cs-os','cpu'),'')
+})

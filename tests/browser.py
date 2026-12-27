@@ -78,6 +78,37 @@ def check_atlas(page):
     page.set_viewport_size(dict(width=1280, height=800))
 
 
+def check_diagram_contrast_and_formulas(page):
+    visit(page, 'library')
+    original = page.locator('html').get_attribute('data-theme')
+    count = 0
+    for theme in ('light','dark'):
+        if page.locator('html').get_attribute('data-theme') != theme:
+            page.locator('#theme').click()
+        page.locator('#library-track').select_option('All')
+        subjects = page.locator('[data-library-subject]').evaluate_all('els=>els.map(e=>e.dataset.librarySubject)')
+        assert len(subjects) == 18
+        for subject in subjects:
+            page.locator('[data-library-subject="'+subject+'"]').click()
+            ratios = page.locator('.subject-diagram-node').evaluate_all(r"""els=>{
+              const luminance=s=>{const rgb=s.match(/\d+/g).slice(0,3).map(x=>{x=Number(x)/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};
+              return els.map(el=>{const a=luminance(getComputedStyle(el.querySelector('rect')).fill),b=luminance(getComputedStyle(el.querySelector('text')).fill);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)})
+            }""")
+            assert ratios and min(ratios)>=4.5, (theme,subject,ratios)
+            count+=len(ratios)
+        for subject,n in [('cs-math',15),('da-prob',10),('da-la',8),('da-opt',5)]:
+            page.locator('[data-library-subject="'+subject+'"]').click()
+            expect(page.locator('.formula-lesson')).to_have_count(n)
+            first=page.locator('[data-learn-topic]').first
+            first.click()
+            formula=page.locator('.study-topic[open] .formula-lesson').first
+            expect(formula.locator('.formula-line').first).to_be_visible()
+            formula.locator('.concept-disclosure summary').click()
+            expect(formula.locator('.concept-disclosure')).to_contain_text('Answer')
+    if page.locator('html').get_attribute('data-theme') != original:
+        page.locator('#theme').click()
+    print('PASS diagram text contrast in both themes across',count,'nodes, with math formula navigation')
+
 def check_concepts(page):
     visit(page, 'library')
     for width in (320,390,1280):
@@ -244,6 +275,7 @@ with sync_playwright() as pw:
         audit(page)
         check_theme_and_exam(page)
         check_atlas(page)
+        check_diagram_contrast_and_formulas(page)
         check_concepts(page)
         check_studio(page)
         assert not errors, errors
