@@ -2,9 +2,10 @@ function writeStudioValue(key,value,warning){
  try{localStorage.setItem(key,value);return true}
  catch{if(warning)GD.toast(warning);return false}
 }
-window.openLesson=function(term){
+window.openLesson=function(term,language){
  const lesson=lessons.find(l=>l.id===term)||lessons.find(l=>(l.id+' '+l.title).toLowerCase().includes(term.toLowerCase()))
  if(lesson)writeStudioValue('gd.lesson',lesson.id,'Could not save the lesson selection.')
+ if(language==='C'||language==='Python')writeStudioValue('gd.language',language,'Could not save the language selection.')
  GD.navigate('studio')
 }
 window.studio=function(main){

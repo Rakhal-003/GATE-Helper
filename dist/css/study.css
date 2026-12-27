@@ -211,3 +211,77 @@
 .concept-illustration{margin:12px 0}
 .concept-illustration p{font-size:.9rem;text-align:center;margin:4px auto 12px}
 .concept-lesson{scroll-margin-top:100px}
+
+/* Reading mode: one focused chapter, separate explanation, trace, code and exam practice. */
+.course-overview{min-width:0;margin:14px 0;border:1px solid var(--border);border-radius:9px;padding:12px;background:var(--surface)}
+.course-overview>summary{cursor:pointer;font-weight:650;font-size:.88rem;overflow-wrap:anywhere}
+.library-overview{background:var(--surface2)}
+.concept-nav{margin:0 0 1rem;padding:0 0 1rem}
+.concept-nav h3{font-size:1.1rem;margin:0 .0rem .4rem}
+.concept-nav .library-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.5rem}
+.concept-nav .study-action{text-align:left;line-height:1.4;padding:.65rem .8rem;min-height:44px}
+.course-reader{min-width:0;margin:0 0 1.25rem}
+.course-reader>h4{font-size:1rem;margin:.15rem 0 .75rem}
+.course-toolbar{display:flex;gap:.7rem;align-items:end;flex-wrap:wrap;padding:.75rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px}
+.course-toolbar label{flex:1 1 170px}
+.course-count{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;padding:.65rem .1rem}
+.course-chapter{max-width:78ch;margin:1rem auto 0;min-width:0}
+.course-head{border-bottom:1px solid var(--border);padding:0 0 .9rem}
+.course-head .course-context{color:var(--blue-ink);font-size:.78rem;font-weight:650;margin:0 0 .25rem}
+.course-head h5{font-size:clamp(1.2rem,2vw,1.65rem);line-height:1.3;scroll-margin-top:100px;margin:.15rem 0 .55rem;overflow-wrap:anywhere}
+.course-head p{margin:.45rem 0;font-size:.94rem;line-height:1.65}
+.course-prerequisite{font-size:.82rem!important}
+.course-section{padding:1.15rem 0;border-bottom:1px solid var(--border);min-width:0}
+.course-section h6{font-size:1.05rem;line-height:1.35;margin:0 0 .6rem;color:var(--text)}
+.course-section p,.course-section li{font-size:.95rem;line-height:1.75;overflow-wrap:anywhere;margin:.55rem 0}
+.course-section ol{padding-left:1.4rem;margin:.5rem 0}
+.course-section .concept-illustration{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.7rem;min-width:0;margin:1rem 0}
+.course-section .generated-diagram{max-width:100%;width:min(100%,420px)}
+.course-code-header{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.course-code-header h6{margin:0}
+.course-code,.course-output{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.85rem;margin:.6rem 0;max-width:100%;overflow:auto;font-family:var(--font-mono);font-size:.85rem;line-height:1.6;tab-size:4;white-space:pre}
+.course-code{border-left:3px solid var(--blue-ink)}
+.course-output{border-left:3px solid var(--green-ink)}
+.course-trace{margin:.7rem 0}
+.course-trace table{border-collapse:collapse;width:100%;font-size:.86rem}
+.course-trace th,.course-trace td{border:1px solid var(--border);padding:.5rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.course-trace thead{background:var(--surface2)}
+.course-reveal{margin:.65rem 0;border:1px solid var(--border);border-radius:8px;padding:.7rem;background:var(--surface)}
+.course-reveal>summary{cursor:pointer;font-size:.88rem;font-weight:650;overflow-wrap:anywhere}
+.course-exam{background:var(--surface2);border:1px solid var(--border);border-radius:10px;margin:1rem 0 0;padding:1rem}
+.course-type{font-size:.8rem!important;color:var(--blue-ink);font-weight:650}
+.course-practice+.course-practice{border-top:1px solid var(--border)}
+.course-source{color:var(--muted);font-size:.85rem;padding:.8rem 0;overflow-wrap:anywhere}
+.course-pager{display:flex;justify-content:space-between;gap:.5rem;padding:.7rem 0;flex-wrap:wrap}
+.course-pager button:disabled{opacity:.6;cursor:default}
+.course-pager button:not(:disabled):last-child{background:var(--blue-soft);color:var(--blue-ink);border-color:var(--blue-ink)}
+.course-print{display:none}
+.concept-lesson>summary{font-size:1rem;padding:.35rem 0}
+.concept-lesson[open]{padding:clamp(.65rem,2vw,1rem)}
+.concept-lesson p,.concept-lesson li,.formula-lesson p,.formula-lesson li{max-width:78ch}
+@media(max-width:650px){
+ .course-toolbar{padding:.65rem;gap:.45rem}
+ .course-toolbar label{flex:1 1 100%}
+ .course-count{padding:0}
+ .course-section{padding:.95rem 0}
+ .course-exam{padding:.75rem}
+ .course-code,.course-output{font-size:.79rem;padding:.65rem}
+ .course-trace th,.course-trace td{padding:.45rem}
+}
+@media print{
+ body.study-printing .course-reader{display:none!important}
+ body.study-printing .course-print{display:block!important}
+ body.study-printing .course-print .course-chapter{max-width:none;break-before:page}
+ body.study-printing .course-print button{display:none!important}
+ body.study-printing .course-print pre{white-space:pre-wrap;overflow:visible}
+ body.study-printing .study-topic:has(.course-print){break-inside:auto}
+}
+.course-trace-controls{display:flex;align-items:center;justify-content:flex-start;gap:.6rem;flex-wrap:wrap;margin:.65rem 0}
+.course-trace-controls span{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.course-trace-controls button:disabled{opacity:.62;cursor:default}
+.course-trace tr[aria-current=step]>th{border-left:3px solid var(--yellow-ink)}
+@media print{body.study-printing .course-trace-controls{display:none!important}}
+@media(max-width:650px){
+ .concept-nav .library-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .concept-nav .study-action{min-width:0;overflow-wrap:anywhere;font-size:.8rem}
+}

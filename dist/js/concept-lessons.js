@@ -1,13 +1,7 @@
 // Static lesson renderer. No storage side effects, no HTML supplied by lesson data.
 (() => {
-const render=(subject,topic)=>{
- const lessons=(window.deepLessons||[]).filter(l=>l.id.startsWith(subject+'/'+topic+'/'));
- if(!lessons.length)return '';
- const e=window.GD.escape;
- const para=t=>'<p>'+e(t)+'</p>';
- const list=(items,tag='ol')=>'<'+tag+'>'+items.map(t=>'<li>'+e(t)+'</li>').join('')+'</'+tag+'>';
- const disclosure=(title,content)=>'<details class="concept-disclosure"'+(title==='Understand the concept'?' open':'')+'><summary>'+e(title)+'</summary>'+content+'</details>';
-  function dataDiagram(d){
+ function dataDiagram(d){
+  const e=window.GD.escape;
   if(!d)return '';
   const round=n=>Math.round(Number(n)*100)/100;
   const safeNum=n=>Number.isFinite(Number(n))?round(n):0;
@@ -60,6 +54,15 @@ const render=(subject,topic)=>{
   if(!body)return '';
   return '<div class="concept-illustration"><svg class="concept-figure generated-diagram" viewBox="'+(viewBox||'0 0 320 '+height)+'" role="img" aria-label="'+e(d.caption)+'" text-anchor="middle">'+body+'</svg><p class="muted">'+e(d.caption)+'</p></div>';
  }
+
+ window.renderLessonDiagram=dataDiagram;
+const render=(subject,topic)=>{
+ const lessons=(window.deepLessons||[]).filter(l=>l.id.startsWith(subject+'/'+topic+'/'));
+ if(!lessons.length)return '';
+ const e=window.GD.escape;
+ const para=t=>'<p>'+e(t)+'</p>';
+ const list=(items,tag='ol')=>'<'+tag+'>'+items.map(t=>'<li>'+e(t)+'</li>').join('')+'</'+tag+'>';
+ const disclosure=(title,content)=>'<details class="concept-disclosure"'+(title==='Understand the concept'?' open':'')+'><summary>'+e(title)+'</summary>'+content+'</details>';
 
  function diagram(l){
   if(l.id==='cs-math/sets/sets')return '<svg class="concept-figure" viewBox="0 0 320 170" role="img" aria-label="Venn diagram: A only 1 and 2, intersection 3, B only 4"><circle cx="125" cy="90" r="67" fill="var(--blue-soft)" stroke="var(--blue-ink)" stroke-width="2"/><circle cx="195" cy="90" r="67" fill="var(--orange-soft)" fill-opacity=".55" stroke="var(--orange-ink)" stroke-width="2"/><g fill="var(--text)" text-anchor="middle" font-size="17"><text x="93" y="18">A</text><text x="227" y="18">B</text><text x="102" y="83">1</text><text x="102" y="108">2</text><text x="160" y="95">3</text><text x="218" y="95">4</text></g></svg>';

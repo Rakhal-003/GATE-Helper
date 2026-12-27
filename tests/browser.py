@@ -179,6 +179,73 @@ def check_all_math_lessons(page):
     page.context.set_offline(False)
     page.set_viewport_size(dict(width=1280,height=800))
 
+def check_programming_reader(page):
+    visit(page, 'library')
+    theme_before=page.locator('html').get_attribute('data-theme')
+    language_before=page.evaluate("localStorage.getItem('gd.language') || 'C'")
+    for theme in ('light','dark'):
+        page.set_viewport_size(dict(width=320,height=820))
+        if page.locator('html').get_attribute('data-theme') != theme:
+            page.locator('#theme').click()
+        for paper,subject,example in [('CS','cs-ds','c'),('CS','cs-alg','sort'),('DA','da-ds','python')]:
+            page.locator('#library-track').select_option(paper)
+            page.locator('[data-library-subject="'+subject+'"]').click()
+            expect(page.locator('.library-overview')).not_to_have_attribute('open','')
+            page.locator('[data-learn-topic="'+example+'"]').click()
+            host=page.locator('[data-topic="'+example+'"]')
+            reader=host.locator('.course-reader')
+            expect(reader.locator('.course-chapter')).to_have_count(1)
+            picker=reader.locator('[data-course-select]')
+            count=picker.locator('option').count()
+            assert count>=2, (subject,example,count)
+            first=reader.locator('[data-chapter-heading]').inner_text()
+            expect(reader.locator('.course-code')).to_be_visible()
+            assert reader.locator('.course-section .concept-figure').count()>=1
+            expect(reader.locator('.course-trace')).to_be_visible()
+            reader.locator('[data-trace-next]').click()
+            expect(reader.locator('[data-trace-status]')).to_contain_text('Step 2 of')
+            expect(reader.locator('.course-trace tbody tr').nth(1)).to_have_attribute('aria-current','step')
+            reader.locator('[data-trace-back]').click()
+            expect(reader.locator('.course-trace tbody tr').first).to_have_attribute('aria-current','step')
+            assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(subject,theme)
+            picker.select_option(str(count-1))
+            expect(reader.locator('[data-course-count]')).to_have_text(str(count)+' / '+str(count))
+            expect(reader.locator('[data-course-next]')).to_be_disabled()
+            assert reader.locator('[data-chapter-heading]').inner_text()!=first
+            reader.locator('[data-course-prev]').click()
+            expect(reader.locator('[data-course-count]')).to_have_text(str(count-1)+' / '+str(count))
+            reader.locator('.course-exam summary').click()
+            expect(reader.locator('.course-exam')).to_contain_text('Answer')
+            page.add_script_tag(path='node_modules/axe-core/axe.min.js')
+            issues=page.evaluate("async()=> (await axe.run(document,{resultTypes:['violations']})).violations.map(v=>[v.id,v.impact])")
+            assert not any(v[1] in ('serious','critical') for v in issues),(theme,subject,issues)
+            assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(subject,theme)
+            print('Programming reader',theme,subject,count,issues)
+    page.set_viewport_size(dict(width=1280,height=800))
+    page.locator('#library-track').select_option('DA')
+    page.locator('[data-library-subject="da-ds"]').click()
+    page.locator('[data-learn-topic="search"]').click()
+    reader=page.locator('[data-topic="search"] .course-reader')
+    reader.locator('[data-course-studio]').first.click()
+    page.wait_for_function("GD.page==='studio'")
+    expect(page.locator('.coding select').first).to_have_value('Python')
+    page.locator('.coding select').first.select_option(language_before)
+    page.context.set_offline(True)
+    page.reload()
+    visit(page,'library')
+    page.locator('#library-track').select_option('DA')
+    page.locator('[data-library-subject="da-ds"]').click()
+    page.locator('[data-learn-topic="sort"]').click()
+    reader=page.locator('[data-topic="sort"] .course-reader')
+    reader.locator('[data-course-select]').select_option('1')
+    expect(reader.locator('.course-code')).to_be_visible()
+    expect(reader.locator('.course-trace')).to_be_visible()
+    page.context.set_offline(False)
+    if page.locator('html').get_attribute('data-theme') != theme_before:
+        page.locator('#theme').click()
+    print('PASS programming chapter navigation, Studio language, offline reading')
+
+
 def check_studio(page):
     visit(page, 'studio')
     page.locator('#lesson').select_option('bfs')
@@ -298,7 +365,7 @@ with sync_playwright() as pw:
     if channel in ('chrome', 'msedge'):
         browser = pw.chromium.launch(channel=channel)
     elif channel in ('chromium','firefox','webkit'):
-        browser = getattr(pw, channel).launch()
+        browser = getattr(pw, channel).launch(**({'executable_path': os.environ['GATE_CHROME_EXECUTABLE']} if channel == 'chromium' and os.environ.get('GATE_CHROME_EXECUTABLE') else {}))
     else:
         raise ValueError('Unknown GATE_BROWSER')
     print('Testing', channel, browser.version, 'with emulated viewport sizes')
@@ -320,6 +387,7 @@ with sync_playwright() as pw:
         check_diagram_contrast_and_formulas(page)
         check_concepts(page)
         check_all_math_lessons(page)
+        check_programming_reader(page)
         check_studio(page)
         assert not errors, errors
         # The cold offline CDN request intentionally fails. Still check uncaught page errors.
