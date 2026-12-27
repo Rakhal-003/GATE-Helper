@@ -263,7 +263,7 @@
   function topicMarkup(t,subject) {
     const p=getProgress(t),k=keyOf(t),status=p.status||"not-started",conf=p.confidence||"amber";
     const shared=sharedAcross(t), practiceMatch=practiceTopicMatch(subject.id,t);
-    return '<details class="study-topic" data-topic="'+esc(t.id)+'"><summary><div class="study-topic-name"><strong>'+esc(t.title)+'</strong>'+(shared?'<span class="study-badge study-yellow">Shared</span>':'')+'</div><span class="study-topic-state status-'+esc(status)+'">'+esc(statusLabels[status]||"Not started")+'</span></summary><div class="study-topic-body">'+(window.renderFormulaLesson?.(subject.id,t.id)||'')+(window.renderConceptLessons?.(subject.id,t.id)||'')+blockText(t.summary||"")+(t.formula?'<div class="study-formula">'+blockText(t.formula)+'</div>':'')+(t.example?'<h4>Worked example</h4>'+blockText(t.example):'')+(t.trap?'<div class="study-trap"><strong>Common trap</strong>'+blockText(t.trap)+'</div>':'')+'<div class="study-topic-controls"><label class="study-label">Progress<select data-progress-status>'+options(states,status)+'</select></label><label class="study-label">Confidence<select data-confidence>'+options(Object.entries(confidenceLabels),conf)+'</select></label><button type="button" class="study-action study-action-revise" data-revise>Mark revised</button><button type="button" class="study-action" data-practice-topic>'+(practiceMatch?"Practice this topic":"Practice this subject")+'</button><button type="button" class="study-action" data-bookmark-topic aria-pressed="'+bookmarked("topic",k)+'">'+(bookmarked("topic",k)?"Saved ✓":"Bookmark")+'</button></div><p class="study-revision-label muted" aria-live="polite">'+(p.nextRevision?'Next revision: '+esc(p.nextRevision)+(p.nextRevision<=today()?' · due now':''):'No revision scheduled')+(p.lastRevised?' · last revised '+esc(p.lastRevised):'')+'</p><label class="study-label">Personal note<textarea data-topic-note rows="3" placeholder="What should I remember?">'+esc(getState().notes["topic:"+k]||"")+'</textarea></label></div></details>';
+    return '<details class="study-topic" data-topic="'+esc(t.id)+'"><summary><div class="study-topic-name"><strong>'+esc(t.title)+'</strong>'+(shared?'<span class="study-badge study-yellow">Shared</span>':'')+'</div><span class="study-topic-state status-'+esc(status)+'">'+esc(statusLabels[status]||"Not started")+'</span></summary><div class="study-topic-body">'+(window.renderConceptLessons?.(subject.id,t.id)||'')+(window.renderFormulaLesson?.(subject.id,t.id)||'')+blockText(t.summary||"")+(t.formula?'<div class="study-formula">'+blockText(t.formula)+'</div>':'')+(t.example?'<h4>Worked example</h4>'+blockText(t.example):'')+(t.trap?'<div class="study-trap"><strong>Common trap</strong>'+blockText(t.trap)+'</div>':'')+'<div class="study-topic-controls"><label class="study-label">Progress<select data-progress-status>'+options(states,status)+'</select></label><label class="study-label">Confidence<select data-confidence>'+options(Object.entries(confidenceLabels),conf)+'</select></label><button type="button" class="study-action study-action-revise" data-revise>Mark revised</button><button type="button" class="study-action" data-practice-topic>'+(practiceMatch?"Practice this topic":"Practice this subject")+'</button><button type="button" class="study-action" data-bookmark-topic aria-pressed="'+bookmarked("topic",k)+'">'+(bookmarked("topic",k)?"Saved ✓":"Bookmark")+'</button></div><p class="study-revision-label muted" aria-live="polite">'+(p.nextRevision?'Next revision: '+esc(p.nextRevision)+(p.nextRevision<=today()?' · due now':''):'No revision scheduled')+(p.lastRevised?' · last revised '+esc(p.lastRevised):'')+'</p><label class="study-label">Personal note<textarea data-topic-note rows="3" placeholder="What should I remember?">'+esc(getState().notes["topic:"+k]||"")+'</textarea></label></div></details>';
   }
   function renderLibrary(container) {
     const state=getState();
@@ -290,12 +290,18 @@
     }
     function topicsRefresh(){
       if(!selected)return;
-      const topics=arr(selected.topics).filter(t=>(track!=="Overlap"||selected.track==="GA"||sharedAcross(t))&&(!dueOnly||(getProgress(t).nextRevision&&getProgress(t).nextRevision<=today()))&&(!topicQuery||(t.title+" "+t.summary).toLowerCase().includes(topicQuery.toLowerCase())));
+      const topics=arr(selected.topics).filter(t=>(track!=="Overlap"||selected.track==="GA"||sharedAcross(t))&&(!dueOnly||(getProgress(t).nextRevision&&getProgress(t).nextRevision<=today()))&&(!topicQuery||(t.title+" "+t.summary+" "+(window.deepLessons||[]).filter(l=>l.id.startsWith(selected.id+"/"+t.id+"/")).map(l=>l.title+" "+l.goal).join(" ")).toLowerCase().includes(topicQuery.toLowerCase())));
       const topicHost=doc.querySelector("#library-topics");
       topicHost.innerHTML=topics.length?topics.map(t=>topicMarkup(t,selected)).join(""):'<div class="study-empty">No topics match. Clear the search or revision filter.</div>';
       topicHost.querySelectorAll("[data-topic]").forEach(el=>{
         const t=topics.find(x=>x.id===el.dataset.topic),k=keyOf(t);
         if(!t)return;
+        const chooser=el.querySelector('[data-concept-choice]');
+        if(chooser)chooser.addEventListener('change',()=>{
+          const items=[...el.querySelectorAll('[data-concept-id]')];
+          const match=items.find(l=>l.dataset.conceptId===chooser.value);
+          if(match){items.forEach(l=>l.open=l===match);match.querySelector('summary').focus();match.scrollIntoView({block:'start'});}
+        });
         {
           for(const l of window.studioLinks?.(selected.id,t.title)||[]){
             const b=document.createElement('button');b.className='btn';b.textContent='Run '+l.title;b.onclick=()=>window.openLesson(l.id);el.append(b)
@@ -320,7 +326,7 @@
       if(lessonTopics.length){
         const nav=document.createElement('section');
         nav.className='concept-nav';
-        nav.innerHTML='<h3>Detailed learning</h3><p class="muted">Choose a topic for detailed lessons or formulas and original worked GATE-style questions. Full lessons are still being developed.</p><div class="library-tools">'+lessonTopics.map(t=>'<button type="button" class="study-action" data-learn-topic="'+esc(t.id)+'">'+esc(t.title)+'</button>').join('')+'</div>';
+        nav.innerHTML='<h3>Detailed learning</h3><p class="muted">Choose a topic to learn its individual concepts, explore diagrams and solve original GATE-style questions. Review status is shown in each lesson.</p><div class="library-tools">'+lessonTopics.map(t=>'<button type="button" class="study-action" data-learn-topic="'+esc(t.id)+'">'+esc(t.title)+'</button>').join('')+'</div>';
         doc.querySelector('#library-metric').after(nav);
         nav.querySelectorAll('[data-learn-topic]').forEach(b=>b.onclick=()=>{
           topicQuery='';dueOnly=false;doc.querySelector('#topic-search').value='';doc.querySelector('#topic-due').checked=false;topicsRefresh();

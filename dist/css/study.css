@@ -200,3 +200,14 @@
 .formula-lesson ol{padding-left:22px;line-height:1.65}
 .formula-lesson li{margin:6px 0}
 .formula-lesson p{line-height:1.65;overflow-wrap:anywhere}
+.generated-diagram{width:min(100%,460px);color:var(--text);font-family:var(--font-ui);font-size:13px}
+.generated-diagram text{fill:var(--text)}
+.concept-shape{fill:var(--blue-soft);stroke:var(--blue-ink);stroke-width:1.4}
+.concept-edge{stroke:var(--muted);stroke-width:1.5}
+.concept-curve{stroke:var(--blue-ink);stroke-width:2}
+.concept-point{fill:var(--orange-ink)}
+.concept-edge-label{font-size:10px;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+.concept-graph-label{font-size:11px;font-weight:650}
+.concept-illustration{margin:12px 0}
+.concept-illustration p{font-size:.9rem;text-align:center;margin:4px auto 12px}
+.concept-lesson{scroll-margin-top:100px}

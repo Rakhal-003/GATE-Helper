@@ -234,7 +234,7 @@ test('Guided examples match the expected results and point to both reference pro
 
 test('Detailed lessons use unique paper-specific IDs and meaningful complete example data',()=>{
  const ctx=teachingContext()
- vm.runInContext(load('data/concepts.js'),ctx)
+ for(const file of ['concepts','concepts-cs','concepts-da','concepts-shared','concepts-merge'])vm.runInContext(load('data/'+file+'.js'),ctx)
  const ids=new Set()
  for(const l of ctx.deepLessons){
   assert.ok(!ids.has(l.id),l.id);ids.add(l.id)
@@ -243,8 +243,23 @@ test('Detailed lessons use unique paper-specific IDs and meaningful complete exa
   assert.ok(l.idea.length>100 && l.reasoning.length>=3 && l.worked.steps.length>=3 && l.practice.length>=3,l.id)
   assert.ok(l.visual.rows.every(r=>r.length===l.visual.headers.length),l.id)
   for(const [q,a] of l.practice)assert.ok(q && a,l.id)
+  assert.ok(l.formulas?.length>=2 && l.formulas.every(f=>f.expression&&f.meaning),l.id)
+  assert.ok(l.exam?.type && l.exam?.skill && l.exam?.question && l.exam.steps?.length>=3 && l.exam.answer && l.exam.trap,l.id)
+  if(!['cs-math/sets/sets','cs-math/sets/functions'].includes(l.id))assert.ok(l.diagram?.kind && l.diagram.caption,l.id)
+  for(const d of [l.diagram,...(l.extraDiagrams||[])].filter(Boolean)){
+   assert.ok(['graph','plot','bars','flow'].includes(d.kind)&&d.caption,l.id)
+   if(d.kind==='graph'){
+    const ids=new Set(d.nodes.map(n=>n.id))
+    assert.ok(d.nodes.every(n=>Number.isFinite(n.x)&&Number.isFinite(n.y)&&n.x>=0&&n.x<=320&&n.y>=0&&n.y<=200),l.id)
+    assert.ok(d.edges.every(e=>ids.has(e.from)&&ids.has(e.to)),l.id)
+   }
+   if(d.kind==='plot')assert.ok(d.points.length && d.points.every(p=>p.length===2&&p.every(Number.isFinite)),l.id)
+   if(d.kind==='bars')assert.ok(d.labels.length===d.values.length && d.values.every(Number.isFinite),l.id)
+   if(d.kind==='flow')assert.ok(d.labels.length>=2,l.id)
+  }
  }
- assert.equal(ids.size,9)
+ assert.deepEqual([...ids].sort(),["cs-math/logic/propositional-logic", "cs-math/logic/first-order-logic", "cs-math/sets/sets", "cs-math/sets/relations", "cs-math/sets/functions", "cs-math/orders/partial-orders", "cs-math/orders/lattices", "cs-math/groups/monoids", "cs-math/groups/groups", "cs-math/graph-theory/connectivity", "cs-math/graph-theory/matching", "cs-math/graph-theory/colouring", "cs-math/combinatorics/counting", "cs-math/recurrences/recurrence-relations", "cs-math/recurrences/generating-functions", "cs-math/matrices/matrices-and-determinants", "cs-math/matrices/system-of-linear-equations", "cs-math/eigen/eigenvalues-and-eigenvectors", "cs-math/eigen/lu-decomposition", "cs-math/limits/limits-continuity-differentiability", "cs-math/extrema/maxima-and-minima", "cs-math/mvt/mean-value-theorem", "cs-math/mvt/integration", "cs-math/rv/random-variables", "cs-math/rv/uniform-normal-exponential-poisson-binomial", "cs-math/stats/mean-median-mode-standard-deviation", "cs-math/prob/conditional-probability-and-bayes", "da-prob/count/counting", "da-prob/count/probability-axioms-sample-space-and-events", "da-prob/count/independent-and-mutually-exclusive-events", "da-prob/joint/marginal-conditional-and-joint-probability", "da-prob/prob/conditional-probability-and-bayes", "da-prob/condmom/conditional-expectation-and-variance", "da-prob/stats/mean-median-mode-and-standard-deviation", "da-prob/condmom/correlation-and-covariance", "da-prob/rv/random-variables", "da-prob/pmf-pdf/pmf-pdf-and-cdf", "da-prob/rv/discrete-uniform-and-binomial", "da-prob/extra-dist/discrete-bernoulli", "da-prob/rv/continuous-uniform-exponential-poisson-normal-standard-normal", "da-prob/extra-dist/t-distribution-and-chi-squared", "da-prob/pmf-pdf/conditional-pdf", "da-prob/clt/central-limit-theorem", "da-prob/clt/confidence-intervals", "da-prob/tests/z-t-and-chi-squared-tests", "da-la/spaces/vector-spaces-and-subspaces", "da-la/dependence/linear-dependence-and-independence", "da-la/matrices/matrices", "da-la/special/projection-matrix", "da-la/special/orthogonal-matrix", "da-la/special/idempotent-matrix", "da-la/special/partitioned-matrices", "da-la/quadratic/quadratic-forms", "da-la/matrices/systems-of-linear-equations-and-solutions", "da-la/gaussian/gaussian-elimination", "da-la/eigen/eigenvalues-eigenvectors-and-determinant", "da-la/dependence/rank-and-nullity", "da-la/special/projections", "da-la/eigen/lu-decomposition", "da-la/svd/singular-value-decomposition", "da-opt/functions/functions-of-a-single-variable", "da-opt/limits/limit-continuity-and-differentiability", "da-opt/taylor/taylor-series", "da-opt/extrema/maxima-and-minima", "da-opt/optimize/single-variable-optimization", "da-ai/logic/propositional-logic", "da-ai/logic/predicate-logic"].sort())
+ assert.equal(ids.size,67)
  const cs=ctx.deepLessons.find(l=>l.id==='cs-math/prob/conditional-probability-and-bayes')
  const da=ctx.deepLessons.find(l=>l.id==='da-prob/prob/conditional-probability-and-bayes')
  assert.notEqual(cs.worked.question,da.worked.question)

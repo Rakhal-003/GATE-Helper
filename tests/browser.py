@@ -119,7 +119,7 @@ def check_concepts(page):
       page.locator('[data-learn-topic="'+topic+'"]').click()
       host=page.locator('[data-topic="'+topic+'"]')
       expect(host.locator('.concept-lesson')).to_have_count(count)
-      expect(host.locator('.concept-lesson').first.locator('summary').first).to_have_text(expected)
+      expect(host.locator('.concept-lesson').first.locator('summary').first).to_contain_text(expected)
       host.locator('.concept-lesson').evaluate_all("(els)=>els.forEach(e=>{e.open=true;e.querySelectorAll('details').forEach(d=>d.open=true)})")
       if page.evaluate('document.documentElement.scrollWidth>innerWidth'):raise Exception('overflow '+subject+' '+str(width))
       page.add_script_tag(path='node_modules/axe-core/axe.min.js')
@@ -132,8 +132,50 @@ def check_concepts(page):
     page.select_option('#library-track','DA')
     page.locator('[data-library-subject=da-prob]').click()
     page.locator('[data-learn-topic=prob]').click()
-    expect(page.locator('[data-topic=prob] .concept-lesson')).to_contain_text('Bayes theorem and conditional evidence in DA')
+    expect(page.locator('[data-concept-id="da-prob/prob/conditional-probability-and-bayes"]')).to_be_visible()
     print('OFFLINE PASS')
+    page.context.set_offline(False)
+    page.set_viewport_size(dict(width=1280,height=800))
+
+def check_all_math_lessons(page):
+    visit(page, 'library')
+    initial_theme = page.locator('html').get_attribute('data-theme')
+    cases = [('CS','cs-math',27),('DA','da-prob',18),('DA','da-la',15),('DA','da-opt',5)]
+    page.set_viewport_size(dict(width=320,height=820))
+    for theme in ('light','dark'):
+        if page.locator('html').get_attribute('data-theme') != theme:
+            page.locator('#theme').click()
+        for paper,subject,count in cases:
+            page.locator('#library-track').select_option(paper)
+            page.locator('[data-library-subject="'+subject+'"]').click()
+            host=page.locator('#library-topics')
+            expect(host.locator('.concept-lesson')).to_have_count(count)
+            host.locator('details').evaluate_all('els=>els.forEach(e=>e.open=true)')
+            assert host.locator('.concept-lesson .formula-line').count() >= 2*count
+            assert host.locator('.concept-lesson .concept-figure').count() >= count
+            assert host.locator('.concept-lesson').evaluate_all('els=>els.every(e=>e.querySelector(".concept-figure"))')
+            assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'), (theme,subject)
+            page.add_script_tag(path='node_modules/axe-core/axe.min.js')
+            violations=page.evaluate("async()=> (await axe.run(document,{resultTypes:['violations']})).violations.map(v=>[v.id,v.impact])")
+            assert not any(v[1] in ('serious','critical') for v in violations),(theme,subject,violations)
+            print('Full math expansion',theme,subject,count,violations)
+    if page.locator('html').get_attribute('data-theme') != initial_theme:
+        page.locator('#theme').click()
+    page.context.set_offline(True)
+    page.reload()
+    for paper,subject,topic,child in [
+        ('CS','cs-math','orders','cs-math/orders/lattices'),
+        ('DA','da-la','svd','da-la/svd/singular-value-decomposition'),
+        ('DA','da-opt','taylor','da-opt/taylor/taylor-series')]:
+        page.locator('#library-track').select_option(paper)
+        page.locator('[data-library-subject="'+subject+'"]').click()
+        page.locator('[data-learn-topic="'+topic+'"]').click()
+        picker=page.locator('[data-topic="'+topic+'"] [data-concept-choice]')
+        if picker.count():
+            picker.select_option(child)
+        lesson=page.locator('[data-concept-id="'+child+'"]')
+        expect(lesson.locator('.concept-figure')).to_be_visible()
+        expect(lesson.locator('.formula-line').first).to_be_visible()
     page.context.set_offline(False)
     page.set_viewport_size(dict(width=1280,height=800))
 
@@ -277,6 +319,7 @@ with sync_playwright() as pw:
         check_atlas(page)
         check_diagram_contrast_and_formulas(page)
         check_concepts(page)
+        check_all_math_lessons(page)
         check_studio(page)
         assert not errors, errors
         # The cold offline CDN request intentionally fails. Still check uncaught page errors.

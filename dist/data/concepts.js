@@ -111,5 +111,61 @@ const lessons = [
  revision:'Distinguish prior, likelihood, evidence and posterior. Normalize over every possible class.'
 }
 ];
+const enhancements={
+ 'cs-math/logic/propositional-logic':{
+  formulas:[
+   {expression:'p → q ≡ ¬p ∨ q ≡ ¬q → ¬p',meaning:'The implication and its contrapositive exclude the same violating assignment. The converse is not equivalent in general.'},
+   {expression:'¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q',meaning:'De Morgan laws distribute negation by changing the connective.'},
+   {expression:'Number of assignments = 2ⁿ',meaning:'Each of n distinct atoms can be true or false. Enumerate assignments before deciding tautology or satisfiability.'}],
+  diagram:{kind:'flow',labels:['Write p = transmitting, q = permitted','Test the only violating row: p=T, q=F','If a counterexample exists, the implication fails'],caption:'Use the truth table to test a claim. Only transmission without permission breaks this rule.'},
+  exam:{type:'MSQ-style',skill:'GATE-style tasks often ask which statements are logically equivalent or which follow from premises. Check each option independently.',question:'Select every formula equivalent to ¬(p → q): (A) p ∧ ¬q, (B) ¬p ∨ q, (C) ¬q ∧ p, (D) p ∨ ¬q.',steps:['Replace p → q with ¬p ∨ q.','Negate it using De Morgan: ¬(¬p ∨ q)=p ∧ ¬q.','A is identical. C is identical by commutativity. B is the original implication. D differs when p=T,q=T.'],answer:'A and C',trap:'Negating the consequent alone does not negate an implication.'}
+ },
+ 'cs-math/logic/first-order-logic':{
+  formulas:[
+   {expression:'¬∀x P(x) ≡ ∃x ¬P(x)',meaning:'A universal statement fails if there is any counterexample in its domain.'},
+   {expression:'¬∃x P(x) ≡ ∀x ¬P(x)',meaning:'An existential statement fails if every possible witness fails.'},
+   {expression:'∃!x P(x) ≡ ∃x(P(x) ∧ ∀y(P(y) → y=x))',meaning:'Existence and uniqueness together require a witness and prohibit a second distinct witness.'}],
+  diagram:{kind:'graph',nodes:[{id:'s1',label:'Anu',x:75,y:58},{id:'s2',label:'Bala',x:75,y:142},{id:'t1',label:'A',x:245,y:58},{id:'t2',label:'B',x:245,y:142}],edges:[{from:'s1',to:'t1',label:'passes'},{from:'s2',to:'t2',label:'passes'}],caption:'A witness test may depend on the student. Each student has an edge, but no test receives both edges.'},
+  exam:{type:'MCQ-style',skill:'Translate natural-language quantifiers carefully, then negate by preserving their order.',question:'Which is the negation of ∀x ∃y R(x,y)? (A) ∃x ∀y ¬R(x,y), (B) ∀x ∃y ¬R(x,y), (C) ∃y ∀x R(x,y), (D) ∀x ∀y ¬R(x,y).',steps:['Negate the outer ∀, turning it into ∃x.','Negate ∃y, turning it into ∀y.','Negate the predicate. The result is ∃x ∀y ¬R(x,y), a single x for which every y fails.'],answer:'A',trap:'Moving a quantifier changes variable dependence. Preserve the original nesting.'}
+ },
+ 'cs-math/sets/sets':{
+  formulas:[
+   {expression:'|A ∪ B|=|A|+|B|−|A∩B|',meaning:'The finite intersection is counted twice before subtraction.'},
+   {expression:'|P(A)|=2ⁿ; |A×B|=|A|·|B|',meaning:'n=|A|. A subset corresponds to n binary decisions, while an ordered pair independently chooses one member of each set.'},
+   {expression:'A △ B=(A−B)∪(B−A); Aᶜ=U−A',meaning:'Symmetric difference excludes common elements. Complement is relative to a specified universe U.'}],
+  exam:{type:'NAT-style',skill:'GATE-style counting questions combine inclusion-exclusion with powersets. Convert the requested object to its count before evaluating.',question:'Two sets A and B contain 6 and 5 elements respectively, with 2 in common. How many subsets of A∪B contain one specified element of the intersection?',steps:['First find |A∪B|=6+5−2=9.','The specified element must be included, leaving eight independent membership choices.','Each of the eight may be present or absent. The number is 2⁸=256.'],answer:'256',trap:'Using 2⁹ counts subsets that omit the required element too.'}
+ },
+ 'cs-math/sets/relations':{
+  formulas:[
+   {expression:'R⊆S×S; reflexive ⇔ ∀x∈S: (x,x)∈R',meaning:'A relation is a chosen subset of ordered pairs; reflexivity requires every diagonal pair.'},
+   {expression:'Symmetric: xRy ⇒ yRx; antisymmetric: xRy ∧ yRx ⇒ x=y',meaning:'Symmetry requires reversed edges. Antisymmetry forbids reciprocal edges between different elements.'},
+   {expression:'Transitive: xRy ∧ yRz ⇒ xRz',meaning:'Every path of two relation edges must have its direct relation edge.'}],
+  diagram:{kind:'graph',nodes:[{id:'1',label:'1',x:75,y:100},{id:'2',label:'2',x:160,y:100},{id:'3',label:'3',x:245,y:100}],edges:[{from:'1',to:'2',label:'both ways'},{from:'1',to:'1'},{from:'2',to:'2'},{from:'3',to:'3'}],caption:'The visual relation has self-loops and one reciprocal connection. Its classes are {1,2} and {3}.'},
+  exam:{type:'NAT-style',skill:'A common question combines the definition of equivalence with counting ordered pairs.',question:'An equivalence relation on a set of seven elements has classes of sizes 3, 2, and 2. How many ordered pairs are in the relation?',steps:['Every element in a class relates to every element of that class, including itself.','A class of size k gives k² ordered pairs. Cross-class pairs are absent.','Compute 3²+2²+2²=9+4+4=17.'],answer:'17',trap:'Counting only unordered pairs excludes reciprocal pairs and loops.'}
+ },
+ 'cs-math/sets/functions':{
+  formulas:[
+   {expression:'Injective: f(x)=f(y) ⇒ x=y',meaning:'No two distinct domain inputs collide in the same output. Check the specified domain.'},
+   {expression:'Surjective: ∀b∈B ∃a∈A: f(a)=b',meaning:'Every codomain output must be reached; bijections satisfy this and injectivity.'},
+   {expression:'(g∘f)(x)=g(f(x)); |B|^|A| functions A→B',meaning:'Composition applies f first. Each finite domain member independently chooses one codomain member.'}],
+  exam:{type:'NAT-style',skill:'GATE-style finite mapping problems test the difference between any function and an injection.',question:'How many injective functions exist from a three-element set to a five-element set?',steps:['Choose an output for the first input: five choices.','For the second input exclude that output: four choices; the third has three left.','Multiply independent sequential counts with the restriction: 5×4×3=60.'],answer:'60',trap:'5³ counts every function, including collisions.'}
+ },
+ 'da-ai/logic/propositional-logic':{
+  formulas:[
+   {expression:'KB ⊨ Q ⇔ KB ∧ ¬Q is unsatisfiable',meaning:'Entailment means every truth assignment satisfying the knowledge base also satisfies Q.'},
+   {expression:'(P∨X) ∧ (¬P∨Y) ⇒ X∨Y',meaning:'Resolution eliminates one complementary literal from two clauses.'}],
+  diagram:{kind:'flow',labels:['KB: Smoke → Alarm','Add fact Smoke and negation ¬Alarm','Contradiction, so Alarm is entailed'],caption:'Prove an AI query by ruling out every countermodel.'},
+  exam:{type:'MSQ-style',skill:'Test a knowledge base against each proposed query independently.',question:'KB = {P→Q, Q→R, P}. Select all entailed facts: (A) P, (B) Q, (C) R, (D) ¬R.',steps:['P is explicitly a fact.','Apply P→Q to infer Q, then Q→R to infer R.','The KB has a model with all three true; ¬R fails in that model.'],answer:'A, B and C',trap:'Do not infer arbitrary facts from rules whose antecedents are unknown.'}
+ },
+ 'da-ai/logic/predicate-logic':{
+  formulas:[
+   {expression:'∀x (A(x) → B(x)), A(c) ⇒ B(c)',meaning:'Instantiate the universal rule with c, then apply modus ponens.'},
+   {expression:'¬∀x(A(x)→B(x)) ≡ ∃x(A(x)∧¬B(x))',meaning:'A counterexample is an object satisfying the antecedent but violating the consequent.'}],
+  diagram:{kind:'flow',labels:['Instantiate the rule for r1','Robot(r1) and Charged(r1) are facts','Conclude Ready(r1)'],caption:'Ground the variables and establish every antecedent before inferring the conclusion.'},
+  exam:{type:'MCQ-style',skill:'Distinguish an existential witness from a claim about every object.',question:'Given ∀x Robot(x)→Moves(x) and ∃x Robot(x), which follows? (A) ∀x Moves(x), (B) ∃x Moves(x), (C) ∀x Robot(x), (D) ¬∃x Moves(x).',steps:['The existential gives at least one robot c, whose identity need not be known.','The universal rule applies to c, so Moves(c) holds.','Therefore at least one moving object exists. Nothing guarantees all objects are robots or move.'],answer:'B',trap:'Existential introduction proves at least one witness, not a universal claim.'}
+ }
+};
+for(const l of lessons)Object.assign(l,enhancements[l.id]||{});
+
 window.deepLessons=Object.freeze(lessons);
 })();
