@@ -7,6 +7,6 @@
   },
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node --test --test-concurrency=1 tests/integration.cjs tests/runtime.mjs tests/lessons.mjs tests/offline.mjs tests/study.mjs tests/questions.mjs tests/qa-v41.mjs tests/scoring.mjs tests/programming.mjs tests/cs-coverage.mjs tests/da-coverage.mjs"
+    "test": "node --test --test-concurrency=1 tests/integration.cjs tests/runtime.mjs tests/lessons.mjs tests/offline.mjs tests/study.mjs tests/questions.mjs tests/qa-v41.mjs tests/scoring.mjs tests/programming.mjs tests/dl-accuracy.mjs tests/cs-coverage.mjs tests/da-coverage.mjs"
   }
 }
