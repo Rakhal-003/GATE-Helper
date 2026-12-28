@@ -56,7 +56,7 @@ with sync_playwright() as pw:
     page.wait_for_function("GD.page==='library' && GD.state.subject==='da-ds'")
     topic=page.locator('details.study-topic[data-topic=traversal]')
     expect(topic).to_have_attribute('open','')
-    topic.get_by_role('button',name='Explore in Visual Lab').click()
+    topic.locator('[data-explore-visual=graph]').click()
     expect(page.locator('#vl-paper')).to_have_value('DA')
     expect(page.locator('[data-sim=graph]')).to_have_attribute('aria-pressed','true')
     print('PASS prediction, edited/invalid/reverted inputs, DFS separation, exact paper topic round trip')

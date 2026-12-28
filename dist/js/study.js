@@ -268,7 +268,8 @@
     const formula=window.renderFormulaLesson?.(subject.id,t.id)||"";
     const revision=blockText(t.summary||"")+(t.formula?'<div class="study-formula">'+blockText(t.formula)+'</div>':'')+(t.example?'<h4>Worked example</h4>'+blockText(t.example):'')+(t.trap?'<div class="study-trap"><strong>Common trap</strong>'+blockText(t.trap)+'</div>':'');
     const explain=(!programming&&!detailed)?(window.GD_LEARNING?.explainMarkup(subject.id,t.id,"topic",t.title,[t.summary,t.formula,t.trap])||""):"";
-    const visual=window.GD_VISUAL_PILOT?.find(subject.id,t.id)?'<button type="button" class="study-action" data-explore-visual>Explore in Visual Lab</button>':"";
+    const labs=window.GD_VISUAL?.forTopic(subject.id,t.id)||[];
+    const visual=labs.map(r=>'<button type="button" class="study-action" data-explore-visual="'+esc(r.lab)+'">Explore in Visual Lab'+(labs.length>1?' · '+esc(window.GD_VISUAL.simulations.find(s=>s.id===r.lab)?.title||r.lab):'')+'</button>').join(' ');
     const foundations=window.GD_PREREQUISITES?.markup(window.GD_PREREQUISITES.refs(subject.id,t.id))||"";
     const report=window.GD_REPORT?.button(window.GD_REPORT.forTopic(subject.id,t.id),"Report topic issue")||"";
     const lessonBody=visual+foundations+report+programming+detailed+formula+explain+((programming||detailed)?'<details class="course-overview"><summary>Quick revision notes</summary>'+revision+'</details>':revision);
@@ -314,7 +315,7 @@
       topicHost.querySelectorAll("[data-topic]").forEach(el=>{
         const t=topics.find(x=>x.id===el.dataset.topic),k=keyOf(t);
         if(!t)return;
-        el.querySelector('[data-explore-visual]')?.addEventListener("click",()=>window.GD_VISUAL?.open(selected.id,t.id));
+        el.querySelectorAll('[data-explore-visual]').forEach(b=>b.addEventListener("click",()=>window.GD_VISUAL?.open(selected.id,t.id,b.dataset.exploreVisual)));
         const chooser=el.querySelector('[data-concept-choice]');
         if(chooser)chooser.addEventListener('change',()=>{
           const items=[...el.querySelectorAll('[data-concept-id]')];

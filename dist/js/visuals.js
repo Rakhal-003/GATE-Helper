@@ -164,14 +164,22 @@ const simulations=[
 {id:'subnet',title:'IPv4 subnetting',track:'CS',icon:'▦',accent:'blue',descr:'Split address bits.',intro:'Visualize network bits and host bits, then compute the mask and address range.',controls:()=>field('IPv4 address','<input id="vl-ip" value="192.168.10.73">')+field('CIDR prefix','<input id="vl-prefix" type="number" min="0" max="32" value="27">'),build:get=>subnetSteps(get('vl-ip'),integer(get('vl-prefix'),0,32,'Prefix must be an integer 0–32.')),draw:drawSubnet,learn:'Network = IP AND mask. For ordinary /0 through /30 networks, assignable hosts = 2^(32 − prefix) − 2. /31 permits two point-to-point endpoints; /32 is a host route.'},
 {id:'bayes',title:'Bayes theorem',track:'CS + DA',icon:'⑂',accent:'yellow',descr:'Update a probability.',intro:'Use a two-stage probability tree to calculate evidence and a posterior hypothesis probability.',controls:()=>field('Prior P(H)','<input id="vl-prior" type="number" value=".3" step=".05" min="0" max="1">')+field('P(E | H)','<input id="vl-sens" type="number" value=".8" step=".05" min="0" max="1">')+field('P(E | ¬H)','<input id="vl-fp" type="number" value=".2" step=".05" min="0" max="1">'),build:get=>probabilitySteps(num(get('vl-prior'),0,1,'Prior must lie between 0 and 1.'),num(get('vl-sens'),0,1,'Likelihood must lie between 0 and 1.'),num(get('vl-fp'),0,1,'Likelihood must lie between 0 and 1.')),draw:drawProbability,learn:'Bayes changes a prior into a posterior using observed evidence. P(H|E) = P(E|H)P(H)/P(E), provided P(E) > 0. Tree terminal branches multiply conditional probabilities.'}
 ];
+const contentModules=[window.GD_VISUAL_PILOT,window.GD_VISUAL_LEGACY,window.GD_VISUAL_CS,window.GD_VISUAL_DA,window.GD_VISUAL_EXTRA].filter(Boolean);
+const records=contentModules.flatMap(m=>m.records||[]);
+for(const m of contentModules)if(m.simulations)simulations.push(...m.simulations);
+const surface=window.GD_VISUAL_SURFACE;
+if(surface){const g=simulations.find(s=>s.id==='gradient');g.draw3d=surface.draw;g.drawMap=surface.contour}
+const forTopic=(subject,topic)=>records.filter((r,i)=>r.subject===subject&&r.topic===topic&&records.findIndex(x=>x.subject===subject&&x.topic===topic&&x.lab===r.lab)===i);
+const findRecord=(subject,topic,lab)=>forTopic(subject,topic).find(r=>!lab||r.lab===lab);
+const provider=(lab,step)=>lab==='graph'?window.GD_VISUAL_PILOT:contentModules.find(m=>m.records?.some(r=>r.lab===lab));
 const mounts=new WeakMap();
 let mountNumber=0,pendingSelection=null;
 function unmountWithin(root){
  mounts.get(root)?.destroy();
  root.querySelectorAll?.('[data-vl-root]').forEach(el=>mounts.get(el.parentElement)?.destroy());
 }
-function openVisual(subject,topic){
- const r=window.GD_VISUAL_PILOT?.find(subject,topic);
+function openVisual(subject,topic,lab){
+ const r=findRecord(subject,topic,lab);
  if(!r||!window.GD)return false;
  pendingSelection=r;window.GD.navigate('visuals');return true
 }
@@ -179,11 +187,11 @@ function renderVisualLab(container,example){
  mounts.get(container)?.destroy();
  const P=window.GD_VISUAL_PILOT,uid=++mountNumber,embedded=container.id==='studioLab';
  let selection=!embedded?pendingSelection:null;if(!embedded)pendingSelection=null;
- let current=simulations[0],steps=[],index=0,playing=false,timer=null,applied={},dirty=false,paper=selection?.paper||(window.GD?.state?.track==='DA'?'DA':'CS'),destroyed=false;
+ let current=simulations[0],steps=[],index=0,playing=false,timer=null,applied={},dirty=false,paper=selection?.paper||(window.GD?.state?.track==='DA'?'DA':'CS'),destroyed=false,view='2d',camera={yaw:35,pitch:32,zoom:1};
  const root=document.createElement('section');root.className='vl-page';root.dataset.vlRoot='';
  const abort=new AbortController(),on=(el,event,fn)=>el.addEventListener(event,fn,{signal:abort.signal});
  container.replaceChildren(root);
- root.innerHTML='<div class="vl-heading"><div><p class="vl-kicker">Simulated · Independent of program output</p>'+(embedded?'<h3>Visual Lab</h3>':'<h1>Visual Lab</h1>')+'<p>Explore a concept, predict a step, and explain the result.</p></div><button type="button" class="vl-btn" data-vl-focus aria-pressed="false">Focus view</button></div><div class="vl-catalog"><label class="vl-search-label">Find an experiment<input type="search" placeholder="Search by concept" data-vl-search></label><div class="vl-tabs" role="group" aria-label="Choose an experiment">'+simulations.map(s=>'<button type="button" class="vl-tab" data-sim="'+s.id+'" aria-pressed="false" style="--vl-accent:var(--'+s.accent+')"><span class="vl-icon" aria-hidden="true">'+s.icon+'</span><span><strong>'+s.title+'</strong><small>'+s.track+' · '+s.descr+'</small></span></button>').join('')+'</div><p data-vl-no-results hidden>No experiments match.</p></div><div class="vl-workspace"></div>';
+ root.innerHTML='<div class="vl-heading"><div><p class="vl-kicker">Simulated · Independent of program output</p>'+(embedded?'<h3>Visual Lab</h3>':'<h1>Visual Lab</h1>')+'<p>Explore a concept, predict a step, and explain the result.</p></div><button type="button" class="vl-btn" data-vl-focus aria-pressed="false">Focus view</button></div><div class="vl-catalog"><div class="vl-catalog-filter"><label class="vl-search-label">Find an experiment<input type="search" placeholder="Search by concept" data-vl-search></label><label class="vl-filter-label">Paper / subject<select data-vl-filter><option value="">All experiments</option><option value="CS">Computer Science</option><option value="DA">Data Science &amp; AI</option>'+(window.SYLLABUS||[]).filter(s=>records.some(r=>r.subject===s.id)).map(s=>'<option value="'+esc(s.id)+'">'+esc(s.track+' · '+s.title)+'</option>').join('')+'</select></label></div><div class="vl-list-scroll" role="region" aria-label="Available experiments" tabindex="0"><div class="vl-tabs" role="group" aria-label="Choose an experiment">'+simulations.map(s=>'<button type="button" class="vl-tab" data-sim="'+s.id+'" aria-pressed="false" style="--vl-accent:var(--'+s.accent+')"><span class="vl-icon" aria-hidden="true">'+s.icon+'</span><span><strong>'+s.title+'</strong><small>'+s.track+' · '+s.descr+'</small></span></button>').join('')+'</div></div><p data-vl-no-results hidden>No experiments match.</p></div><div class="vl-workspace"></div>';
  const workspace=root.querySelector('.vl-workspace');
  // Keep familiar IDs on the standalone lab; additional simultaneous mounts get unique IDs.
  const scopeIds=()=>workspace.querySelectorAll('[id]').forEach(el=>{const id=el.id;el.dataset.vlId=id;const existing=document.getElementById(id);if(existing&&existing!==el||Array.from(document.querySelectorAll('[id]')).some(other=>other!==el&&other.id===id))el.id=id+'-'+uid});
@@ -202,22 +210,49 @@ function renderVisualLab(container,example){
  function focusMode(active){root.classList.toggle('vl-focus',active);const b=root.querySelector('[data-vl-focus]');b.setAttribute('aria-pressed',String(active));b.textContent=active?'Exit focus view':'Focus view'}
  on(root,'keydown',e=>{if(e.key==='Escape'&&root.classList.contains('vl-focus')){focusMode(false);root.querySelector('[data-vl-focus]').focus()}});
  on(root.querySelector('[data-vl-focus]'),'click',()=>focusMode(!root.classList.contains('vl-focus')));
- on(root.querySelector('[data-vl-search]'),'input',e=>{let found=0;const term=e.target.value.trim().toLowerCase();root.querySelectorAll('[data-sim]').forEach(b=>{b.hidden=!b.textContent.toLowerCase().includes(term);if(!b.hidden)found++});root.querySelector('[data-vl-no-results]').hidden=found>0});
- function pilotRecord(){return P?.records.find(r=>r.lab===current.id&&r.paper===paper)}
+ function filterCatalog(){
+  let found=0;const term=root.querySelector('[data-vl-search]').value.trim().toLowerCase(),filter=root.querySelector('[data-vl-filter]').value;
+  root.querySelectorAll('[data-sim]').forEach(b=>{const rs=records.filter(r=>r.lab===b.dataset.sim);b.hidden=!(b.textContent+' '+rs.map(r=>r.title).join(' ')).toLowerCase().includes(term)||!!filter&&!rs.some(r=>r.paper===filter||r.subject===filter);if(!b.hidden)found++});
+  root.querySelector('[data-vl-no-results]').hidden=found>0
+ }
+ on(root.querySelector('[data-vl-search]'),'input',filterCatalog);
+ on(root.querySelector('[data-vl-filter]'),'change',filterCatalog);
+ function pilotRecord(){
+  const mode=get('vl-mode')||selection?.mode||example||'bfs';
+  let rs=records.filter(r=>r.lab===current.id&&r.paper===paper&&(current.id!=='graph'||(mode==='dfs'?r.mode==='dfs':r.mode!=='dfs')));
+  if(!rs.length)rs=records.filter(r=>r.lab===current.id&&(current.id!=='graph'||(mode==='dfs'?r.mode==='dfs':r.mode!=='dfs')));
+  return rs.find(r=>r.subject===selection?.subject&&r.topic===selection?.topic)||rs[0]
+ }
+ function currentCodeIds(){
+  const r=pilotRecord();
+  const list=current.id==='sorting'?[get('vl-algo')]:current.id==='graph'?[get('vl-mode')]:Array.isArray(r?.studio)?r.studio:r?.studio?[r.studio]:[];
+  return [...new Set(list.filter(id=>typeof id==='string'&&window.lessons?.some(l=>l.id===id)))]
+ }
  function teaching(){
   const area=q('vl-teaching'),r=pilotRecord(),bfs=current.id==='graph'&&get('vl-mode')==='bfs';
-  const detailed=r&&(current.id==='bayes'||bfs);
-  area.innerHTML=detailed?'<div class="vl-teach-head"><h3>Understand the concept</h3><p>'+esc(r.title)+'</p></div><p>'+esc(r.intro)+'</p><h4>Why it works</h4><p>'+esc(r.why)+'</p>'+(bfs?'<h4>Algorithm</h4><pre class="vl-pseudocode">discover source; enqueue source\nwhile queue not empty:\n  u = dequeue front\n  for each neighbor v of u:\n    if v is undiscovered:\n      discover v; distance[v] = distance[u] + 1\n      enqueue v</pre>':'<h4>Formula</h4><p class="vl-formula">P(H | E) = P(H) × P(E | H) / P(E)</p><p>P(E) = P(H)P(E | H) + P(¬H)P(E | ¬H), for P(E) &gt; 0.</p>')+'<h4>Worked example</h4><p>'+esc(r.example)+'</p><div class="vl-warning"><strong>Common mistake</strong><p>'+esc(r.trap)+'</p></div><h4>Practice independently</h4><p>'+esc(r.question)+'</p><details><summary>Show solution and reasoning</summary><p>'+esc(r.answer)+'</p></details><p class="vl-source">'+esc(r.source)+' Educational review: draft, pending independent expert review.</p>':'<h3>Concept note</h3><p>'+esc(current.learn)+'</p><p>Detailed teaching expansion is planned for this experiment. Use the existing simulation to explore inputs.</p>';
+  workspace.querySelector('.vl-stage-header .vl-kicker').textContent=r?.title||current.track;
+  const algorithm=bfs?'discover source; enqueue source\nwhile queue not empty:\n  u = dequeue front\n  for each neighbor v of u:\n    if v is undiscovered:\n      discover v; distance[v] = distance[u] + 1\n      enqueue v':r?.algorithm||r?.pseudocode;
+  const formula=current.id==='bayes'?'P(H | E) = P(H) × P(E | H) / P(E)\nP(E) = P(H)P(E | H) + P(¬H)P(E | ¬H), for P(E) > 0.':r?.formula||r?.math;
+  area.innerHTML=r?'<div class="vl-teach-head"><h3>Understand the concept</h3><p>'+esc(r.title)+'</p></div><p>'+esc(r.intro)+'</p><h4>Why it works</h4><p>'+esc(r.why)+'</p>'+(algorithm?'<h4>Algorithm</h4><pre class="vl-pseudocode">'+esc(algorithm)+'</pre>':'')+(formula?'<h4>Formula / rule</h4><p class="vl-formula">'+esc(formula)+'</p>':'')+'<h4>Worked example</h4><p>'+esc(r.example)+'</p><div class="vl-warning"><strong>Common mistake</strong><p>'+esc(r.trap)+'</p></div><h4>Practice independently</h4><p>'+esc(r.question)+'</p><details><summary>Show solution and reasoning</summary><p>'+esc(r.answer)+'</p></details><p class="vl-source">'+esc(r.source)+' Educational review: draft, pending independent expert review.</p>':'<h3>Concept note</h3><p>'+esc(current.learn)+'</p><p>Detailed teaching expansion is planned for this experiment. Use the existing simulation to explore inputs.</p>';
   if(r){const link=document.createElement('button');link.type='button';link.className='vl-btn';link.dataset.vlLibrary='';link.textContent='Study this '+r.paper+' topic';area.append(link)}
+  const codeArea=workspace.querySelector('.vl-code-actions'),ids=currentCodeIds();
+  codeArea.hidden=!ids.length;
+  codeArea.innerHTML=ids.map(id=>['C','Python'].map(lang=>'<button type="button" class="vl-btn" data-vl-code="'+lang+'" data-vl-lesson="'+esc(id)+'">'+(ids.length===1?'Open matching':esc(window.lessons.find(l=>l.id===id).title))+' '+lang+' code</button>').join('')).join('')+(ids.length?'<small>Existing Studio examples use their own input; no draft is replaced.</small>':'');
  }
  function load(id){
-  stop();current=simulations.find(s=>s.id===id)||simulations[0];steps=[];applied={};index=0;dirty=false;
+  stop();current=simulations.find(s=>s.id===id)||simulations[0];steps=[];applied={};index=0;dirty=false;view='2d';camera={yaw:35,pitch:32,zoom:1};const papers=[...new Set(records.filter(r=>r.lab===current.id).map(r=>r.paper))];if(papers.length&&!papers.includes(paper))paper=papers[0];
   root.querySelectorAll('[data-sim]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sim===current.id)));
   const r=pilotRecord();
-  workspace.innerHTML='<div class="vl-work-grid"><article class="vl-stage"><header class="vl-stage-header"><div><p class="vl-kicker">'+esc(r?r.title:current.track)+'</p><h'+(embedded?'4':'2')+'>'+esc(current.title)+'</h'+(embedded?'4':'2')+'><p>'+esc(current.intro)+'</p></div></header><div class="vl-canvas" id="vl-diagram"></div><div class="vl-metrics" id="vl-metrics"></div><div class="vl-player"><p class="vl-draft-status" id="vl-draft-status" role="status"></p><div class="vl-player-row"><button type="button" data-vl="prev" class="vl-btn" aria-label="Previous step">←</button><button type="button" data-vl="play" class="vl-btn vl-primary" aria-pressed="false">Play</button><button type="button" data-vl="next" class="vl-btn" aria-label="Next step">→</button><button type="button" data-vl="reset" class="vl-btn">Reset</button><label class="vl-speed">Speed '+sel('vl-speed',[['1300','0.5×'],['700','1×'],['350','2×'],['170','4×']],'700')+'</label></div><div class="vl-progress-row"><input type="range" id="vl-progress" min="0" max="0" value="0" aria-label="Simulation step"><span id="vl-counter">0 / 0</span></div><div class="vl-explain" role="status" aria-live="polite" id="vl-explain"></div><div id="vl-step-detail"></div><div id="vl-predict"></div></div>'+(['sorting','graph'].includes(current.id)?'<div class="vl-code-actions"><button type="button" class="vl-btn" data-vl-code="C">Open matching C code</button><button type="button" class="vl-btn" data-vl-code="Python">Open matching Python code</button><small>Existing Studio examples use their own input; no draft is replaced.</small></div>':'')+'</article><div class="vl-side"><section class="vl-panel"><h3>Experiment settings</h3>'+(r?'<label class="vl-field"><span>Paper-specific learning</span><select id="vl-paper"><option value="CS">Computer Science</option><option value="DA">Data Science &amp; AI</option></select></label>':'')+'<form id="vl-inputs" novalidate>'+current.controls()+'<div class="vl-form-actions"><button class="vl-btn vl-primary" type="submit">Apply inputs</button><button class="vl-btn" type="button" data-vl-revert>Revert edits</button></div><p id="vl-error" class="vl-error" role="alert"></p></form></section><section class="vl-panel vl-concept" id="vl-teaching"></section></div></div>';
-  scopeIds();const toolbar=document.createElement('div');toolbar.className='vl-toolbar';toolbar.append(q('vl-draft-status'),workspace.querySelector('.vl-player-row'),workspace.querySelector('.vl-progress-row'));q('vl-diagram').before(toolbar);if(q('vl-paper'))q('vl-paper').value=paper;
-  for(const el of q('vl-inputs').querySelectorAll('select'))el.removeAttribute('aria-label');
-  if(selection&&selection.lab===id&&id==='graph')q('vl-mode').value='bfs';
+  workspace.innerHTML='<div class="vl-work-grid"><article class="vl-stage"><header class="vl-stage-header"><div><p class="vl-kicker">'+esc(r?r.title:current.track)+'</p><h'+(embedded?'4':'2')+'>'+esc(current.title)+'</h'+(embedded?'4':'2')+'><p>'+esc(current.intro)+'</p></div></header><div class="vl-canvas" id="vl-diagram"></div><div class="vl-metrics" id="vl-metrics"></div><div class="vl-player"><p class="vl-draft-status" id="vl-draft-status" role="status"></p><div class="vl-player-row"><button type="button" data-vl="prev" class="vl-btn" aria-label="Previous step">←</button><button type="button" data-vl="play" class="vl-btn vl-primary" aria-pressed="false">Play</button><button type="button" data-vl="next" class="vl-btn" aria-label="Next step">→</button><button type="button" data-vl="reset" class="vl-btn">Reset</button><label class="vl-speed">Speed '+sel('vl-speed',[['1300','0.5×'],['700','1×'],['350','2×'],['170','4×']],'700')+'</label></div><div class="vl-progress-row"><input type="range" id="vl-progress" min="0" max="0" value="0" aria-label="Simulation step"><span id="vl-counter">0 / 0</span></div><div class="vl-explain" role="status" aria-live="polite" id="vl-explain"></div><div id="vl-step-detail"></div><div id="vl-predict"></div></div><div class="vl-code-actions" hidden></div>'+'</article><div class="vl-side"><section class="vl-panel"><h3>Experiment settings</h3>'+(r?'<label class="vl-field"><span>Paper-specific learning</span><select id="vl-paper">'+papers.map(p=>'<option value="'+esc(p)+'">'+(p==='CS'?'Computer Science':p==='DA'?'Data Science &amp; AI':esc(p))+'</option>').join('')+'</select></label>':'')+'<form id="vl-inputs" novalidate>'+current.controls()+'<div class="vl-form-actions"><button class="vl-btn vl-primary" type="submit">Apply inputs</button><button class="vl-btn" type="button" data-vl-revert>Revert edits</button></div><p id="vl-error" class="vl-error" role="alert"></p></form></section><section class="vl-panel vl-concept" id="vl-teaching"></section></div></div>';
+  scopeIds();const toolbar=document.createElement('div');toolbar.className='vl-toolbar';toolbar.append(q('vl-draft-status'),workspace.querySelector('.vl-player-row'),workspace.querySelector('.vl-progress-row'));q('vl-diagram').before(toolbar);
+  if(current.draw3d||current.drawMap){
+   const views=document.createElement('div');views.className='vl-views';
+   views.innerHTML='<label>View<select data-vl-view><option value="2d">2D diagram</option>'+(current.drawMap?'<option value="map">2D loss map</option>':'')+(current.draw3d?'<option value="3d">3D projection</option>':'')+'</select></label><div data-vl-camera hidden><label>Rotation <input type="range" data-camera="yaw" min="-180" max="180" value="35"></label><label>Elevation <input type="range" data-camera="pitch" min="15" max="75" value="32"></label><label>Zoom <input type="range" data-camera="zoom" min=".65" max="1.5" step=".05" value="1"></label><button type="button" class="vl-btn" data-vl-camera-reset>Reset view</button></div><p data-vl-view-status role="status"></p>';
+   q('vl-diagram').before(views)
+  }
+  if(q('vl-paper'))q('vl-paper').value=paper;
+  for(const el of q('vl-inputs').querySelectorAll('select'))if(el.closest('label'))el.removeAttribute('aria-label');
+  if(selection&&selection.lab===id&&id==='graph')q('vl-mode').value=selection.mode||'bfs';
   else if(['bfs','dfs'].includes(example)&&id==='graph')q('vl-mode').value=example;
   else if(id==='sorting'&&['bubble','selection','insertion'].includes(example))q('vl-algo').value=example;
   rebuild(false)
@@ -231,17 +266,34 @@ function renderVisualLab(container,example){
   workspace.querySelector('[data-vl-revert]').disabled=!dirty||!steps.length;
   q('vl-predict').querySelectorAll('input,button').forEach(b=>b.disabled=unavailable);
  }
+ function renderDiagram(){
+  if(!steps.length)return null;
+  const s=steps[index],diagram=q('vl-diagram');
+  let out;
+  try{
+   out=view==='3d'&&current.draw3d?current.draw3d(s,get,camera,steps,index):view==='map'&&current.drawMap?current.drawMap(s,get,camera,steps,index):current.draw(s,get);
+   if(!out||typeof out.html!=='string'||typeof out.metrics!=='string')throw Error('Invalid view');
+  }catch(e){
+   if(view==='2d')throw e;
+   view='2d';workspace.querySelector('[data-vl-view]').value='2d';workspace.querySelector('[data-vl-camera]').hidden=true;workspace.querySelector('[data-vl-view-status]').textContent='Optional view unavailable. Showing the same state in 2D.';
+   out=current.draw(s,get)
+  }
+  diagram.innerHTML=out.html;
+  for(const wrap of diagram.querySelectorAll('.vl-table-wrap')){wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',current.title+' table')}
+  for(const svg of diagram.querySelectorAll('svg'))if(!svg.getAttribute('aria-label')||svg.getAttribute('aria-label')==='Simulation diagram')svg.setAttribute('aria-label',current.title+' diagram, step '+(index+1));
+  const clip=diagram.querySelector('#vl-gradient-clip');if(clip){clip.id+='-'+uid;diagram.querySelector('[clip-path]')?.setAttribute('clip-path','url(#'+clip.id+')')}
+  q('vl-metrics').innerHTML=out.metrics;
+  return out
+ }
+ function prediction(){return provider(current.id,steps[index])?.prediction?.(current.id,steps[index],steps[index+1],applied)||null}
  function show(){
   if(!steps.length){status();return}
-  const s=steps[index],out=current.draw(s,get),diagram=q('vl-diagram');
-  diagram.innerHTML=out.html; // only validated engine data enters existing renderers
-  for(const svg of diagram.querySelectorAll('svg'))svg.setAttribute('aria-label',current.title+' diagram, step '+(index+1));
-  const clip=diagram.querySelector('#vl-gradient-clip');if(clip){clip.id+='-'+uid;diagram.querySelector('[clip-path]')?.setAttribute('clip-path','url(#'+clip.id+')')}
+  const s=steps[index],out=renderDiagram();
   q('vl-metrics').innerHTML=out.metrics;q('vl-explain').textContent=s.message;
   q('vl-progress').max=steps.length-1;q('vl-progress').value=index;q('vl-counter').textContent=(index+1)+' / '+steps.length;
-  const detail=P&&['graph','bayes'].includes(current.id)?P.detail(current.id,s):null;
+  const detail=provider(current.id,s)?.detail?.(current.id,s,applied)||null;
   q('vl-step-detail').innerHTML=detail?'<h3>Why this step?</h3><p>'+esc(detail.reason)+'</p><details class="vl-state" open><summary>Current state (text)</summary><dl>'+detail.rows.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl></details>':'';
-  const pred=detail?P.prediction(current.id,s,steps[index+1]):null;
+  const pred=detail?prediction():null;
   q('vl-predict').innerHTML=pred?'<div class="vl-prediction"><h3>Predict before continuing</h3><p>'+esc(pred.prompt)+'</p><form data-vl-pred-form><label>Prediction<input autocomplete="off" required name="prediction" maxlength="80"></label><button type="submit" class="vl-btn">Check prediction</button></form><p role="status" data-vl-feedback></p></div>':'';
   status()
  }
@@ -268,21 +320,24 @@ function renderVisualLab(container,example){
  }
  on(root,'submit',e=>{
   if(e.target===q('vl-inputs')){e.preventDefault();rebuild(true)}
-  else if(e.target.matches('[data-vl-pred-form]')){e.preventDefault();stop();if(dirty)return;const pred=P.prediction(current.id,steps[index],steps[index+1]);if(!pred)return;const ok=P.check(pred,e.target.elements.prediction.value);q('vl-predict').querySelector('[data-vl-feedback]').textContent=(ok?'Correct. ':'Not quite. ')+'Answer: '+pred.answer+'. '+pred.why}
+  else if(e.target.matches('[data-vl-pred-form]')){e.preventDefault();stop();if(dirty)return;const pred=prediction();if(!pred)return;const ok=P.check(pred,e.target.elements.prediction.value);q('vl-predict').querySelector('[data-vl-feedback]').textContent=(ok?'Correct. ':'Not quite. ')+'Answer: '+pred.answer+'. '+pred.why}
  });
  on(root,'input',e=>{
+  if(e.target.matches('[data-camera]')){camera[e.target.dataset.camera]=Number(e.target.value);renderDiagram();return}
   if(e.target.closest('form[data-vl-pred-form]')){stop();return}
   if(e.target===q('vl-progress')){stop();if(!dirty){index=Number(e.target.value);show()}return}
   if(e.target.closest('[data-vl-id="vl-inputs"]')){stop();clearError();dirty=!draftEquals();status()}
  });
  on(root,'change',e=>{
+  if(e.target.matches('[data-vl-view]')){view=e.target.value;workspace.querySelector('[data-vl-camera]').hidden=view!=='3d';workspace.querySelector('[data-vl-view-status]').textContent='';renderDiagram();return}
   if(e.target===q('vl-speed')&&playing)play();
-  if(e.target===q('vl-paper')){paper=e.target.value;const r=pilotRecord();workspace.querySelector('.vl-stage-header .vl-kicker').textContent=r.title;teaching()}
+  if(e.target===q('vl-paper')){paper=e.target.value;selection=null;teaching();status()}
  });
  on(root,'click',e=>{
-  const tab=e.target.closest('[data-sim]');if(tab){selection=null;example=null;load(tab.dataset.sim);return}
+  const tab=e.target.closest('[data-sim]');if(tab){const filter=root.querySelector('[data-vl-filter]').value;selection=records.find(r=>r.lab===tab.dataset.sim&&(r.subject===filter||r.paper===filter))||null;if(selection)paper=selection.paper;example=null;load(tab.dataset.sim);return}
   if(e.target.closest('[data-vl-revert]')){stop();for(const [id,v] of Object.entries(applied))q(id).value=v;clearError();dirty=false;status();return}
-  const code=e.target.closest('[data-vl-code]');if(code&&!dirty){const id=get(current.id==='sorting'?'vl-algo':'vl-mode');window.openLesson?.(id,code.dataset.vlCode);return}
+  if(e.target.closest('[data-vl-camera-reset]')){camera={yaw:35,pitch:32,zoom:1};workspace.querySelectorAll('[data-camera]').forEach(el=>el.value=camera[el.dataset.camera]);renderDiagram();return}
+  const code=e.target.closest('[data-vl-code]');if(code&&!dirty&&currentCodeIds().includes(code.dataset.vlLesson)){window.openLesson?.(code.dataset.vlLesson,code.dataset.vlCode);return}
   if(e.target.closest('[data-vl-library]')){const r=pilotRecord();if(r)window.GD_PREREQUISITES?.go({subject:r.subject,topic:r.topic});return}
   const k=e.target.closest('[data-vl]')?.dataset.vl;if(!k||dirty||!steps.length)return;
   if(k==='play'){playing?stop():play();return}stop();if(k==='prev'&&index>0)index--;if(k==='next'&&index<steps.length-1){index++;record()}if(k==='reset')index=0;show()
@@ -290,7 +345,7 @@ function renderVisualLab(container,example){
  load(selection?.lab||(['bfs','dfs'].includes(example)?'graph':'sorting'));
  return handle
 }
-window.GD_VISUAL={open:openVisual,unmountWithin};
+window.GD_VISUAL={open:openVisual,unmountWithin,forTopic,records,simulations};
 window.renderVisualLab=renderVisualLab;
 window.VisualLabAlgorithms={sortSteps,graphSteps,scheduleSteps,pageSteps,gradientSteps,logicSteps,subnetSteps,probabilitySteps};
 })();

@@ -34,18 +34,19 @@ const diagramNodes = {
   'da-ml':{validation:'Validate'},
   'da-ai':{independence:'Wet grass'}
 }
-const labLinks = {
-  sorting:['cs-alg/sort','da-ds/sort'],
-  graph:['cs-alg/traversal','da-ds/traversal'],
-  cpu:['cs-os/cpu'],
-  paging:['cs-os/memory'],
-  gradient:['da-ml/linear'],
-  logic:['cs-dl/boolean'],
-  subnet:['cs-cn/ipv4'],
-  bayes:['cs-math/prob','da-prob/prob']
+// Use the runtime catalogue, whose exact paper/subject/topic mappings are regression tested.
+for(const name of ['visual-pilot','visual-legacy-content','visual-cs','visual-da','visual-extra','visual-surface','visuals']){
+  runInNewContext(text('dist/js/'+name+'.js'),{window})
 }
-const visuals = text('dist/js/visuals.js')
-const simulators = new Map([...visuals.matchAll(/\{id:'([^']+)',title:'([^']+)',track:/g)].map(m=>[m[1],m[2]]))
+const {records,simulations}=window.GD_VISUAL
+const simulators=new Map(simulations.map(s=>[s.id,s.title]))
+const labLinks={}
+for(const record of records){
+  assert(simulators.has(record.lab),'Unknown simulator '+record.lab)
+  const key=record.subject+'/'+record.topic
+  const links=labLinks[record.lab] ||= []
+  if(!links.includes(key))links.push(key)
+}
 assert.deepEqual([...simulators.keys()].sort(),Object.keys(labLinks).sort(),'Review simulator mappings')
 const topics = new Map()
 for(const s of subjects){
@@ -85,9 +86,9 @@ const report=[
   '',
   'Across '+subjects.length+' subjects, '+count(r=>r.note)+' of '+rows.length+' topic rows have notes, '+count(r=>r.diagram)+' have a linked diagram node, '+count(r=>r.labs.length)+' have a Visual Lab activity and '+count(r=>r.count)+' have practice items. **'+count(r=>!r.count)+' rows have no practice questions.**',
   '',
-  'Open Study Library (#library) for the named subject and its diagram. Diagram cells identify a related node in the subject overview, not a dedicated illustration. A lab covers at least one concept in its row. For example, Graph traversal covers BFS and DFS only. A dash means no mapped resource of that kind. Practice counts include variants and do not establish quality or exam frequency.',
+  'Open Study Library (#library) for the named subject and its diagram. Diagram cells identify a related node in the subject overview, not a dedicated illustration. A lab covers at least one concept in its row. For example, Graph traversal covers BFS and DFS, and the separate Dijkstra lab covers nonnegative weighted paths. A dash means no mapped resource of that kind. Practice counts include variants and do not establish quality or exam frequency.',
   '',
-  'The generator matches each note by title and nonempty body, and all '+questions.length+' questions by subject and topic ID. Shared topics have separate CS and DA entries. Diagram and simulator links are curated in [the generator](../../scripts/coverage.mjs). See [local issue drafts](ISSUES.md) for missing resources. No per-topic marks were supplied.',
+  'The generator matches each note by title and nonempty body, and all '+questions.length+' questions by subject and topic ID. Shared topics have separate CS and DA entries. Diagram links are curated in [the generator](../../scripts/coverage.mjs); simulation links come from the runtime catalogue. See [local issue drafts](ISSUES.md) for missing resources. No per-topic marks were supplied.',
   '',
   'From the project root, run `node scripts/coverage.mjs` to regenerate both documents or `node scripts/coverage.mjs --check` to detect drift.'
 ]

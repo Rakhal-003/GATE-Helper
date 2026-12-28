@@ -55,9 +55,9 @@ Use #dashboard, #studio, #syllabus, #library, #visuals, #practice, #mock, #mista
 
 Open **Learning Tools** for the daily revision queue, topic-wise weak-area report, subject formula sheets with flashcards and optional Python offline download/verification. Practice and mock questions show advisory individual timing; practice also has the scientific calculator. Detailed Study Library lessons include locally saved Explain it back self-assessment. See [Learning tools](docs/LEARNING_TOOLS.md) for details and limitations.
 
-## Visual Lab pilot
+## Visual Lab
 
-The Visual Lab retains eight local simulators. BFS and Bayes include paper-specific draft teaching records, applied-input safeguards, prediction checks and exact Study Library navigation. See [pilot scope and limitations](docs/VISUAL_LAB_PILOT.md) and the [coverage tracker](docs/VISUAL_LAB_TRACKER.csv).
+The Visual Lab includes 25 local experiments and 34 draft teaching records, mapped to 30 of 152 paper-specific syllabus topic rows. Search or filter by paper and subject; use step controls, predictions, worked examples, formulas and exact Study Library links. Existing Studio examples are linked where they match. Gradient descent and matrix transformations offer optional software-projected 3D without a graphics library. See [expansion scope and limitations](docs/VISUAL_LAB_EXPANSION.md), [historical pilot](docs/VISUAL_LAB_PILOT.md) and [coverage tracker](docs/VISUAL_LAB_TRACKER.csv).
 
 ## Exam learning phases
 

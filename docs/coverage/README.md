@@ -1,10 +1,10 @@
 # GD-106 · Study coverage
 
-Across 18 subjects, 152 of 152 topic rows have notes, 51 have a linked diagram node, 11 have a Visual Lab activity and 152 have practice items. **0 rows have no practice questions.**
+Across 18 subjects, 152 of 152 topic rows have notes, 51 have a linked diagram node, 30 have a Visual Lab activity and 152 have practice items. **0 rows have no practice questions.**
 
-Open Study Library (#library) for the named subject and its diagram. Diagram cells identify a related node in the subject overview, not a dedicated illustration. A lab covers at least one concept in its row. For example, Graph traversal covers BFS and DFS only. A dash means no mapped resource of that kind. Practice counts include variants and do not establish quality or exam frequency.
+Open Study Library (#library) for the named subject and its diagram. Diagram cells identify a related node in the subject overview, not a dedicated illustration. A lab covers at least one concept in its row. For example, Graph traversal covers BFS and DFS, and the separate Dijkstra lab covers nonnegative weighted paths. A dash means no mapped resource of that kind. Practice counts include variants and do not establish quality or exam frequency.
 
-The generator matches each note by title and nonempty body, and all 499 questions by subject and topic ID. Shared topics have separate CS and DA entries. Diagram and simulator links are curated in [the generator](../../scripts/coverage.mjs). See [local issue drafts](ISSUES.md) for missing resources. No per-topic marks were supplied.
+The generator matches each note by title and nonempty body, and all 499 questions by subject and topic ID. Shared topics have separate CS and DA entries. Diagram links are curated in [the generator](../../scripts/coverage.mjs); simulation links come from the runtime catalogue. See [local issue drafts](ISSUES.md) for missing resources. No per-topic marks were supplied.
 
 From the project root, run `node scripts/coverage.mjs` to regenerate both documents or `node scripts/coverage.mjs --check` to detect drift.
 
@@ -15,7 +15,7 @@ Subject diagram — Mathematics foundations
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
 | Propositional & predicate logic | Yes | Discrete logic | — | 1 | [Open](ISSUES.md#cs-math-logic) |
-| Sets, relations & functions | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-sets) |
+| Sets, relations & functions | Yes | — | Set operations | 2 | [Open](ISSUES.md#cs-math-sets) |
 | Partial orders & lattices | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-orders) |
 | Monoids & groups | Yes | — | — | 1 | [Open](ISSUES.md#cs-math-groups) |
 | Connectivity, matching & colouring | Yes | Graphs/counting | — | 2 | [Open](ISSUES.md#cs-math-graph-theory) |
@@ -52,9 +52,9 @@ Subject diagram — Five stage datapath
 | ALU design | Yes | — | — | 1 | [Open](ISSUES.md#cs-coa-alu) |
 | Hardwired & microprogrammed control | Yes | — | — | 2 | [Open](ISSUES.md#cs-coa-control) |
 | Memory interfacing, hierarchy & performance | Yes | — | — | 1 | [Open](ISSUES.md#cs-coa-memory) |
-| Cache memory mapping | Yes | — | — | 11 | [Open](ISSUES.md#cs-coa-cache) |
+| Cache memory mapping | Yes | — | Direct-mapped cache | 11 | [Open](ISSUES.md#cs-coa-cache) |
 | Interrupts & DMA | Yes | — | — | 1 | [Open](ISSUES.md#cs-coa-io) |
-| Pipeline stages & hazards | Yes | Fetch | — | 8 | [Open](ISSUES.md#cs-coa-pipeline) |
+| Pipeline stages & hazards | Yes | Fetch | Ideal instruction pipeline | 8 | — |
 
 ## Programming & Data Structures (cs-ds)
 
@@ -63,9 +63,9 @@ Subject diagram — Structure selection
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
 | C programming | Yes | — | — | 2 | [Open](ISSUES.md#cs-ds-c) |
-| Recursion | Yes | — | — | 1 | [Open](ISSUES.md#cs-ds-recursion) |
+| Recursion | Yes | — | Recursion stack | 1 | [Open](ISSUES.md#cs-ds-recursion) |
 | Arrays | Yes | Array | — | 8 | [Open](ISSUES.md#cs-ds-arrays) |
-| Stacks & queues | Yes | Stack/queue | — | 2 | [Open](ISSUES.md#cs-ds-stacks) |
+| Stacks & queues | Yes | Stack/queue | Stack & queue | 2 | — |
 | Linked lists | Yes | Linked list | — | 1 | [Open](ISSUES.md#cs-ds-linked) |
 | Tree fundamentals | Yes | Tree | — | 8 | [Open](ISSUES.md#cs-ds-trees) |
 | Binary search trees | Yes | — | — | 1 | [Open](ISSUES.md#cs-ds-bst) |
@@ -78,14 +78,14 @@ Subject diagram — Algorithm choice
 
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
-| Linear & binary search | Yes | — | — | 1 | [Open](ISSUES.md#cs-alg-search) |
+| Linear & binary search | Yes | — | Binary search | 1 | [Open](ISSUES.md#cs-alg-search) |
 | Elementary sorting | Yes | — | Sorting | 8 | [Open](ISSUES.md#cs-alg-sort) |
 | Hash tables | Yes | — | — | 1 | [Open](ISSUES.md#cs-alg-hash) |
 | Divide-and-conquer sorting | Yes | — | — | 2 | [Open](ISSUES.md#cs-alg-dc) |
 | Worst-case asymptotic time & space | Yes | Complexity target | — | 9 | [Open](ISSUES.md#cs-alg-complexity) |
 | Greedy design | Yes | — | — | 1 | [Open](ISSUES.md#cs-alg-greedy) |
 | Dynamic programming | Yes | — | — | 2 | [Open](ISSUES.md#cs-alg-dp) |
-| Graph traversal & shortest paths | Yes | — | Graph traversal | 1 | [Open](ISSUES.md#cs-alg-traversal) |
+| Graph traversal & shortest paths | Yes | — | Graph traversal, Weighted shortest paths | 1 | [Open](ISSUES.md#cs-alg-traversal) |
 | Minimum spanning trees | Yes | — | — | 1 | [Open](ISSUES.md#cs-alg-mst) |
 
 ## Theory of Computation (cs-toc)
@@ -95,7 +95,7 @@ Subject diagram — Machine hierarchy
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
 | Regular expressions & finite automata | Yes | Regex | — | 10 | [Open](ISSUES.md#cs-toc-regex) |
-| Regular languages | Yes | — | — | 10 | [Open](ISSUES.md#cs-toc-regular) |
+| Regular languages | Yes | — | DFA state trace | 10 | [Open](ISSUES.md#cs-toc-regular) |
 | Context-free grammars & pushdown automata | Yes | Pushdown automata | — | 3 | [Open](ISSUES.md#cs-toc-cfg) |
 | Regular/CFL pumping lemmas | Yes | — | — | 2 | [Open](ISSUES.md#cs-toc-pumping) |
 | Context-free language properties | Yes | — | — | 1 | [Open](ISSUES.md#cs-toc-cfl) |
@@ -108,7 +108,7 @@ Subject diagram — Compiler flow
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
 | Lexical analysis | Yes | Lexical tokens | — | 2 | [Open](ISSUES.md#cs-compiler-lex) |
-| Parsing | Yes | Parse tree | — | 11 | [Open](ISSUES.md#cs-compiler-parse) |
+| Parsing | Yes | Parse tree | Predictive parsing stack | 11 | — |
 | Syntax-directed translation | Yes | Semantic attributes | — | 2 | [Open](ISSUES.md#cs-compiler-sdt) |
 | Runtime environments | Yes | — | — | 1 | [Open](ISSUES.md#cs-compiler-runtime) |
 | Intermediate code generation | Yes | IR | — | 8 | [Open](ISSUES.md#cs-compiler-icg) |
@@ -137,7 +137,7 @@ Subject diagram — Relational query path
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
 | Entity–relationship modelling | Yes | ER model | — | 2 | [Open](ISSUES.md#cs-db-er) |
-| Relational algebra & tuple calculus | Yes | Relations | — | 10 | [Open](ISSUES.md#cs-db-rel) |
+| Relational algebra & tuple calculus | Yes | Relations | Relational equijoin | 10 | — |
 | SQL & integrity constraints | Yes | SQL query | — | 2 | [Open](ISSUES.md#cs-db-sql) |
 | Normal forms | Yes | — | — | 2 | [Open](ISSUES.md#cs-db-normal) |
 | File organization & indexing | Yes | Indexes | — | 7 | [Open](ISSUES.md#cs-db-storage) |
@@ -170,7 +170,7 @@ Subject diagram — Inference chain
 | Joint, marginal & conditional distributions | Yes | — | — | 1 | [Open](ISSUES.md#da-prob-joint) |
 | Conditional expectation & variance | Yes | — | — | 2 | [Open](ISSUES.md#da-prob-condmom) |
 | Mean, median, mode & standard deviation | Yes | — | — | 8 | [Open](ISSUES.md#da-prob-stats) |
-| Random variables & core distributions | Yes | — | — | 10 | [Open](ISSUES.md#da-prob-rv) |
+| Random variables & core distributions | Yes | — | Binomial distribution | 10 | [Open](ISSUES.md#da-prob-rv) |
 | PMF, PDF & CDF | Yes | — | — | 1 | [Open](ISSUES.md#da-prob-pmf-pdf) |
 | Bernoulli, t, chi-square distributions | Yes | — | — | 2 | [Open](ISSUES.md#da-prob-extra-dist) |
 | Central limit theorem & confidence intervals | Yes | Confidence interval/test | — | 1 | [Open](ISSUES.md#da-prob-clt) |
@@ -184,7 +184,7 @@ Subject diagram — Linear transformations
 | --- | --- | --- | --- | ---: | --- |
 | Vector spaces & subspaces | Yes | Column space | — | 9 | [Open](ISSUES.md#da-la-spaces) |
 | Linear dependence & independence | Yes | — | — | 2 | [Open](ISSUES.md#da-la-dependence) |
-| Matrices, determinants & linear systems | Yes | Matrix map | — | 7 | [Open](ISSUES.md#da-la-matrices) |
+| Matrices, determinants & linear systems | Yes | Matrix map | Matrix transform | 7 | — |
 | Eigenvalues, eigenvectors & LU decomposition | Yes | — | — | 2 | [Open](ISSUES.md#da-la-eigen) |
 | Projection, orthogonal, idempotent & partitioned matrices | Yes | Projection | — | 1 | [Open](ISSUES.md#da-la-special) |
 | Quadratic forms | Yes | — | — | 1 | [Open](ISSUES.md#da-la-quadratic) |
@@ -201,7 +201,7 @@ Subject diagram — Optimization steps
 | Limits, continuity & differentiation | Yes | Derivative | — | 7 | [Open](ISSUES.md#da-opt-limits) |
 | Maxima & minima | Yes | Candidate points | — | 2 | [Open](ISSUES.md#da-opt-extrema) |
 | Taylor series | Yes | — | — | 2 | [Open](ISSUES.md#da-opt-taylor) |
-| Single-variable optimization | Yes | Optimal value | — | 11 | [Open](ISSUES.md#da-opt-optimize) |
+| Single-variable optimization | Yes | Optimal value | Single-variable optimization | 11 | — |
 
 ## Programming, Data Structures & Algorithms (da-ds)
 
@@ -210,15 +210,15 @@ Subject diagram — Algorithm toolkit
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
 | Python programming | Yes | Python | — | 11 | [Open](ISSUES.md#da-ds-python) |
-| Stacks & queues | Yes | — | — | 1 | [Open](ISSUES.md#da-ds-stacks) |
+| Stacks & queues | Yes | — | Stack & queue | 1 | [Open](ISSUES.md#da-ds-stacks) |
 | Linked lists | Yes | — | — | 2 | [Open](ISSUES.md#da-ds-linked) |
 | Tree fundamentals | Yes | — | — | 1 | [Open](ISSUES.md#da-ds-trees) |
 | Hash tables | Yes | — | — | 2 | [Open](ISSUES.md#da-ds-hash) |
-| Linear & binary search | Yes | Search | — | 7 | [Open](ISSUES.md#da-ds-search) |
+| Linear & binary search | Yes | Search | Binary search | 7 | — |
 | Elementary sorting | Yes | Sort | Sorting | 1 | — |
 | Divide-and-conquer sorting | Yes | Sort | — | 2 | [Open](ISSUES.md#da-ds-dc) |
 | Introduction to graph theory | Yes | — | — | 2 | [Open](ISSUES.md#da-ds-graph-basic) |
-| Graph traversal & shortest paths | Yes | Graph traversal | Graph traversal | 1 | — |
+| Graph traversal & shortest paths | Yes | Graph traversal | Graph traversal, Weighted shortest paths | 1 | — |
 
 ## Database Management & Warehousing (da-db)
 
@@ -227,7 +227,7 @@ Subject diagram — Warehouse flow
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
 | Entity–relationship modelling | Yes | — | — | 2 | [Open](ISSUES.md#da-db-er) |
-| Relational algebra & tuple calculus | Yes | — | — | 1 | [Open](ISSUES.md#da-db-rel) |
+| Relational algebra & tuple calculus | Yes | — | Relational equijoin | 1 | [Open](ISSUES.md#da-db-rel) |
 | SQL & integrity constraints | Yes | — | — | 2 | [Open](ISSUES.md#da-db-sql) |
 | Normal forms | Yes | — | — | 2 | [Open](ISSUES.md#da-db-normal) |
 | File organization & indexing | Yes | — | — | 2 | [Open](ISSUES.md#da-db-storage) |
@@ -244,16 +244,16 @@ Subject diagram — ML workflow
 | Regression & classification | Yes | — | — | 1 | [Open](ISSUES.md#da-ml-supervised) |
 | Simple, multiple linear & ridge regression | Yes | — | Gradient descent | 9 | [Open](ISSUES.md#da-ml-linear) |
 | Logistic regression | Yes | — | — | 1 | [Open](ISSUES.md#da-ml-logistic) |
-| k-nearest neighbors | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-knn) |
+| k-nearest neighbors | Yes | — | K-nearest neighbors | 2 | [Open](ISSUES.md#da-ml-knn) |
 | Naive Bayes classifier | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-bayes) |
 | Linear discriminant analysis | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-lda) |
 | Support vector machine | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-svm) |
 | Decision trees | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-trees) |
 | Bias–variance & cross-validation | Yes | Validate | — | 8 | [Open](ISSUES.md#da-ml-validation) |
 | Multilayer perceptron & feed-forward neural network | Yes | — | — | 1 | [Open](ISSUES.md#da-ml-nets) |
-| k-means & k-medoids | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-kmeans) |
+| k-means & k-medoids | Yes | — | K-means clustering | 2 | [Open](ISSUES.md#da-ml-kmeans) |
 | Hierarchical clustering | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-hierarchical) |
-| Dimensionality reduction & PCA | Yes | — | — | 1 | [Open](ISSUES.md#da-ml-pca) |
+| Dimensionality reduction & PCA | Yes | — | Principal components | 1 | [Open](ISSUES.md#da-ml-pca) |
 
 ## Artificial Intelligence (da-ai)
 
@@ -263,7 +263,7 @@ Subject diagram — Probabilistic network
 | --- | --- | --- | --- | ---: | --- |
 | Uninformed search | Yes | — | — | 10 | [Open](ISSUES.md#da-ai-uninformed) |
 | Informed search | Yes | — | — | 8 | [Open](ISSUES.md#da-ai-informed) |
-| Adversarial search | Yes | — | — | 1 | [Open](ISSUES.md#da-ai-adversarial) |
+| Adversarial search | Yes | — | Minimax game tree | 1 | [Open](ISSUES.md#da-ai-adversarial) |
 | Propositional & predicate logic | Yes | — | — | 2 | [Open](ISSUES.md#da-ai-logic) |
 | Conditional independence representation | Yes | Wet grass | — | 2 | [Open](ISSUES.md#da-ai-independence) |
 | Exact inference by variable elimination | Yes | — | — | 1 | [Open](ISSUES.md#da-ai-elimination) |

@@ -16,7 +16,7 @@ Review missing simulator. Existing practice items — 1. Use the key `cs-math/lo
 
 **Engineering Mathematics · Sets, relations & functions**
 
-Review missing diagram, simulator. Existing practice items — 2. Use the key `cs-math/sets`.
+Review missing diagram. Existing practice items — 2. Use the key `cs-math/sets`.
 
 ## cs-math-orders
 
@@ -142,19 +142,13 @@ Review missing diagram, simulator. Existing practice items — 1. Use the key `c
 
 **Computer Organization & Architecture · Cache memory mapping**
 
-Review missing diagram, simulator. Existing practice items — 11. Use the key `cs-coa/cache`.
+Review missing diagram. Existing practice items — 11. Use the key `cs-coa/cache`.
 
 ## cs-coa-io
 
 **Computer Organization & Architecture · Interrupts & DMA**
 
 Review missing diagram, simulator. Existing practice items — 1. Use the key `cs-coa/io`.
-
-## cs-coa-pipeline
-
-**Computer Organization & Architecture · Pipeline stages & hazards**
-
-Review missing simulator. Existing practice items — 8. Use the key `cs-coa/pipeline`.
 
 ## cs-ds-c
 
@@ -166,19 +160,13 @@ Review missing diagram, simulator. Existing practice items — 2. Use the key `c
 
 **Programming & Data Structures · Recursion**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `cs-ds/recursion`.
+Review missing diagram. Existing practice items — 1. Use the key `cs-ds/recursion`.
 
 ## cs-ds-arrays
 
 **Programming & Data Structures · Arrays**
 
 Review missing simulator. Existing practice items — 8. Use the key `cs-ds/arrays`.
-
-## cs-ds-stacks
-
-**Programming & Data Structures · Stacks & queues**
-
-Review missing simulator. Existing practice items — 2. Use the key `cs-ds/stacks`.
 
 ## cs-ds-linked
 
@@ -214,7 +202,7 @@ Review missing simulator. Existing practice items — 1. Use the key `cs-ds/grap
 
 **Algorithms · Linear & binary search**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `cs-alg/search`.
+Review missing diagram. Existing practice items — 1. Use the key `cs-alg/search`.
 
 ## cs-alg-sort
 
@@ -274,7 +262,7 @@ Review missing simulator. Existing practice items — 10. Use the key `cs-toc/re
 
 **Theory of Computation · Regular languages**
 
-Review missing diagram, simulator. Existing practice items — 10. Use the key `cs-toc/regular`.
+Review missing diagram. Existing practice items — 10. Use the key `cs-toc/regular`.
 
 ## cs-toc-cfg
 
@@ -305,12 +293,6 @@ Review missing simulator. Existing practice items — 1. Use the key `cs-toc/tm`
 **Compiler Design · Lexical analysis**
 
 Review missing simulator. Existing practice items — 2. Use the key `cs-compiler/lex`.
-
-## cs-compiler-parse
-
-**Compiler Design · Parsing**
-
-Review missing simulator. Existing practice items — 11. Use the key `cs-compiler/parse`.
 
 ## cs-compiler-sdt
 
@@ -389,12 +371,6 @@ Review missing diagram, simulator. Existing practice items — 1. Use the key `c
 **Databases · Entity–relationship modelling**
 
 Review missing simulator. Existing practice items — 2. Use the key `cs-db/er`.
-
-## cs-db-rel
-
-**Databases · Relational algebra & tuple calculus**
-
-Review missing simulator. Existing practice items — 10. Use the key `cs-db/rel`.
 
 ## cs-db-sql
 
@@ -502,7 +478,7 @@ Review missing diagram, simulator. Existing practice items — 8. Use the key `d
 
 **Probability & Statistics · Random variables & core distributions**
 
-Review missing diagram, simulator. Existing practice items — 10. Use the key `da-prob/rv`.
+Review missing diagram. Existing practice items — 10. Use the key `da-prob/rv`.
 
 ## da-prob-pmf-pdf
 
@@ -539,12 +515,6 @@ Review missing simulator. Existing practice items — 9. Use the key `da-la/spac
 **Linear Algebra · Linear dependence & independence**
 
 Review missing diagram, simulator. Existing practice items — 2. Use the key `da-la/dependence`.
-
-## da-la-matrices
-
-**Linear Algebra · Matrices, determinants & linear systems**
-
-Review missing simulator. Existing practice items — 7. Use the key `da-la/matrices`.
 
 ## da-la-eigen
 
@@ -600,12 +570,6 @@ Review missing simulator. Existing practice items — 2. Use the key `da-opt/ext
 
 Review missing diagram, simulator. Existing practice items — 2. Use the key `da-opt/taylor`.
 
-## da-opt-optimize
-
-**Calculus & Optimization · Single-variable optimization**
-
-Review missing simulator. Existing practice items — 11. Use the key `da-opt/optimize`.
-
 ## da-ds-python
 
 **Programming, Data Structures & Algorithms · Python programming**
@@ -616,7 +580,7 @@ Review missing simulator. Existing practice items — 11. Use the key `da-ds/pyt
 
 **Programming, Data Structures & Algorithms · Stacks & queues**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `da-ds/stacks`.
+Review missing diagram. Existing practice items — 1. Use the key `da-ds/stacks`.
 
 ## da-ds-linked
 
@@ -635,12 +599,6 @@ Review missing diagram, simulator. Existing practice items — 1. Use the key `d
 **Programming, Data Structures & Algorithms · Hash tables**
 
 Review missing diagram, simulator. Existing practice items — 2. Use the key `da-ds/hash`.
-
-## da-ds-search
-
-**Programming, Data Structures & Algorithms · Linear & binary search**
-
-Review missing simulator. Existing practice items — 7. Use the key `da-ds/search`.
 
 ## da-ds-dc
 
@@ -664,7 +622,7 @@ Review missing diagram, simulator. Existing practice items — 2. Use the key `d
 
 **Database Management & Warehousing · Relational algebra & tuple calculus**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `da-db/rel`.
+Review missing diagram. Existing practice items — 1. Use the key `da-db/rel`.
 
 ## da-db-sql
 
@@ -724,7 +682,7 @@ Review missing diagram, simulator. Existing practice items — 1. Use the key `d
 
 **Machine Learning · k-nearest neighbors**
 
-Review missing diagram, simulator. Existing practice items — 2. Use the key `da-ml/knn`.
+Review missing diagram. Existing practice items — 2. Use the key `da-ml/knn`.
 
 ## da-ml-bayes
 
@@ -766,7 +724,7 @@ Review missing diagram, simulator. Existing practice items — 1. Use the key `d
 
 **Machine Learning · k-means & k-medoids**
 
-Review missing diagram, simulator. Existing practice items — 2. Use the key `da-ml/kmeans`.
+Review missing diagram. Existing practice items — 2. Use the key `da-ml/kmeans`.
 
 ## da-ml-hierarchical
 
@@ -778,7 +736,7 @@ Review missing diagram, simulator. Existing practice items — 2. Use the key `d
 
 **Machine Learning · Dimensionality reduction & PCA**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `da-ml/pca`.
+Review missing diagram. Existing practice items — 1. Use the key `da-ml/pca`.
 
 ## da-ai-uninformed
 
@@ -796,7 +754,7 @@ Review missing diagram, simulator. Existing practice items — 8. Use the key `d
 
 **Artificial Intelligence · Adversarial search**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `da-ai/adversarial`.
+Review missing diagram. Existing practice items — 1. Use the key `da-ai/adversarial`.
 
 ## da-ai-logic
 

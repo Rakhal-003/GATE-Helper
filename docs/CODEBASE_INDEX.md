@@ -11,7 +11,7 @@ For an unfamiliar task, query the local Graphify code graph when available first
 | Practice, mock exam, calculator, mistakes, scoring | `dist/js/assessment.js` |
 | Coding Studio editor, execution, replay, tests | `dist/js/studio.js`, `dist/js/c-worker.mjs`, `dist/js/python-worker.js` |
 | C/Python exercise content and learning support | `dist/data/lessons.js`, `dist/data/extra-lessons.js`, `dist/data/teaching.js` |
-| Visual Lab and interactive simulations | `dist/js/visuals.js` |
+| Visual Lab and interactive simulations | `dist/js/visuals.js` (catalogue, controls, legacy engines), `visual-pilot.js`, `visual-legacy-content.js`, `visual-cs.js`, `visual-da.js`, `visual-extra.js`, `visual-surface.js` in the same directory |
 | External resource directory, PYQ tracking | `dist/js/resources.js`, `dist/data/resources.js` |
 | Theme/layout/visual styling | `dist/css/app.css`, `dist/css/study.css`, `dist/css/assessment.css`, `dist/css/visuals.css` |
 | Offline and local server | `dist/service-worker.js`, `scripts/serve.mjs` |
