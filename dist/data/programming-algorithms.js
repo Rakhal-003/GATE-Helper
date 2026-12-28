@@ -311,4 +311,132 @@ exam('NAT','Distances initially D[A,C]=12,D[A,B]=5,D[B,C]=4. After allowing B as
 [['What if D[k][k]<0?','A negative cycle exists.'],['Why k outermost?','All cells must use a consistent allowed-intermediate set.']])
 ]);
 window.csAlgorithmLessons=lessons;
+
+// Original, fully worked advanced practice; independent of the scored question bank.
+const advancedPractice = {
+  "cs-alg/search/searching": [
+    [
+      "Binary-search the 16 sorted keys 2,4,…,32 for absent 31 using floor midpoint and inclusive bounds. Give all inspected keys and midpoint checks (one three-way key comparison per check).",
+      "16,24,28,30,32; 5 comparisons. Bounds become [8,15],[12,15],[14,15],[15,15],[15,14]; empty interval proves absence."
+    ],
+    [
+      "For uniformly distributed successful searches among 16 distinct sorted keys, compare average linear checks with an unsuccessful binary search for 33 (count midpoint checks, not individual C operators). Which is smaller and by how much?",
+      "Linear mean (1+…+16)/16=8.5; binary checks 16,24,28,30,32=5. Binary uses 3.5 fewer comparisons on this comparison of workloads."
+    ]
+  ],
+  "cs-alg/sort/sorting": [
+    [
+      "Sort [4,1,3,2,0] by adjacent swaps on strict inversions. How many swaps are required, and how many comparisons does ordinary selection sort make?",
+      "8 swaps: contributions 4+1+2+1=8. Each adjacent inversion swap removes exactly one inversion. Selection compares 4+3+2+1=10 key pairs."
+    ],
+    [
+      "Merge sorted lists [1,4,7] and [2,3,5,6]. List comparisons until exhaustion; can the same lengths need only three?",
+      "Six comparisons: 1:2,4:2,4:3,4:5,7:5,7:6. Copy remaining 7. Yes, [1,2,3] and [4,5,6,7] exhaust first list with three."
+    ]
+  ],
+  "cs-alg/hash/hashing": [
+    [
+      "Linear probing, m=7, h(k)=k mod 7. Insert 5,12,19,26, delete 12 with tombstone, search 26; then insert 33. Give probes and final location.",
+      "Slots 5,6,0,1. Search 26 visits 5,6(tombstone),0,1, four probes. Insertion remembers 6, checks onward to empty 2 for duplicates, then reuses 6."
+    ],
+    [
+      "Separate chaining with m=5 and h(k)=k mod 5. Insert 7,12,17,2 at each chain head; search 7 and absent 22. Give comparisons and contrast a search for 2.",
+      "Bucket 2 is [2,17,12,7]. Search 7: four comparisons. Search 22: four before null. Search 2: one. Load factor 4/5 does not prevent a single long chain."
+    ]
+  ],
+  "cs-alg/complexity/asymptotic-time-and-space-complexity": [
+    [
+      "For i=1,2,4,… while i<64, run i inner iterations. Count exactly and give Θ bound for n a power of two instead of 64.",
+      "1+2+4+8+16+32=63. For n=2^k, geometric sum n−1, hence Θ(n), not Θ(n log n). The doubling loop has k passes but they have different costs."
+    ],
+    [
+      "T(1)=1, T(n)=4T(n/2)+n for powers of two. Compute T(8) and Θ growth.",
+      "T(2)=6, T(4)=28, T(8)=120. Per-level work grows by factor 2; leaves contribute n², so Θ(n²)."
+    ]
+  ],
+  "cs-alg/greedy/greedy-technique": [
+    [
+      "Half-open intervals [0,2),[1,4),[2,3),[3,5),[4,6),[5,7). Pick maximal count with earliest finish, and justify excluding [1,4).",
+      "Choose [0,2),[2,3),[3,5),[5,7): 4. Replacing earliest finish with [1,4) delays all remaining selections; exchange argument proves no larger count."
+    ],
+    [
+      "Huffman frequencies 2,3,4,7,10. List merges and weighted encoded length; compare with fixed length 3 bits per symbol.",
+      "Merge 2+3=5,4+5=9,7+9=16,10+16=26. Weighted length 5+9+16+26=56 bits versus 78 bits fixed-length. Each merge increases depths of its leaves by one."
+    ]
+  ],
+  "cs-alg/dp/dynamic-programming": [
+    [
+      "0/1 knapsack capacity 7, weights (2,3,4,5), values (4,5,7,9). Compute optimal value, chosen objects, and why value/weight sorting is not used as a proof.",
+      "13 from weights 2+5; other fitting pairs give 9,11,12; no triple fits. DP compares take/leave at each remaining capacity; fractional ratio reasoning is not valid for indivisible items."
+    ],
+    [
+      "With coins 1,3,4 unlimited, compute minimum coins for amounts 1…6 using d[i]=1+min d[i−coin]. Which amount disproves greedy largest-first?",
+      "d[0…6]=0,1,2,1,1,2,2. At 6 greedy gives 4+1+1 (3) while 3+3 uses 2. The recurrence considers every valid final coin."
+    ]
+  ],
+  "cs-alg/dc/divide-and-conquer": [
+    [
+      "Count strict inversions in [7,3,5,2,2] by splitting after index 1. Count within halves and across halves, not equal pairs.",
+      "Left [7,3] has 1; right [5,2,2] has 2; cross inversions 7 with all three and 3 with both 2s =5. Total 8; equal 2s do not count."
+    ],
+    [
+      "Worst-case merge-sort key comparisons satisfy T(1)=0, T(n)=2T(n/2)+n−1. Compute T(16) and infer closed form.",
+      "T(2)=1,T(4)=5,T(8)=17,T(16)=49. Level k has n−2^k comparisons; sum n log₂n−n+1. The recursion tree has log₂n merge levels; the single-element leaves cost zero comparisons."
+    ]
+  ],
+  "cs-alg/traversal/graph-traversals": [
+    [
+      "Directed edges 0→1,0→2,1→3,2→3,3→4. BFS from 0: give distance of each vertex and number of shortest routes to 4.",
+      "Distances 0,1,1,2,3. Count paths by increasing distance: ways[0]=1; ways[1]=ways[2]=1; ways[3]=2; ways[4]=2. Marking visited alone counts no multiplicities."
+    ],
+    [
+      "DAG constraints 0→2,1→2,1→3. Enumerate topological orders; what changes if 2→1 is added?",
+      "5: 0123,0132,1023,1032,1302. Adding 2→1 makes cycle 1→2→1; no topological order. Kahn's algorithm cannot consume all four nodes."
+    ]
+  ],
+  "cs-alg/mst/minimum-spanning-trees": [
+    [
+      "Undirected weighted edges AB1,AC4,BC2,BD5,CD3,AD7. Compute MST, then raise BC to 6 and recompute.",
+      "Initially AB,BC,CD cost 6. After change, AB,CD,AC cost 8; choose smallest safe connecting edges, not shortest paths from A."
+    ],
+    [
+      "A triangle ABC has edges weight 1, and vertex D is attached only by CD of weight 2. Count MSTs and total weights. What if AB weight becomes 3?",
+      "Each of three choices of two triangle edges spans ABC and must include CD. Three MSTs cost 4. After AB=3, only AC,BC,CD cost 4; AB is strictly heaviest in its cycle."
+    ]
+  ],
+  "cs-alg/traversal/shortest-paths": [
+    [
+      "Edges A→B4,A→C1,C→B2,B→D1,C→D8. Trace Dijkstra from A with settled distances and predecessor path to D.",
+      "Settle A0,C1 (B becomes3,D9),B3 (D becomes4),D4. Predecessors D←B←C←A. Greedy settlement needs nonnegative weights."
+    ],
+    [
+      "Edges A→B2,A→C5,C→B−4,B→D3. Compare actual shortest A→D to settling B before C; is there a negative cycle?",
+      "Route A,C,B,D costs 5−4+3=4 versus A,B,D cost5. Dijkstra may finalize B too soon; graph acyclic so no negative cycle. Bellman–Ford allows later relaxation."
+    ]
+  ]
+};
+for(const lesson of window.csAlgorithmLessons){
+  const pairs=advancedPractice[lesson.id];
+  if(pairs) pairs.forEach(([q,a],i)=>lesson.chapters[i===0?0:lesson.chapters.length-1].practice.push(["GATE challenge: "+q,a]));
+}
+
+const chapter=(id,i=0)=>window.csAlgorithmLessons.find(l=>l.id.endsWith('/'+id)).chapters[i];
+const linear=chapter('searching');
+linear.diagram={kind:'graph',directed:true,caption:'Linear search: each branch has a distinct destination; unsuccessful equality returns to the bound check.',nodes:[['start','i=0',160,20],['bound','i<n?',160,65],['compare','a[i]=key?',160,115],['miss','return −1',38,65],['found','return i',42,115],['next','i++',265,165]].map(([id,label,x,y])=>({id,label,x,y})),edges:[['start','bound',''],['bound','compare','true'],['bound','miss','false'],['compare','found','true'],['compare','next','false'],['next','bound','repeat']].map(([from,to,label])=>({from,to,label,directed:true}))};
+linear.complexity='For n≥1: best Θ(1), worst Θ(n), uniform successful mean (n+1)/2 key comparisons. Empty array has zero key comparisons. Θ(1) extra space.';
+const merge=chapter('sorting',3);
+merge.trace.rows=[['2 5','1 3 4','empty'],['2 5','3 4','1'],['5','3 4','1 2'],['5','4','1 2 3'],['5','empty','1 2 3 4'],['empty','empty','1 2 3 4 5']];
+const hash=chapter('hashing');
+hash.diagram={kind:'graph',directed:true,caption:'Five independent bucket heads. Only bucket 2 has multiple nodes; entries link within the same bucket.',nodes:[['b0','0: empty',42,25],['b1','1: empty',160,25],['b2','2',42,90],['k12','12',117,90],['k7','7',192,90],['k2','2',267,90],['b3','3: empty',42,155],['b4','4',160,155],['k4','4',267,155]].map(([id,label,x,y])=>({id,label,x,y})),edges:[['b2','k12'],['k12','k7'],['k7','k2'],['b4','k4']].map(([from,to])=>({from,to,directed:true}))};
+const probing=chapter('hashing',1);
+probing.explanation.push('For insert with unique keys, remember the first tombstone, but continue until finding the key, a never-used slot, or finishing a full probe cycle. If no duplicate exists, reuse the remembered tombstone; if there is neither a tombstone nor an unused slot, report table full. The fixed C example inserts only distinct positive keys into a table with never-used slots.');
+probing.steps[1]='Remember first tombstone; continue checking for duplicates; insert at remembered tombstone or never-used slot, or report full after a cycle.';
+const activity=chapter('greedy-technique');
+activity.code.source=activity.code.source.replace('if(s[i]>=last)','if(count==0||s[i]>=last)');
+const topo=chapter('graph-traversals',2);
+topo.code.source=topo.code.source.replace('d[]={0,1,1,2}','d[4]={0}').replace('    for(int i=0;i<4;i++)if(d[i]==0)','    for(int u=0;u<4;u++)for(int v=0;v<4;v++)if(a[u][v])d[v]++;\n    for(int i=0;i<4;i++)if(d[i]==0)').replace('    puts("");','    if(f<4) puts(" cycle"); else puts("");');
+chapter('minimum-spanning-trees').complexity+=' Without path compression or rank, a find may follow Θ(V) parents; this simplified example can take O(EV) after sorting.';
+chapter('minimum-spanning-trees',1).explanation.push('In this fixed example 99 means no edge; every real weight must be strictly below 99. If the graph is disconnected, this simple loop stops at the boundary instead of producing a full spanning tree. A general implementation needs a separate absence representation and explicit connectivity result.');
+chapter('shortest-paths',2).explanation.push('The sample uses 999 as infinity and small integer weights. Real finite path costs must not collide with the sentinel or overflow on addition. After the dynamic program, inspect every diagonal entry; a negative d[k][k] indicates a negative cycle, and reachable pairs passing through it have no finite shortest path.');
+
 })();

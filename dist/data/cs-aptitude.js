@@ -223,3 +223,224 @@ bars('Painted faces among 4×4×4 small cubes',['3 faces','2 faces','1 face','0 
 [['For n=5, no painted faces?','3³=27.'],['Arrow up, right, down, left, then?','Up, repeating clockwise quarter-turns.']]);
 window.gaLessons=lessons;
 })();
+
+// Original advanced General Aptitude practice (not authenticated previous-year questions).
+(() => {
+const advanced = {
+  "grammar/basic-grammar-tenses-articles-adjectives": [
+    [
+      "MCQ: By the time ___ university opened its laboratory in 2020, the engineers ___ three prototypes. A an/finished B a/had finished C an/have finished D the/will finish. Assume first mention, no prior context.",
+      "B. University begins with consonant sound /y/, so a. The opening is a past event with specified year; the prototypes were already complete, so past perfect had finished."
+    ],
+    [
+      "MCQ: Of the three proposals, Mira’s was ___ practical, but she ___ the estimated cost before submitting it yesterday. A more/has not checked B most/had not checked C the most/had not checked D the more/would not check.",
+      "C. Comparing three proposals requires superlative with the. Checking was supposed to precede the completed submission yesterday, so past perfect had not checked fits."
+    ]
+  ],
+  "grammar/prepositions-conjunctions-agreement-parts-of-speech": [
+    [
+      "MCQ: The collection of maps ___ stored ___ the archive; ___ several sheets are damaged, researchers still use them. A are/at/because B is/in/although C is/on/because D are/in/although.",
+      "B. Singular head collection requires is. Objects stored inside an archive are in it. Although signals contrast between damage and continued use."
+    ],
+    [
+      "MCQ: Neither the technician nor the researchers ___ available ___ Monday, ___ the calibration was postponed. A was/in/although B were/on/so C were/at/because D was/on/so.",
+      "B. With neither/nor, nearest subject researchers takes plural were. Days use on. The postponement is the consequence, so use so."
+    ]
+  ],
+  "vocabulary/vocabulary-words-idioms-phrases-in-context": [
+    [
+      "MCQ: “The engineer was candid about flaws but sought to mitigate their impact rather than conceal them.” Candid and mitigate mean: A frank/reduce B secretive/expand C doubtful/hide D cheerful/measure.",
+      "A. Being open about flaws contrasts with concealment: candid means frank. Working on their impact rather than hiding them means reducing the harm, mitigate."
+    ],
+    [
+      "MCQ: “The tempting shortcut proved a red herring; the real fault lay in the input parser, which the team had overlooked.” Red herring means A visual clue B misleading distraction C verified solution D urgent task.",
+      "B. The shortcut distracted from the actual cause, the parser. The idiom means a misleading distraction, not necessarily deliberate."
+    ]
+  ],
+  "reading/reading-comprehension": [
+    [
+      "MCQ: A town tested two streetlights. LEDs consumed 40% less electricity per hour than older lights, but because the town kept them on longer, total month-one energy use fell by only 10%. The council plans a second trial. Which is supported? A efficiency guarantees 40% monthly savings B operating duration influences actual savings C council rejected LEDs D all streets got LEDs.",
+      "B. Per-hour energy use and total energy use differ when duration changes. The reported 10% total fall proves A unsupported; second trial is not rejection nor evidence of universal installation."
+    ],
+    [
+      "MCQ: “An online course supplied optional hints. Students who used hints scored higher on a later test, but the researchers did not randomly assign hint use. They advised further study before changing policy.” Which conclusion follows? A hints caused the improvement B hints were associated with better scores, causation uncertain C hints had no effect D all students used hints.",
+      "B. The score comparison is observational. Without random assignment, motivation or prior knowledge may confound effects. Association is established, not causation or absence of effect."
+    ]
+  ],
+  "reading/narrative-sequencing": [
+    [
+      "MCQ: Arrange P: Consequently, she revised the sampling method. Q: The revised method reduced the discrepancy. R: An analyst compared two sensors. S: One sensor repeatedly reported higher values. A RSPQ B RPSQ C SRQP D PRSQ.",
+      "A. R introduces analyst/sensors. S identifies problem, then consequently introduces response P, and revised method in Q refers back to P."
+    ],
+    [
+      "MCQ: Arrange P: The team replaced that component. Q: A drone repeatedly lost altitude. R: This resolved the problem on its next flight. S: Inspection revealed a damaged motor. A QPSR B SQRP C QSPR D PQSR.",
+      "C. Q introduces fault. S diagnoses motor; that component refers to motor in P. This in R refers to replacement and reports later outcome."
+    ]
+  ],
+  "interpret/data-interpretation-bar-pie-and-other-graphs": [
+    [
+      "NAT: Study hours by month A=40,B=60,C=50. A pie chart represents their sum. Angle for B minus angle for C, in degrees?",
+      "24. Total 150. Angle difference=(60−50)/150×360=24°. Compare counts within common total."
+    ],
+    [
+      "NAT: Two bar charts report total sales 400 in year 1 and 500 in year 2; category X share falls from 30% to 28%. By what percentage did X sales increase?",
+      "16⅔%. Counts 120 then 140. Absolute increase 20; percentage change uses original count 20/120×100=16⅔, despite share falling."
+    ]
+  ],
+  "interpret/2d-and-3d-plots-maps-tables": [
+    [
+      "NAT: Map scale 1:25,000. Route goes 6 cm east then 8 cm north. Straight-line ground distance in km?",
+      "2.5. Map displacement √(6²+8²)=10 cm; actual 250,000 cm=2.5 km. Route length would be 3.5 km."
+    ],
+    [
+      "NAT: Points A=(1,2,3), B=(4,6,3), C=(4,6,15). Ratio of path length A→B→C to direct AC?",
+      "17/13. AB=√(3²+4²)=5, BC=12, path 17. AC=√(3²+4²+12²)=13."
+    ]
+  ],
+  "numbers/numerical-computation-and-estimation": [
+    [
+      "NAT: A 1,200-unit batch loses 2.5% in inspection and then 10% of remaining units are rejected. How many are accepted?",
+      "1053. First retains 1200×.975=1170; next retains 1170×.9=1053. Do not add rejection rates."
+    ],
+    [
+      "NAT: Estimate 19.8×50.2/4.98 by rounding each input to nearest integer. What absolute difference from exact rational expression, to nearest tenth?",
+      "0.4. Rounded result=20×50/5=200. Exact=993.96/4.98≈199.5904; absolute difference≈.4096→0.4."
+    ]
+  ],
+  "numbers/ratios-and-percentages": [
+    [
+      "NAT: A mixture contains milk/water 3:2, total 25 L. Add water only until ratio 1:1, then remove 6 L mixed liquid. Milk remaining in litres?",
+      "12. Initially milk 15 L, water 10 L. Add 5 L water to equalize; remove 6 L half milk, i.e. 3 L; 12 L left."
+    ],
+    [
+      "NAT: Price increases 25%, then falls 20%, then sales tax 10% applied. Final price as percentage of original?",
+      "110. Multipliers 1.25×.8×1.1=1.10; the first two changes cancel due to different bases."
+    ]
+  ],
+  "numbers/powers-exponents-and-logarithms": [
+    [
+      "NAT: If 2ˣ=8 and 4ʸ=32, find log₂(2ˣ·4ʸ).",
+      "8. x=3, 2y=5. Product 8·32=256=2⁸, log₂=8."
+    ],
+    [
+      "NAT: Solve log₂(x−1)+log₂(x+1)=3. Find x.",
+      "3. Domain x>1. Product (x−1)(x+1)=2³=8, x²=9. Reject −3 outside domain."
+    ]
+  ],
+  "counting/permutations-and-combinations": [
+    [
+      "NAT: Five distinct people sit in a row. How many arrangements place A and B apart?",
+      "72. Total 5!=120; adjacent pair treated as one block yields 4!×2=48; subtract."
+    ],
+    [
+      "NAT: Choose 4 from 5 women and 4 men with at least two women. Number of committees?",
+      "105. Sum C(5,2)C(4,2)=60, C(5,3)C(4,1)=40, C(5,4)C(4,0)=5. Cases disjoint, sum 105."
+    ]
+  ],
+  "numbers/series": [
+    [
+      "NAT: Sequence is arithmetic on odd positions and geometric on even positions: 3,2,7,6,11,18,15,54,… . Sum terms 9 and 10?",
+      "181. Odd positions add 4, next 19. Even positions multiply 3, next 162. Sum 181."
+    ],
+    [
+      "NAT: First term of AP 7, fifth term 19. Sum first 20 terms?",
+      "710. Common difference (19−7)/4=3. Twentieth=7+19×3=64; sum=20(7+64)/2=710."
+    ]
+  ],
+  "geometry/mensuration-and-geometry": [
+    [
+      "NAT: A 10 m×8 m rectangular garden includes a uniform internal path of width 1 m around edges. Path area?",
+      "32 m². Outer area 80; inner rectangle 8×6=48, subtract 32. Corner overlap avoided."
+    ],
+    [
+      "NAT: A solid cylinder radius 3 cm height 12 cm melted into spheres radius 1 cm. Ignoring loss, number of spheres?",
+      "81. Cylinder volume=π·9·12=108π. Sphere volume=4π/3. Divide 108π by 4π/3=81."
+    ]
+  ],
+  "statistics/elementary-statistics-and-probability": [
+    [
+      "NAT: Average score of 8 students is 70 and 12 students is 80. Two groups disjoint. Combined mean?",
+      "76. Weighted total=8·70+12·80=1520. Divide by 20=76; unweighted mean 75 is incorrect."
+    ],
+    [
+      "NAT: Two fair dice rolled. Given that at least one die is 6, probability sum at least 10?",
+      "5/11. Conditional outcomes: six with first 6 plus six with second 6 minus duplicate (6,6)=11. Favorable (6,4),(6,5),(6,6),(4,6),(5,6)=5."
+    ]
+  ],
+  "reasoning/logic-deduction-and-induction": [
+    [
+      "MCQ: All trained staff can use the tool. Some trained staff are volunteers. No volunteers can approve purchases. Which necessarily follows? A all tool users volunteers B some tool users cannot approve purchases C no trained staff can approve purchases D all purchasers trained.",
+      "B. Select the guaranteed trained volunteer; trained implies tool access, volunteer implies cannot approve. One witness establishes B; universal claims A,C,D unsupported."
+    ],
+    [
+      "MCQ: A machine works only if electricity is present. Electricity is present. What follows? A machine must work B machine cannot work C working is possible but not guaranteed D machine is broken.",
+      "C. “Only if” is machine works→electricity; electricity alone is necessary, not sufficient. Both working and not working are consistent."
+    ]
+  ],
+  "reasoning/analogy": [
+    [
+      "MCQ: Compass : direction :: barometer : ? A distance B pressure C temperature D speed. A second analogy “thermometer : temperature” uses same relation.",
+      "B. Match instrument to measured quantity, not shape or unit. Compass indicates direction, barometer measures pressure and thermometer measures temperature."
+    ],
+    [
+      "MCQ: Book : chapter :: hour : minute. Relation? Which follows same pattern? A forest : tree B teacher : pupil C rain : umbrella D key : lock.",
+      "A. A whole is composed of repeated constituent units, chapters in book and minutes in hour. Forest consists of trees; others are association, use or interaction."
+    ]
+  ],
+  "reasoning/numerical-relations-and-reasoning": [
+    [
+      "NAT: Three machines produce 120 parts in 8 hours at equal constant rates. How many parts do five machines produce in 6 hours?",
+      "150. Rate per machine-hour=120/(3·8)=5. Five machines for six hours use 30 machine-hours; output 150."
+    ],
+    [
+      "NAT: Four workers finish a task in 15 days. After 5 days, one leaves. Remaining days to finish if rates equal constant?",
+      "40/3. Total 60 worker-days; first period 20, remaining 40. Three workers deliver 3 worker-days/day, need 40/3 more days."
+    ]
+  ],
+  "spatial/transformation-of-shapes-translate-rotate-scale-mirror": [
+    [
+      "NAT: Point (2,−3) reflected across y-axis then rotated 90° counterclockwise about origin, then translated by (1,2). Find final x+y.",
+      "4. Reflect→(−2,−3); rotate using (x,y)→(−y,x) gives (3,−2); translate→(4,0); sum 4."
+    ],
+    [
+      "NAT: Triangle has area 6. Scale horizontal coordinates by 2, vertical by 3, then reflect about x-axis. New area?",
+      "36. Area scales by absolute determinant |2·3|=6; reflection preserves unsigned area despite reversing orientation."
+    ]
+  ],
+  "spatial/assembling-and-grouping": [
+    [
+      "NAT: Twelve unit squares arranged edge-to-edge in a solid 3×4 rectangle. How many shared edges between pieces?",
+      "17. Within each of 3 rows there are 3 shared vertical edges (9); between the 3 rows are 2 interfaces each length 4 (8), total 17."
+    ],
+    [
+      "NAT: A 4×4 grid of unit squares forms a solid block. Remove all four corner squares. Number of perimeter unit segments remaining?",
+      "16. Original perimeter 16. Removing each nonadjacent corner removes 2 exposed edges but reveals 2 edges of neighbors. Net zero per corner."
+    ]
+  ],
+  "spatial/paper-folding-and-cutting": [
+    [
+      "NAT: A square folded along its vertical midline, then horizontal midline. Punch two distinct holes strictly inside the folded quarter and not on creases. Number of holes after unfolding?",
+      "8. Each interior punch yields four reflection images, one in each quadrant. Distinct interior positions in a single quadrant cannot coincide after reflection."
+    ],
+    [
+      "NAT: Square centered at origin folded along x=0 then y=0. Punch one hole on x=0 at y=2, away from corner. How many distinct holes after unfold?",
+      "2. Reflection in y=0 gives (0,−2); reflection across x=0 leaves both unchanged. A crease punch need not produce four."
+    ]
+  ],
+  "spatial/patterns-in-2d-and-3d": [
+    [
+      "NAT: A 6×6×6 cube painted on every face is cut into unit cubes. Number with exactly one painted face?",
+      "96. Each of six faces has (6−2)²=16 interior unit squares excluding edges; 6×16=96."
+    ],
+    [
+      "NAT: A 4×4×4 painted cube cut into units. Number having at least two painted faces?",
+      "32. Exactly two: 12 edges each with (4−2)=2 noncorner cubes, total 24. Three faces at 8 corners. Sum 32."
+    ]
+  ]
+};
+for(const lesson of window.gaLessons){const pairs=advanced[lesson.id.replace("ga/","")];if(pairs)lesson.chapters[0].practice.push(...pairs.map(([q,a])=>["Original GATE-style · "+q,a]));}
+})();
+(() => {
+ const l=window.gaLessons.find(l=>l.id==='ga/vocabulary/vocabulary-words-idioms-phrases-in-context');
+ l.chapters[0].diagram={kind:'graph',directed:true,caption:'Substitute the candidate meaning into the original sentence. If coherence fails, eliminate it; if it fits, compare with any remaining plausible options.',nodes:[{id:'candidate',label:'Substitute',x:160,y:25},{id:'decision',label:'Meaning fits?',x:160,y:85},{id:'no',label:'Eliminate',x:75,y:160},{id:'yes',label:'Keep candidate',x:245,y:160}],edges:[{from:'candidate',to:'decision'},{from:'decision',to:'no',label:'No'},{from:'decision',to:'yes',label:'Yes'}]};
+})();

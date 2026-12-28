@@ -379,3 +379,243 @@ daDist.extraDiagrams=[
 daDist.practice.push(['N(20,25): standardize x=15.','Z=(15−20)/5=−1.'],['Standard normal: P(Z>0)?','0.5, by symmetry.']);
 window.sharedMathLessons=lessons;
 })();
+
+// Original advanced practice (not previous-year questions).
+(() => {
+const advanced = {
+  "cs-math/combinatorics/counting": [
+    [
+      "NAT: How many 6-bit words have exactly three ones and no adjacent ones?",
+      "4. Place three ones in six positions with at least one gap: compressed choice C(6−3+1,3)=C(4,3)=4."
+    ],
+    [
+      "NAT: Count 4-digit values using digits 0–5 without repetition and divisible by 5.",
+      "108. Last digit 0: 5·4·3=60. Last digit 5: first has 4 nonzero choices; remaining 4·3 choices, 48. Sum 108."
+    ]
+  ],
+  "da-prob/count/counting": [
+    [
+      "NAT: Draw 3 without replacement from 5 red and 4 blue balls. Probability exactly 2 red?",
+      "10/21. Equiprobable subsets C(9,3)=84; favorable C(5,2)C(4,1)=40, probability 40/84."
+    ],
+    [
+      "NAT: Uniformly shuffle 5 distinct documents. Probability two specified documents adjacent?",
+      "2/5. Treat pair as block, arrange four items in 4! ways and order pair in 2 ways; divide by 5!."
+    ]
+  ],
+  "cs-math/matrices/matrices-and-determinants": [
+    [
+      "NAT: det A=−3 for 3×3 A. Compute det(2A⁻¹).",
+      "−8/3. det(A⁻¹)=1/(−3); scalar multiplies every one of three rows by 2, factor 8."
+    ],
+    [
+      "NAT: A=[[1,2,3],[0,1,4],[0,0,2]]. Row2←row2+3row1 then swap rows 1 and 3. New determinant?",
+      "−2. Initial triangular determinant 1·1·2=2. Row addition preserves determinant; single swap changes sign."
+    ]
+  ],
+  "da-la/matrices/matrices": [
+    [
+      "NAT: 3×2 A with columns (1,0,2),(0,1,2). Compute det(AᵀA).",
+      "9. Gram matrix [[5,4],[4,5]], determinant 25−16=9; nonzero indicates independent columns."
+    ],
+    [
+      "NAT: A=[[1,2],[0,1]], B=[[2,0],[1,1]]. Compute trace(AB−BA).",
+      "0. AB=[[4,2],[1,1]]; BA=[[2,4],[1,3]]; diagonal differences 2,−2 cancel; cyclic trace identity."
+    ]
+  ],
+  "cs-math/matrices/system-of-linear-equations": [
+    [
+      "NAT: x+2y=3,2x+ky=6. How many real k values yield infinitely many solutions?",
+      "1. Subtract twice first row: (k−4)y=0. Only k=4 leaves y free, with x=3−2y."
+    ],
+    [
+      "NAT: Solve 2x+y=7, x−y=2; compute x²+y².",
+      "10. Add equations:3x=9→x=3; y=1. Squared sum=10."
+    ]
+  ],
+  "da-la/matrices/systems-of-linear-equations-and-solutions": [
+    [
+      "NAT: A is 4×6 rank 3. If b lies in column space, dimension of affine solution set Ax=b?",
+      "3. Consistency gives one particular solution; all others differ by kernel A, dimension 6−3=3."
+    ],
+    [
+      "NAT: Equations x+y=3,2x+2y=6,x−y=1. Find rank of augmented matrix and x·y.",
+      "Rank 2, product 2. First two rows dependent; third independent. Summing first and third yields x=2,y=1."
+    ]
+  ],
+  "cs-math/eigen/eigenvalues-and-eigenvectors": [
+    [
+      "NAT: 3×3 matrix eigenvalues 1,2,4. Find det(A²−I).",
+      "0. Eigenvector of λ=1 is annihilated by A²−I; eigenvalues of polynomial are 0,3,15. Product zero."
+    ],
+    [
+      "NAT: A=[[4,1],[2,3]]. Find largest eigenvalue and trace(A²).",
+      "5 and 29. Characteristic polynomial λ²−7λ+10=(λ−5)(λ−2). trace(A²)=25+4=29."
+    ]
+  ],
+  "da-la/eigen/eigenvalues-eigenvectors-and-determinant": [
+    [
+      "NAT: Covariance matrix [[4,3],[3,4]]. Fraction of total variance along principal eigenvector?",
+      "7/8. Eigenvectors (1,1),(1,−1), eigenvalues 7,1. Total variance trace=8."
+    ],
+    [
+      "NAT: A invertible eigenvalues 2,5,−1. Find determinant of 3A⁻¹.",
+      "−27/10. det A=2·5·(−1)=−10; determinant of the inverse is reciprocal, and scaling all three rows by 3 multiplies determinant by 3³; result 27/(−10)."
+    ]
+  ],
+  "cs-math/eigen/lu-decomposition": [
+    [
+      "NAT: A=[[2,4],[3,7]]. With L diagonal 1 and no pivoting, find L₂₁+U₂₂.",
+      "5/2. Multiplier 3/2; subtract (3/2)row1 from row2 to get [0,1]; sum 1.5+1."
+    ],
+    [
+      "NAT: Solve Ax=b via LU for A=[[2,4],[3,7]], b=(6,10). Compute x+y.",
+      "2. L=[[1,0],[1.5,1]], U=[[2,4],[0,1]]. Forward solve z₁=6,z₂=10−9=1. Back solve y=1,x=(6−4)/2=1."
+    ]
+  ],
+  "da-la/eigen/lu-decomposition": [
+    [
+      "NAT: A=[[2,4],[3,7]]. With L diagonal 1 and no pivoting, find L₂₁+U₂₂.",
+      "5/2. Multiplier 3/2; subtract (3/2)row1 from row2 to get [0,1]; sum 1.5+1."
+    ],
+    [
+      "NAT: Solve Ax=b via LU for A=[[2,4],[3,7]], b=(6,10). Compute x+y.",
+      "2. L=[[1,0],[1.5,1]], U=[[2,4],[0,1]]. Forward solve z₁=6,z₂=10−9=1. Back solve y=1,x=(6−4)/2=1."
+    ]
+  ],
+  "cs-math/limits/limits-continuity-differentiability": [
+    [
+      "NAT: Evaluate lim x→0 (1−cos 3x)/x².",
+      "9/2. Use identity 1−cos3x=2sin²(3x/2); rewrite 2·(3/2)²·(sin(3x/2)/(3x/2))²→9/2."
+    ],
+    [
+      "NAT: f(x)=ax+b if x≤1, x² otherwise. Find a+b given differentiability at 1, and a.",
+      "a+b=1,a=2. Continuity requires value 1. Left derivative a, right derivative 2; b=−1."
+    ]
+  ],
+  "da-opt/limits/limit-continuity-and-differentiability": [
+    [
+      "NAT: Smooth join f(x)=ax²+bx for x<1, 3x−1 for x≥1. Find a,b.",
+      "a=1,b=1. Value match a+b=2; derivative match 2a+b=3. Subtract then solve."
+    ],
+    [
+      "MSQ: f(x)=|x−2|. A continuous at 2; B differentiable at 2; C left derivative −1; D right derivative 1.",
+      "A,C,D. Both function limits give 0 at 2, but slopes −1 and 1 disagree, so derivative does not exist."
+    ]
+  ],
+  "cs-math/extrema/maxima-and-minima": [
+    [
+      "NAT: On [−1,3], maximize 4x−x²; value and location?",
+      "4 at x=2. Derivative 4−2x=0; second derivative −2<0. Compare f(−1)=−5,f(3)=3,f(2)=4."
+    ],
+    [
+      "NAT: Rectangle perimeter 20, maximum area?",
+      "25. Side x and 10−x; area 10x−x²=25−(x−5)². Maximum 25 at x=5."
+    ]
+  ],
+  "da-opt/extrema/maxima-and-minima": [
+    [
+      "NAT: Minimize x²−6x+8 over 0≤x≤2. Value?",
+      "0. Unconstrained minimum x=3 outside feasible range; derivative 2x−6<0 throughout range, minimum at x=2 (4−12+8=0)."
+    ],
+    [
+      "NAT: f(x)=(x−4)², gradient descent step .25 from x₀=0. Find f(x₂).",
+      "1. Error factor 1−2·.25=.5; errors −4,−2,−1; f(x₂)=1."
+    ]
+  ],
+  "cs-math/rv/random-variables": [
+    [
+      "NAT: X takes −1,0,2 with masses .2,.3,.5. Find Var(X).",
+      "1.56. Mean −.2+1=.8; E[X²]=.2+2=2.2; variance=2.2−.64=1.56."
+    ],
+    [
+      "NAT: Independent X,Y means 3,4 and variances 2,5. Find E[(X−Y)²].",
+      "8. Mean difference −1, independent variance sum 7. E[Z²]=Var Z+(EZ)²=7+1."
+    ]
+  ],
+  "da-prob/rv/random-variables": [
+    [
+      "NAT: X takes −1,0,2 with masses .2,.3,.5. Find Var(X).",
+      "1.56. Mean −.2+1=.8; E[X²]=.2+2=2.2; variance=2.2−.64=1.56."
+    ],
+    [
+      "NAT: Independent X,Y means 3,4 and variances 2,5. Find E[(X−Y)²].",
+      "8. Mean difference −1, independent variance sum 7. E[Z²]=Var Z+(EZ)²=7+1."
+    ]
+  ],
+  "cs-math/rv/uniform-normal-exponential-poisson-binomial": [
+    [
+      "NAT: Poisson rate 2 per minute; probability no events in two independent minutes?",
+      "e⁻⁴. Total count Poisson rate 4, P(0)=e⁻⁴·4⁰/0!=e⁻⁴."
+    ],
+    [
+      "NAT: X∼Binomial(5,.2). Probability at least two successes?",
+      "0.26272. Complement P(0)+P(1)=.8⁵+5·.2·.8⁴=.32768+.4096=.73728; subtract."
+    ]
+  ],
+  "da-prob/rv/discrete-uniform-and-binomial": [
+    [
+      "NAT: X uniform on integers 1..6, Y∼Bin(4,1/2), independent. Find E[X+Y] and Var(X+Y).",
+      "5.5,47/12. E=3.5+2; variances 35/12+1=47/12."
+    ],
+    [
+      "NAT: Bin(6,p) mean 2; probability exactly two successes?",
+      "80/243. p=1/3; C(6,2)(1/3)²(2/3)⁴=15·16/729=80/243."
+    ]
+  ],
+  "da-prob/rv/continuous-uniform-exponential-poisson-normal-standard-normal": [
+    [
+      "NAT: X exponential rate .2. Given X>5, P(X>10)?",
+      "e⁻¹. Memoryless conditional survival=e^(−.2·(10−5))=e⁻¹."
+    ],
+    [
+      "NAT: Independent normal variables N(3,4), N(5,9). Standardize sum 14.",
+      "6/√13. Sum normal mean 8, variance 13. z=(14−8)/√13."
+    ]
+  ],
+  "cs-math/stats/mean-median-mode-standard-deviation": [
+    [
+      "NAT: Data [2,4,4,6,9]. Add 5 to every value then multiply by 2; new median and population variance?",
+      "18,22.4. Original median 4, mean 5, squared deviations sum 28; population variance 28/5=5.6, multiplied by 4 yields 22.4. New median 2(4+5)=18."
+    ],
+    [
+      "NAT: Eight scores mean 12; remove score 5. Remaining mean?",
+      "13. Original sum 96; remaining sum 91 over 7 gives 13."
+    ]
+  ],
+  "da-prob/stats/mean-median-mode-and-standard-deviation": [
+    [
+      "NAT: Groups n=10 mean=2 variance=4 and n=10 mean=6 variance=4 (population variances). Combined variance?",
+      "8. Mean=4; within variance average 4; between means squared deviations average 4; total 8."
+    ],
+    [
+      "NAT: Standardize population X mean 10 sd 2; Y=3X+5. Compute Y corresponding to z=−1.5 of X.",
+      "26. X=10−1.5·2=7, then Y=3·7+5=26; standardized z remains same under positive scale."
+    ]
+  ],
+  "cs-math/prob/conditional-probability-and-bayes": [
+    [
+      "NAT: Prevalence 1%, sensitivity 90%, false-positive rate 5%. P(condition|positive)?",
+      "2/13≈0.15385. Joint true positive=.01·.9=.009; all positives=.009+.99·.05=.0585. Ratio .009/.0585=2/13."
+    ],
+    [
+      "NAT: Factory A makes 60% with defect 2%; B makes 40% with defect 5%. Given defect, probability B produced it?",
+      "5/8. B defect contribution=.4·.05=.02; A=.6·.02=.012; posterior=.02/.032=.625."
+    ]
+  ],
+  "da-prob/prob/conditional-probability-and-bayes": [
+    [
+      "NAT: Prevalence 1%, sensitivity 90%, false-positive rate 5%. P(condition|positive)?",
+      "2/13≈0.15385. Joint true positive=.01·.9=.009; all positives=.009+.99·.05=.0585. Ratio .009/.0585=2/13."
+    ],
+    [
+      "NAT: Factory A makes 60% with defect 2%; B makes 40% with defect 5%. Given defect, probability B produced it?",
+      "5/8. B defect contribution=.4·.05=.02; A=.6·.02=.012; posterior=.02/.032=.625."
+    ]
+  ]
+};
+for (const lesson of window.sharedMathLessons) {
+  const pairs = advanced[lesson.id];
+  if (pairs) lesson.practice.push(...pairs.map(([q,a]) => ["Original GATE-style · "+q,a]));
+}
+})();

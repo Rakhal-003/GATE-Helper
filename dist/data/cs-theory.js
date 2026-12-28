@@ -298,4 +298,212 @@ exam('MCQ','B1 computes a*b, B2 does not; both reach B3, which computes a*b. Nei
 [['Does assigning a kill a+b and b*c if only a is modified?','It kills a+b, not b*c (assuming independent pure scalars).'],['What is the difference from liveness?','Availability is forward must; liveness backward may.']])
 ]);
 window.csTheoryLessons=lessons;
+
+// Original, fully worked advanced practice; independent of the scored question bank.
+const advancedPractice = {
+  "cs-toc/regex/regular-expressions": [
+    [
+      "Over {0,1}, write a regex for strings with exactly two 1s and at least one 0 between them. Count accepted strings of length 5.",
+      "0*10(0*)10*. Distribute three zeros into prefix, middle, suffix with middle≥1: remaining two zeros have C(4,2)=6 distributions."
+    ],
+    [
+      "Does (0|1)*01(0|1)* equal the set of strings ending 01? Give a witness and regex for intersection with strings beginning 1.",
+      "No: 010 contains 01 but does not end 01. Intersection of contains 01 with begins 1 is 1(0|1)*01(0|1)*; a 01 cannot start at the leading 1."
+    ]
+  ],
+  "cs-toc/regex/finite-automata": [
+    [
+      "DFA for an even number of 0s and divisibility of 1-count by 3. Determine minimum state count and acceptance of 01011.",
+      "6 states (parity, count mod 3). All reachable; any distinct pair distinguished by suffix adjusting one pair to (even,0). 01011 has two 0s, three 1s; accepts."
+    ],
+    [
+      "NFA start p with ε→q; q loops a and has b→r final, r loops b. After reading aab give subset and decide whether aaba accepted.",
+      "Start {p,q}; each a leaves {q}; b gives {r}; next a gives empty set. aab accepted; aaba rejected. Recognizes a*b+."
+    ]
+  ],
+  "cs-toc/cfg/context-free-grammars": [
+    [
+      "Grammar S→SS|a. How many distinct binary parse trees produce aaaa? Explain recurrence.",
+      "5. Count P(1)=1, P(n)=sum P(i)P(n−i); P(2)=1,P(3)=2,P(4)=2+1+2=5. Different roots partition yields distinct trees."
+    ],
+    [
+      "Grammar S→AB|BC,A→a,B→b,C→a. Run CYK for aba; also identify all length-2 strings.",
+      "Length1 sets {A,C},{B},{A,C}. ab gives {S} via AB, ba gives {S} via BC. No production uses S on right, so length3 cell empty. Exactly ab and ba."
+    ]
+  ],
+  "cs-toc/cfg/push-down-automata": [
+    [
+      "PDA pushes X for each a, pops one per b, accepts empty stack at end and forbids a after first b. Trace aaabbb and aabbb.",
+      "aaabbb stack heights 1,2,3,2,1,0 accepts. aabbb heights 1,2,1,0 then pop from empty rejects. State phase prevents arbitrary switching back to push."
+    ],
+    [
+      "For language palindromes of even length over {0,1}, explain nondeterministic middle guess and trace 0110; is 0100 accepted?",
+      "Push 0,1; guess middle; read 1 then 0 matching top, empty at end. 0100 fails matching at first pop (top1, input0); any accepting middle must be halfway, so rejected."
+    ]
+  ],
+  "cs-toc/regular/regular-languages": [
+    [
+      "R has DFA requiring length even; S requires number of 1s multiple of 3. Build product for R∩S, decide 101011 and 111.",
+      "Six pairs (length mod2, ones mod3). 101011 length6, ones4 rejects; 111 length3 ones3 rejects. 111111 accepts. Reachability: length parity can be varied with zero."
+    ],
+    [
+      "Given complete DFA with n states for L, derive recognizer for strings not in L and bound on intersection with a DFA with m states. Why complete matters?",
+      "Complement flips final status, still n states; intersection product at most nm. If transitions missing, flipping alone fails on previously undefined paths; first add rejecting sink."
+    ]
+  ],
+  "cs-toc/cfl/context-free-languages": [
+    [
+      "L1={a^i b^i c^j}, L2={a^i b^j c^j}, i,j≥0. Explain why each is CFL but intersection not; does union remain CFL?",
+      "Push/pop a,b then consume c for L1; consume a then push/pop b,c for L2. Intersection is {a^n b^n c^n}, non-CFL by pumping lemma. Union CFL via new start choosing either grammar."
+    ],
+    [
+      "Intersect {a^n b^n:n≥0} with regular language (aa)*b*. Give result and a grammar; why not take arbitrary CFL intersection?",
+      "Result {a^(2k)b^(2k):k≥0}; S→aaSbb|ε. Product of PDA with DFA uses only one stack; two arbitrary PDAs may require two independent stacks."
+    ]
+  ],
+  "cs-toc/pumping/pumping-lemma": [
+    [
+      "Prove {0^n1^n:n≥0} not regular using p. What happens if pumping factor is 0, and why must every legal split fail?",
+      "Take 0^p1^p. |xy|≤p forces y all zeros, |y|>0. Pump i=0 removes zeros only, counts differ. This works for any legal split, contradicting existence of pumpable split."
+    ],
+    [
+      "Show {a^n b^n c^n:n≥0} non-CFL. For a window of length at most p in a^p b^p c^p, what if both pumped parts lie solely in the b block?",
+      "Window touches at most two blocks; |vy|>0. Pump down removes at least one letter while untouched block has p. Counts cannot all match, including all-b case (only b decreases)."
+    ]
+  ],
+  "cs-toc/tm/turing-machines": [
+    [
+      "A TM marks first unmarked a with X, scans right to mark corresponding b as Y, returns left, repeats, accepts only X*Y* at end. Trace aabb and aaabb.",
+      "aabb→XaYb→XXYY→accept. aaabb→XaaYb→XXaYY→XXXYY; search reaches blank without unmarked b, reject. Input order must first be checked as a*b*."
+    ],
+    [
+      "A recognizer halts and accepts every member but may loop on nonmembers; another recognizes complement. Construct decider and bound its running steps if one accepts in t steps.",
+      "Dovetail one step of each machine, return yes when first accepts, no when complement accepts. Exactly one eventually accepts; at most 2t simulated transitions plus simulation overhead."
+    ]
+  ],
+  "cs-toc/tm/undecidability": [
+    [
+      "Suppose E_TM (emptiness of recognized language) were decidable. Build reduction from A_TM using M,w, and explain contradiction.",
+      "Construct N(x): simulate M(w), accept x only if M accepts w; otherwise reject or loop. L(N)=Σ* iff M accepts, otherwise ∅. E_TM answer inverted decides A_TM, impossible."
+    ],
+    [
+      "Rice theorem: decide whether L(M) contains at least two strings, or whether M has at least two states. Classify both and justify.",
+      "Language property nontrivial (empty versus Σ* over nonempty alphabet), undecidable by Rice. Number of syntactic states is not a language property; count finite description states, decidable."
+    ]
+  ],
+  "cs-compiler/lex/lexical-analysis": [
+    [
+      "Tokens ID=[a-z]+, KW matches if (priority over ID on ties), EQ matches ==, ASSIGN matches =, INT=[0-9]+. Tokenize ifx==12 if=3 under maximal munch.",
+      "ID(ifx), EQ(==), INT(12), KW(if), ASSIGN(=), INT(3). Longest match before priority; ifx is not KW followed by x."
+    ],
+    [
+      "Scanner rules A=ab*, B=abbc, C=c+. For input abbbc, identify tokens and why accepting state may need to remember last successful length.",
+      "A(abbb), C(c). B fails at third b; A last accepted length4, scanner backs up before c. A longest matching prefix is abbb, not ab or abb."
+    ]
+  ],
+  "cs-compiler/parse/parsing": [
+    [
+      "Grammar S→aA|b, A→bA|ε. Compute FIRST(A), FOLLOW(A), and predictive actions for A under b and end marker.",
+      "FIRST(A)={b,ε}; FOLLOW(A)={$} because A ends S→aA (and its own production). A on b uses bA; on $ uses ε. No conflict."
+    ],
+    [
+      "Grammar S→Aa|b, A→ε|b. Is it LL(1)? Determine accepted strings and show conflict.",
+      "FIRST(Aa)={a,b}; FIRST(b)={b}, conflict at M[S,b]. Language {a,ba,b}. A needs lookahead beyond b to distinguish b vs ba; ambiguous table does not imply ambiguous grammar."
+    ]
+  ],
+  "cs-compiler/sdt/syntax-directed-translation": [
+    [
+      "E→E+T|T, T→digit. Synthesized val uses addition; postfix concatenates left,right,+. Evaluate 2+3+4, showing attributes.",
+      "T values/postfix 2,3,4. Left E for 2+3 gives val5 and 23+; root val9 and 23+4+. Synthesized flows child→parent; left recursion encodes grouping."
+    ],
+    [
+      "A→BC, B.in=A.in, C.in=B.out, A.out=C.out; B.out=2·B.in, C.out=C.in+3. If A.in=4 list dependency order and result. What if B.in=C.out?",
+      "A.in4→B.in4→B.out8→C.in8→C.out11→A.out11. With B.in=C.out, cycle B.in→B.out→C.in→C.out→B.in; usual topological evaluation impossible."
+    ]
+  ],
+  "cs-compiler/runtime/runtime-environments": [
+    [
+      "Lexical scope: global x=1; f declares x=2 and calls globally defined g printing x. What is output under lexical vs dynamic scope?",
+      "Lexical 1 (definition environment g→global); dynamic 2 (call chain g→f). Static link is lexical parent, dynamic link is caller."
+    ],
+    [
+      "Recursive f(n) calls f(n−1) once until n=0. Each frame uses 32 bytes including saved data, no optimization. With f(5), compute peak and when it occurs.",
+      "6 simultaneously active frames including f(0); peak 192 bytes before first return. Excludes caller frame/alignment outside stated 32 bytes."
+    ]
+  ],
+  "cs-compiler/icg/intermediate-code-generation": [
+    [
+      "Generate three-address code for x=(a+b)*(c−d)+a, count operations and temporaries if each result except final assigned temporary.",
+      "t1=a+b;t2=c−d;t3=t1*t2;x=t3+a. Four operations, three temporary names (may reuse storage after last use)."
+    ],
+    [
+      "Short-circuit evaluate (a!=0 && b/a>2) || c with a=0,b=3,c=1. List actual tests and explain control-flow requirement.",
+      "a!=0 false, skip b/a, test c true; whole expression true. Eager evaluation divides by zero, so IR needs conditional jumps respecting short-circuit semantics."
+    ]
+  ],
+  "cs-compiler/localopt/local-optimisation": [
+    [
+      "Pure initialized integers, no overflow: t=3*4; x=t+0; y=x*2; z=9; return y. Fold and identify removable statements.",
+      "t=12,x=12,y=24; z unused. Propagate constants and remove dead assignments (none externally observable): return 24. Not valid if stores volatile or arithmetic traps outside assumptions."
+    ],
+    [
+      "a := input; b := a+1; c := a+1; a := 7; d := a+1; return b+c+d. Which additions may be shared?",
+      "c can reuse b because a unchanged until then. d uses new a, folds to 8 not b. Result 2·(old a+1)+8 within arithmetic model, respecting overflow and side effects."
+    ]
+  ],
+  "cs-compiler/dataflow/data-flow-analysis-constant-propagation": [
+    [
+      "Diamond paths set (x,y)=(4,8) or (4,9), then z=x+1; w=y+1. Compute constants at join and after.",
+      "x=4 survives equal constant meet, y=NAC (not known constant). z=5, w=NAC. Distinguish unseen UNDEF from conflicting NAC."
+    ],
+    [
+      "Loop x=0; while unpredictable condition: x=x+1; after loop use x. Trace join facts over iterations and explain zero-iteration path.",
+      "Header initially receives x=0 from entry; first backedge x=1; meet 0 and1 gives NAC; next iteration NAC remains. Exit can see 0 or higher; cannot replace by a constant."
+    ]
+  ],
+  "cs-compiler/dataflow/data-flow-analysis-liveness": [
+    [
+      "Straight-line x=1; y=x+2; x=3; return y. Compute live-out after each statement, assuming nothing live after return.",
+      "After x=1: {x}; after y=x+2: {y}; after x=3: {y}; after return: ∅. Backward OUT→IN=USE∪(OUT−DEF); x=3 dead if not observable."
+    ],
+    [
+      "B0 branches to B1 using a then defining b, or B2 using c then defining b; both go to B3 return b. Compute B1,B2 IN and B0 OUT, ignoring branch condition.",
+      "B3 IN={b}; B1 IN={a} and B2 IN={c}, their OUT={b}. B0 OUT={a,c}, union because value needed on any possible continuation."
+    ]
+  ],
+  "cs-compiler/dataflow/data-flow-analysis-common-subexpression-elimination": [
+    [
+      "B0 computes t=a+b, then B1 does c=1 or B2 does b=5. Both reach B3 u=a+b. Determine IN[B3] for expression a+b and whether t is reusable.",
+      "B1 preserves; B2 kills due to b assignment. Intersection at B3 excludes a+b; cannot replace u by t for all paths."
+    ],
+    [
+      "Two predecessor blocks compute a*b into different temporaries t1 and t2, no operand changes. Is a*b available at join and can u=a*b be replaced by t1 unconditionally?",
+      "Available on all paths, yes. t1 may be undefined on the t2 path, so not unconditionally; need a common available value (e.g. SSA φ) or code placement that preserves semantics."
+    ]
+  ]
+};
+for(const lesson of window.csTheoryLessons){
+  const pairs=advancedPractice[lesson.id];
+  if(pairs) pairs.forEach(([q,a],i)=>lesson.chapters[i===0?0:lesson.chapters.length-1].practice.push(["GATE challenge: "+q,a]));
+}
+
+const theory=(id,i=0)=>window.csTheoryLessons.find(l=>l.id.endsWith('/'+id)).chapters[i];
+const cnf=theory('context-free-grammars',1);
+cnf.explanation[0]='Chomsky normal form requires every production, including productions of the start symbol, to have form A→BC or A→a, except that S→ε is allowed when S never appears on a right-hand side. This applies even to productions that are unreachable. For a nonempty word every parse tree is binary above terminal-producing leaves.';
+const pump=theory('pumping-lemma',1);
+pump.trace.rows.splice(2,0,['Only b','b','a,c']);
+const sdt=theory('syntax-directed-translation');
+sdt.diagram.edges=sdt.diagram.edges.map(e=>({...e,from:e.to,to:e.from}));
+sdt.diagram.caption='Attribute dependencies (child → parent), not parse-tree traversal: evaluate 3 and 4 before *, then 2 and * before +.';
+const cp=theory('data-flow-analysis-constant-propagation');
+cp.explanation[0]=cp.explanation[0].replace('NAC combined with any nonempty value remains NAC.','NAC combined with any value, including UNDEF, remains NAC. UNDEF is the no-information identity in either operand order; the meet is symmetric.');
+cp.formulas.push({expression:'UNDEF ⊓ v = v ⊓ UNDEF = v; NAC ⊓ v = v ⊓ NAC = NAC',meaning:'UNDEF is the identity, NAC absorbs every abstract value; the rules apply symmetrically.'});
+for(const l of window.csTheoryLessons)for(const c of l.chapters){
+ if(c.diagram.kind==='graph'&&c.diagram.nodes.some(n=>/branch/i.test(n.label))){
+  const node=c.diagram.nodes.find(n=>/branch/i.test(n.label));
+  const outgoing=c.diagram.edges.filter(e=>e.from===node.id);
+  if(outgoing.length===2){outgoing[0].label='true';outgoing[1].label='false';}
+ }
+}
+
 })();

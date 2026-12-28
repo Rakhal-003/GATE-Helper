@@ -454,3 +454,278 @@ exam('NAT-style','Execute a gradient descent iteration exactly.','L(w)=(w−4)²
 
 window.daMathLessons=data;
 })();
+
+// Original advanced practice (not previous-year questions).
+(() => {
+const advanced = {
+  "da-prob/count/probability-axioms-sample-space-and-events": [
+    [
+      "NAT: P(A)=.6, P(B)=.5, P(A∩B)=.3. Find P(exactly one of A,B).",
+      "0.5. Union=.6+.5−.3=.8. Remove intersection to count exactly one: .8−.3=.5."
+    ],
+    [
+      "NAT: Fair dice twice. Condition on sum ≥10. Probability first die is 6?",
+      "1/2. Outcomes summing 10,11,12 count 3+2+1=6; first die 6 appears with second 4,5,6: 3/6."
+    ]
+  ],
+  "da-prob/count/independent-and-mutually-exclusive-events": [
+    [
+      "MSQ: P(A)=1/2,P(B)=1/3,P(A∪B)=2/3. A independent; B mutually exclusive; C P(A|B)=1/2; D P(Aᶜ∩Bᶜ)=1/3.",
+      "A,C,D. Intersection=1/2+1/3−2/3=1/6=product, nonzero. Conditional probability=(1/6)/(1/3)=1/2; complement of union has probability 1/3."
+    ],
+    [
+      "NAT: Three independent components have success .9,.8,.7. System succeeds when at least two succeed.",
+      "0.902. Exactly two: .9·.8·.3 + .9·.2·.7 + .1·.8·.7=.398. All three=.504. Sum .902."
+    ]
+  ],
+  "da-prob/joint/marginal-conditional-and-joint-probability": [
+    [
+      "NAT: Joint mass p(x,y)=k(x+y), x,y∈{1,2}. Find P(X=2|Y=1).",
+      "3/5. Total unscaled mass 2+3+3+4=12, k=1/12. Conditional ratio (3/12)/(5/12)=3/5."
+    ],
+    [
+      "NAT: Joint masses at (0,0),(0,1),(1,0),(1,1) are .1,.2,.3,.4. Find E[XY]−E[X]E[Y].",
+      "−0.02. E[XY]=.4; E[X]=.7, E[Y]=.6; covariance=.4−.42=−.02."
+    ]
+  ],
+  "da-prob/condmom/conditional-expectation-and-variance": [
+    [
+      "NAT: Group A probability .4, conditional mean 3 variance 1; B probability .6 mean 8 variance 4. Compute unconditional variance.",
+      "8.8. E[Var]=.4+2.4=2.8; overall mean=6; Var(conditional means)=.4(3−6)²+.6(8−6)²=6; total 8.8."
+    ],
+    [
+      "NAT: Fair coin selects a fair d6 or a fair d4. Compute variance of resulting roll.",
+      "7/3. Conditional means 3.5 and 2.5, overall mean 3. Conditional variances 35/12 and 15/12, average 25/12; variance of means=1/4. Sum 28/12=7/3."
+    ]
+  ],
+  "da-prob/condmom/correlation-and-covariance": [
+    [
+      "NAT: Var(X)=4, Var(Y)=9, Corr(X,Y)=−1/3. Compute Var(2X−Y).",
+      "33. Cov=−(2·3)/3=−2. Variance=4·4+9−4(−2)=33."
+    ],
+    [
+      "NAT: Independent X,Y each variance 2. Find Corr(X+Y,X−2Y).",
+      "−1/√10. Cov=2−4=−2. Variances 4 and 10. Ratio −2/√40=−1/√10."
+    ]
+  ],
+  "da-prob/pmf-pdf/pmf-pdf-and-cdf": [
+    [
+      "NAT: Continuous density f(x)=kx², 0≤x≤2; zero otherwise. Find P(1<X≤1.5).",
+      "19/64. Normalization k(8/3)=1, k=3/8. F(x)=x³/8 on support. Difference ((3/2)³−1)/8=19/64."
+    ],
+    [
+      "NAT: Discrete CDF jumps at x=0,1,3 to .2,.7,1 respectively. Find E[X²].",
+      "3.2. Jump masses .2,.5,.3; second moment 0+.5+9·.3=3.2."
+    ]
+  ],
+  "da-prob/extra-dist/discrete-bernoulli": [
+    [
+      "NAT: Eight independent Bernoulli(.25) trials; given exactly two successes, probability first two trials include one success?",
+      "3/7. The two success positions are uniform among C(8,2)=28. Choose one from first 2 and one from remaining 6: 12/28=3/7."
+    ],
+    [
+      "NAT: Independent Bernoulli variables with p=.2,.5,.8. Find E[(X+Y+Z)²].",
+      "2.82. Sum mean=1.5; variance=.16+.25+.16=.57. Second moment=.57+2.25=2.82."
+    ]
+  ],
+  "da-prob/extra-dist/t-distribution-and-chi-squared": [
+    [
+      "NAT: Six independent normal observations with sample variance 8 (denominator n−1), true variance 4. Evaluate chi-square statistic.",
+      "10. Under normal iid sampling (n−1)S²/σ²∼χ²₅. Statistic=5·8/4=10."
+    ],
+    [
+      "NAT: Normal sample of n=16 has mean 52, sample sd 8. Under μ=48, give one-sample t statistic and df.",
+      "t=2, df=15. Estimated SE=8/√16=2. Standardize (52−48)/2=2; variance estimated from same sample costs one df."
+    ]
+  ],
+  "da-prob/pmf-pdf/conditional-pdf": [
+    [
+      "NAT: Joint density f(x,y)=2 on 0<y<x<1; find E[Y|X=.8].",
+      "0.4. Marginal f_X(x)=∫₀ˣ2dy=2x. Conditional f(y|x)=1/x on 0<y<x, uniform mean x/2."
+    ],
+    [
+      "NAT: f(x,y)=6xy on 0<y<x<1 is not normalized. Correct k in kxy on this triangle, then calculate P(Y<X/2|X=x).",
+      "k=8, probability 1/4. Integral ∫₀¹x(x²/2)dx=1/8. Conditional density 2y/x²; integrate 0 to x/2: (x/2)²/x²=1/4."
+    ]
+  ],
+  "da-prob/clt/central-limit-theorem": [
+    [
+      "NAT: iid observations mean 20 variance 64, n=100. What standard-normal z corresponds to sample mean 21.2?",
+      "1.5. SE=8/10=.8, z=(21.2−20)/.8=1.5. CLT approximates sample mean under finite variance, not an exact guarantee for arbitrary n."
+    ],
+    [
+      "NAT: For iid Bernoulli(.4), n=100, normal approximation to P(S≤35) uses continuity correction. What z is used?",
+      "−4.5/√24≈−0.9186. E[S]=40, Var[S]=24. Use boundary 35.5; standardized value=(35.5−40)/√24."
+    ]
+  ],
+  "da-prob/clt/confidence-intervals": [
+    [
+      "NAT: Normal-population mean, known σ=12, n=144; 95% z critical 1.96. Find interval width.",
+      "3.92. SE=12/12=1; margin=1.96, interval width=2·1.96."
+    ],
+    [
+      "NAT: Known σ=10; target 95% z interval margin no more than 1.5. Use z=1.96. Smallest integer n?",
+      "171. Solve n≥(1.96·10/1.5)²=170.737…; round upward because smaller n violates error target."
+    ]
+  ],
+  "da-prob/tests/z-t-and-chi-squared-tests": [
+    [
+      "NAT: Goodness-of-fit counts (30,50,20), null probabilities (.25,.5,.25). No parameters estimated. Statistic and df?",
+      "2, df=2. Expected counts 25,50,25. Sum squared standardized differences: 25/25+0+25/25=2; df=3−1."
+    ],
+    [
+      "NAT: One-sided known-σ z-test H₀: μ=10 vs μ>10, x̄=11.2, σ=3,n=25. Compute z and decision at upper critical 1.645.",
+      "2; reject H₀. SE=3/5=.6, observed excess=1.2, z=2>1.645. Rejecting is evidence against null, not certainty."
+    ]
+  ],
+  "da-la/spaces/vector-spaces-and-subspaces": [
+    [
+      "NAT: Subspace of R⁴ satisfying x₁+x₂+x₃=0 and x₂+x₃+x₄=0. Dimension?",
+      "2. Subtract equations gives x₁=x₄; choose x₂,x₃ freely and set x₁=x₄=−x₂−x₃. Two independent spanning vectors."
+    ],
+    [
+      "MSQ: U={(x,y,z):x+y=0}, V={(x,y,z):y+z=0}. A dim U=2; B dim intersection=1; C dim sum=3; D U∪V is a subspace.",
+      "A,B,C. Each independent constraint removes one dimension. Intersection spans (1,−1,1); dim sum=2+2−1=3. (1,−1,0)∈U, (0,1,−1)∈V, sum (1,0,−1) belongs to neither, disproving D."
+    ]
+  ],
+  "da-la/dependence/linear-dependence-and-independence": [
+    [
+      "NAT: Vectors (1,1,1),(0,1,2),(2,3,k). Find k making them dependent.",
+      "4. First coordinate forces coefficient 2 on first vector, second forces coefficient 1 on second; third predicts 2+2=4."
+    ],
+    [
+      "MSQ: Set S={v₁,v₂,v₃} independent. A {v₁+v₂,v₂+v₃,v₁+v₃} independent over R; B {v₁−v₂,v₂−v₃,v₃−v₁} independent; C no vector in S zero; D span same for set A.",
+      "A,C,D. Coefficient matrix for A has determinant 2≠0, so invertible and same span. B sums to zero, hence dependent; any zero in S would itself create nontrivial dependence."
+    ]
+  ],
+  "da-la/special/projection-matrix": [
+    [
+      "NAT: Orthogonal projection onto span(1,2) in R²; find squared residual norm for b=(3,0).",
+      "36/5. Project b onto a using a(aᵀb)/(aᵀa)=(3/5,6/5). Residual=(12/5,−6/5); squared norm=(144+36)/25=36/5."
+    ],
+    [
+      "NAT: P=aaᵀ/(aᵀa), a=(1,2,2). Find trace(P) and rank(P).",
+      "Both 1. Diagonal squares sum (1+4+4)/9=1; all columns scalar multiples of nonzero a and at least one nonzero, hence rank 1."
+    ]
+  ],
+  "da-la/special/orthogonal-matrix": [
+    [
+      "NAT: Q=[[3/5,−4/5],[4/5,3/5]]. Distance between Q(1,2) and Q(4,6)?",
+      "5. Columns have unit length and dot zero, so QᵀQ=I. Norm of transformed difference equals norm of (−3,−4), namely 5."
+    ],
+    [
+      "MSQ: Real square orthogonal Q, A det Q=±1; B eigenvalues all +1; C Q preserves inner products; D Q⁻¹=Qᵀ.",
+      "A,C,D. QᵀQ=I implies determinant squared 1 and inverse transpose; (Qx)ᵀ(Qy)=xᵀy. Q=−I disproves B."
+    ]
+  ],
+  "da-la/special/idempotent-matrix": [
+    [
+      "NAT: Real 5×5 P with P²=P and trace 3. Find nullity.",
+      "2. Eigenvalues satisfy λ²=λ, hence 0 or 1; polynomial t(t−1) has distinct roots, so P diagonalizable. Three ones give rank 3 and nullity 5−3=2."
+    ],
+    [
+      "MSQ: P=[[1,2],[0,0]]. A P²=P; B P symmetric; C rank 1; D orthogonal projection.",
+      "A,C. Multiplication gives original P, one nonzero row; not symmetric. An orthogonal projector is symmetric, so D false: e.g. residual (−2,1) for (0,1) not orthogonal to range x-axis."
+    ]
+  ],
+  "da-la/special/partitioned-matrices": [
+    [
+      "NAT: For A=[[2,1,0],[0,3,1],[0,0,4]], viewed as upper block triangular with 2×2 top-left block, determinant?",
+      "24. Determinant = det([[2,1],[0,3]])·4=6·4. Off-diagonal block does not affect triangular block determinant."
+    ],
+    [
+      "NAT: Block matrix M=[[I₂,B],[0,I₂]], B=[[1,2],[3,4]]. Compute sum of entries of upper-right block of M⁻¹.",
+      "−10. Multiply M by [[I,−B],[0,I]]; off-diagonal cancels, so inverse upper-right block −B. Sum=−(1+2+3+4)."
+    ]
+  ],
+  "da-la/quadratic/quadratic-forms": [
+    [
+      "NAT: q(x,y)=2x²+6xy+5y²; determinant of symmetric matrix of q and classification?",
+      "1, positive definite. Cross coefficient is twice off-diagonal, A=[[2,3],[3,5]]. det=10−9=1 and first leading minor 2>0, both positive by Sylvester criterion."
+    ],
+    [
+      "NAT: Minimum of q on x²+y²=1 for q=3x²+4xy+3y².",
+      "1. Matrix [[3,2],[2,3]] has eigenvalues 3±2=1,5. Rayleigh quotient minimum 1 attained at unit vector (1,−1)/√2."
+    ]
+  ],
+  "da-la/gaussian/gaussian-elimination": [
+    [
+      "NAT: Solve x+y+z=6, 2x+y+z=7, x+2y+3z=14. Find xyz.",
+      "6. Subtract first equation from second gives x=1. Remaining y+z=5, 2y+3z=13, subtract twice first gives z=3, y=2; product 6."
+    ],
+    [
+      "NAT: System x+y=2, 2x+2y=k; for what k is it consistent and what is solution-space dimension then?",
+      "k=4, dimension 1. Row2−2row1 gives 0=k−4. If k=4 one independent row in two unknowns leaves one free parameter."
+    ]
+  ],
+  "da-la/dependence/rank-and-nullity": [
+    [
+      "NAT: A is 4×6, rank 3; B is 6×5, rank 4. Minimum possible rank AB?",
+      "1. Image B has dimension 4; kernel A dimension 6−3=3. Restrict A to image B: rank≥4−3=1, attainable if kernel A lies in image B."
+    ],
+    [
+      "NAT: A is 3×5 with rank 2. Find nullities of A and Aᵀ.",
+      "3 and 1. Rank of transpose equals rank. Apply rank-nullity separately to domain dimensions 5 and 3."
+    ]
+  ],
+  "da-la/special/projections": [
+    [
+      "NAT: Project b=(1,2,3) onto plane x+y+z=0; squared projection norm?",
+      "2. Plane normal n=(1,1,1), component along n=(2,2,2). Plane projection=(−1,0,1), squared norm=2."
+    ],
+    [
+      "NAT: Orthogonal projection onto span{(1,1,0),(0,0,1)} of (3,1,7); residual dot (1,−1,0)?",
+      "2. Basis vectors orthogonal. Projection=(2,2,7); residual=(1,−1,0); dot=2, while residual dot spanning basis vectors =0."
+    ]
+  ],
+  "da-la/svd/singular-value-decomposition": [
+    [
+      "NAT: A=[[3,0],[0,4],[0,0]]. Sum of singular values and rank?",
+      "7, rank 2. AᵀA=diag(9,16); singular values positive square roots 3,4. Both nonzero."
+    ],
+    [
+      "NAT: A=[[1,1],[1,1]]. Largest singular value and Frobenius error of best rank-one approximation?",
+      "2, error 0. AᵀA=[[2,2],[2,2]] has eigenvalues 4,0, singular values 2,0. Already rank one; discard only zero singular value."
+    ]
+  ],
+  "da-opt/functions/functions-of-a-single-variable": [
+    [
+      "NAT: f(x)=√(4−x²)/(x−1). How many integers in its real domain?",
+      "4. Radicand nonnegative gives −2≤x≤2, denominator excludes 1. Integers −2,−1,0,2."
+    ],
+    [
+      "NAT: f(x)=(x−1)²+2 restricted to x≥1; inverse at 11?",
+      "4. Solve (x−1)²=9; roots x=4,−2. Restricted domain selects 4. The range is [2,∞)."
+    ]
+  ],
+  "da-opt/taylor/taylor-series": [
+    [
+      "NAT: Coefficient of x⁴ in Taylor series of e^(2x)cos x about 0?",
+      "−7/24. Terms: e^(2x) contributes 16/24; multiply its x² coefficient 2 with cos x term −1/2; cos x⁴ gives 1/24. Sum 16/24−1+1/24=−7/24."
+    ],
+    [
+      "NAT: Approximate √(1.04) by second-order Taylor around 1.",
+      "1.0198. Let h=.04, f(1)=1, f′(1)=1/2, f″(1)=−1/4. Approximation 1+h/2−h²/8=1+.02−.0002."
+    ]
+  ],
+  "da-opt/optimize/single-variable-optimization": [
+    [
+      "NAT: Minimize f(x)=x³−3x on [−2,3]. Find minimum value.",
+      "−2. Critical points ±1 from derivative 3x²−3; evaluate endpoints f(−2)=−2, f(3)=18 and f(−1)=2, f(1)=−2. Minimum −2 attained twice."
+    ],
+    [
+      "NAT: Gradient descent on f(x)=3(x−2)², step .1, x₀=7. Find x₂.",
+      "2.8. Derivative 6(x−2); error multiplies 1−.1·6=.4. e₀=5,e₂=.8 so x₂=2.8. Converges because absolute factor <1."
+    ]
+  ]
+};
+for (const lesson of window.daMathLessons) {
+  const pairs = advanced[lesson.id];
+  if (pairs) lesson.practice.push(...pairs.map(([q,a]) => ["Original GATE-style · "+q,a]));
+}
+})();
+
+(() => {
+  const l=window.daMathLessons.find(l=>l.id==="da-prob/tests/z-t-and-chi-squared-tests");
+  l.diagram={kind:"graph",directed:true,caption:"For this two-sided z test at significance level 5%, use the critical region |z|>1.96 (with exact critical value rounded). Here z=2.5 follows Yes. A No does not prove H₀.",nodes:[{id:"stat",label:"Compute z",x:160,y:20},{id:"test",label:"|z| > 1.96?",x:160,y:75},{id:"yes",label:"Reject H₀",x:70,y:155},{id:"no",label:"Fail to reject H₀",x:245,y:155}],edges:[{from:"stat",to:"test"},{from:"test",to:"yes",label:"Yes"},{from:"test",to:"no",label:"No"}]};
+})();

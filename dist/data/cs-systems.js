@@ -135,7 +135,7 @@ C('Selection, projection and set operations',[
 ],['Let Student contain (1,CS),(2,DA),(3,CS) with columns id,branch.','σ(branch=CS)(Student) leaves rows (1,CS),(3,CS).','π(branch) produces only (CS), not two copies.','π(id) on the same selection produces (1),(3).'],flow('Filter first, then project','Student: 3 rows','Select branch=CS: 2 rows','Project branch: 1 distinct row'),['id','branch','Selected?'],[['1','CS','yes'],['2','DA','no'],['3','CS','yes']],[F('|R×S| = |R|×|S|','Cartesian product cardinality.'),F('|πX(R)| ≤ |R|','Set projection can merge duplicate projected rows.')],'A straightforward Cartesian product enumerates O(|R||S|) pairs; selection before join often reduces work.',E('NAT-style','R has 7 distinct tuples with schema (A,B), S has 3 tuples with schema (C). How many tuples are in R×S?',['Attribute names are distinct.','Every R tuple is paired with every S tuple.','There are 7×3 distinct pairs.'],'21','Do not add cardinalities for product.'),[['What schema does σ(A>5)(R) have?','The same schema as R.'],['Is R−S always equal to S−R?','No; difference is directional.']]),
 C('Join and division: finding all matches',[
 'A theta join is a Cartesian product filtered by a predicate. An equijoin compares equal values; natural join equates every common attribute name and keeps only one copy of each common attribute. No common names means a natural join behaves as Cartesian product. An outer join retains unmatched tuples by extending them with nulls (SQL behavior).',
-'Join multiplicity depends on constraints and data. If R and S join on foreign key from R to a NOT NULL referenced key of S, each R tuple matches exactly one S tuple. If the join columns are not unique, a single value can generate many match pairs.',
+'Join multiplicity depends on constraints and data. If R references S through an enforced foreign key, the referencing columns in R must be non-null (and reference a unique key in S) for each R row to match exactly one S row. A nullable SQL foreign key can satisfy the constraint yet join to no row. If the join columns are not unique, a single value can generate many match pairs.',
 'Division expresses for every: for R(student,subject) ÷ Required(subject), a student belongs if every required subject appears with that student. Conceptually build all needed pairs from each candidate student and Required, subtract actually present pairs, and exclude any student with a missing pair. Division needs the correct domains, especially when the divisor is empty.'
 ],['Enroll contains (A,X),(A,Y),(B,X),(C,Y); Required is {X,Y}.','Form needed pairs: each candidate A,B,C paired with X and Y.','Subtract Enroll: missing pairs (B,Y),(C,X).','Remove B and C from candidate students, leaving A.'],flow('Division as a missing-pair check','Candidate students A,B,C','All student × requirement pairs','Missing pairs B:Y,C:X','Answer A'),['Student','Missing subject','Qualifies'],[['A','none','yes'],['B','Y','no'],['C','X','no']],[F('R ÷ S = πX(R) − πX((πX(R)×S)−R)','For R(X,Y), S(Y) under set semantics.'),F('R ⋈θ S = σθ(R×S)','Theta join definition (rename collisions).')],'Join algorithms exploit keys, sort or hashing rather than materializing every pair. Division can be implemented by a nested anti-existence query.',E('MCQ-style','R(X,Y)={(1,a),(1,b),(2,a),(3,b)}, S(Y)={a,b}. R÷S is (A) {1} (B) {1,2,3} (C) {2,3} (D) empty.',['X=1 contains both a and b.','X=2 lacks b; X=3 lacks a.','Only the candidate containing every S value survives.'],'A','At least one match is an existential join condition; division needs all matches.'),[['What happens if natural join relations have no common column names?','It is the Cartesian product.'],['If the divisor is empty, which X values qualify in the algebraic definition above?','Every X value in πX(R), because no required pair is missing.']])
 ]),
@@ -144,7 +144,7 @@ C('Predicates, quantifiers and domain safety',[
 'Tuple relational calculus describes what output satisfies a condition instead of the sequence of operators. In {t | P(t)}, tuple variable t is free and the predicate defines the result. Variables bound by ∃ or ∀ do not appear as free output variables. Atoms can assert tuple membership t∈R or comparisons such as t.age>20.',
 'Existential quantification ∃ says at least one matching witness exists; universal quantification ∀ says all considered values satisfy the condition. A query for students who took every required course can be written as no required course exists for which a student enrollment does not exist. This double-negation pattern matches relational division.',
 'Without restrictions, a calculus query can describe an infinite or domain-dependent result, for example all tuples not in finite R. Safe, domain-independent expressions keep outputs determined by the finite active domain of the database and constants in the query rather than by arbitrary values from an external universe. Safe calculus and relational algebra have equivalent expressive power for ordinary relational queries.'
-],['Let R be students {A,B}, required courses {X,Y}, enrollments {(A,X),(A,Y),(B,X)}.','For each s∈Student, ask whether a required course c exists with no matching enrollment.','A has no missing witness, B has missing Y.','Output only A.'],flow('Universal query via two existential tests','Candidate s in Student','Search required course c','Is enrollment(s,c) missing?','Keep s only if no missing c exists'),['s','Missing witness','Result'],[['A','none','include'],['B','Y','exclude']],[F('∀x P(x) ≡ ¬∃x ¬P(x)','Convert a universal condition to absence of a counterexample.')],'Declarative queries allow an optimizer to select an execution plan; avoid assuming written predicate order is physical execution order.',E('MCQ-style','Which expression is unsafe over an unrestricted tuple universe? (A) {t | t∈R ∧ t.A>0} (B) {t | t∈R} (C) {t | ¬(t∈R)} (D) {t | t∈R ∧ t.A=2}.',['A, B and D require output tuple membership in finite R.','C includes everything outside R.','Changing the universe can change C even without changing database contents.'],'C','Negation itself is not forbidden; it must be bounded by a finite domain.'),[['Which quantifier expresses at least one matching tuple?','∃ (there exists).'],['How do you express every requirement has a match?','There does not exist a requirement for which no match exists.']])
+],['Let R be students {A,B}, required courses {X,Y}, enrollments {(A,X),(A,Y),(B,X)}.','For each s∈Student, ask whether a required course c exists with no matching enrollment.','A has no missing witness, B has missing Y.','Output only A.'],graph('Universal query: reject when a missing requirement exists',[['s','Candidate s',160,25],['q','Missing course?',160,90],['no','Keep s',55,170],['yes','Reject s',265,170]],[['s','q'],['q','yes','True'],['q','no','False']],true),['s','Missing witness','Result'],[['A','none','include'],['B','Y','exclude']],[F('∀x P(x) ≡ ¬∃x ¬P(x)','Convert a universal condition to absence of a counterexample.')],'Declarative queries allow an optimizer to select an execution plan; avoid assuming written predicate order is physical execution order.',E('MCQ-style','Which expression is unsafe over an unrestricted tuple universe? (A) {t | t∈R ∧ t.A>0} (B) {t | t∈R} (C) {t | ¬(t∈R)} (D) {t | t∈R ∧ t.A=2}.',['A, B and D require output tuple membership in finite R.','C includes everything outside R.','Changing the universe can change C even without changing database contents.'],'C','Negation itself is not forbidden; it must be bounded by a finite domain.'),[['Which quantifier expresses at least one matching tuple?','∃ (there exists).'],['How do you express every requirement has a match?','There does not exist a requirement for which no match exists.']])
 ]),
 db('sql/sql','SQL','Read and write SQL queries with correct join, NULL, aggregation and subquery semantics.',['Relational model, relational algebra'],[
 C('SELECT, joins and NULL',[
@@ -163,7 +163,7 @@ C('Domain, key, referential and semantic constraints',[
 'Integrity constraints define legal database states independently of any particular program. Domain constraints limit permissible attribute types or values, e.g. a salary is numeric and nonnegative. NOT NULL enforces presence; CHECK enforces a predicate (SQL generally accepts TRUE or UNKNOWN and rejects FALSE, so add NOT NULL when absence is not allowed).',
 'Entity integrity requires a primary key to be unique and non-NULL. UNIQUE enforces uniqueness according to the DBMS null semantics; it is not identical to primary key because nullable UNIQUE columns may be legal. Referential integrity requires non-NULL referencing foreign key values to match the referenced key. A nullable foreign key typically permits no parent assigned; composite NULL behavior can depend on MATCH mode.',
 'When a referenced row is deleted or its key changes, a declared referential action controls the effect. NO ACTION/RESTRICT reject invalid reference situations (timing may differ); CASCADE propagates change; SET NULL or SET DEFAULT updates the referencing value if other constraints permit it. A cascade is not automatic unless defined.'
-],['Department(id PRIMARY KEY) contains 10 and 20.','Employee(id PRIMARY KEY, dept REFERENCES Department(id), age CHECK(age>=18)) initially contains (1,10,25).','Insert (2,30,21) violates the foreign key; (2,20,16) violates CHECK.','Insert (2,NULL,NULL) is allowed by the stated constraints alone, since dept is nullable and CHECK is UNKNOWN.'],flow('Validate new row against independent constraints','New tuple','Type/domain and CHECK','Primary/unique key','Foreign key lookup','Accept only if all constraints satisfied'),['Proposed Employee','Reason','Accepted?'],[['(2,30,21)','dept 30 absent','No'],['(2,20,16)','age<18','No'],['(2,NULL,NULL)','nullable, CHECK unknown','Yes'],['(1,20,30)','duplicate primary key','No']],[],'Constraints enforce invariants at write time. Keys/indexes support efficient existence and uniqueness checks, but index implementation is separate from integrity semantics.',E('MCQ-style','Table T(a PRIMARY KEY,b CHECK(b>0)) is empty. Which insert is valid under standard SQL semantics? (A) (NULL,1) (B) (1,-1) (C) (1,NULL) (D) (NULL,NULL).',['Primary key cannot be NULL: A and D invalid.','Negative b makes CHECK FALSE: B invalid.','NULL b produces UNKNOWN and no NOT NULL constraint exists.'],'C','CHECK is not equivalent to WHERE when predicate yields UNKNOWN.'),[['How to ensure every employee references a department?','Use a foreign key and NOT NULL on the department column.'],['What happens if parent delete has ON DELETE CASCADE?','Matching child rows are deleted while other constraints still apply.']])
+],['Department(id PRIMARY KEY) contains 10 and 20.','Employee(id PRIMARY KEY, dept REFERENCES Department(id), age CHECK(age>=18)) initially contains (1,10,25).','Insert (2,30,21) violates the foreign key; (2,20,16) violates CHECK.','Insert (2,NULL,NULL) is allowed by the stated constraints alone, since dept is nullable and CHECK is UNKNOWN.'],graph('Accept only if all applicable constraints pass',[['s','New tuple',160,25],['q','All checks pass?',160,95],['yes','Accept',55,170],['no','Reject',265,170]],[['s','q'],['q','yes','True'],['q','no','False']],true),['Proposed Employee','Reason','Accepted?'],[['(2,30,21)','dept 30 absent','No'],['(2,20,16)','age<18','No'],['(2,NULL,NULL)','nullable, CHECK unknown','Yes'],['(1,20,30)','duplicate primary key','No']],[],'Constraints enforce invariants at write time. Keys/indexes support efficient existence and uniqueness checks, but index implementation is separate from integrity semantics.',E('MCQ-style','Table T(a PRIMARY KEY,b CHECK(b>0)) is empty. Which insert is valid under standard SQL semantics? (A) (NULL,1) (B) (1,-1) (C) (1,NULL) (D) (NULL,NULL).',['Primary key cannot be NULL: A and D invalid.','Negative b makes CHECK FALSE: B invalid.','NULL b produces UNKNOWN and no NOT NULL constraint exists.'],'C','CHECK is not equivalent to WHERE when predicate yields UNKNOWN.'),[['How to ensure every employee references a department?','Use a foreign key and NOT NULL on the department column.'],['What happens if parent delete has ON DELETE CASCADE?','Matching child rows are deleted while other constraints still apply.']])
 ]),
 db('normal/normal-forms','Normal forms','Identify dependency-driven anomalies, determine 1NF–BCNF and evaluate decompositions.',['Keys, functional dependencies'],[
 C('From 1NF to BCNF',[
@@ -196,7 +196,7 @@ C('B-tree versus B+ tree and capacity',[
 'B-trees are balanced multiway search trees designed to fit nodes into disk pages. In a B-tree, key-record entries can be stored in internal and leaf nodes. In a B+ tree, internal pages primarily hold separator keys and child pointers, while all record/data pointers reside at leaves. Leaves are usually linked to efficiently scan ranges. All leaves are at the same depth in both balanced structures.',
 'Always read the problem definition of order. Here internal order p means at most p child pointers and p−1 separator keys; a nonroot internal node has at least ceil(p/2) children. Leaf capacity can differ from internal capacity because leaf entries contain data pointers versus child pointers. The root has special minimum occupancy rules. Key-pointer byte formulas must use the correct meaning of order and separate page overhead if supplied.',
 'Search follows separator ranges from root to leaf. Inserting into a full B+ leaf splits sorted entries into two leaves, links them and copies a separator (often the smallest key in the right leaf) to the parent. If internal overflow propagates, split and promote according to the tree convention. Root split grows height by one. Deletion underflow redistributes from a sibling or merges; a root with one child can shrink. In B+ leaf split, the copied separator remains in the leaf, unlike promotion from many internal B-tree nodes.'
-],['Take B+ leaf capacity 3, root currently leaf [10,20,30].','Insert 25: temporary [10,20,25,30] overflows.','Split into [10,20] and [25,30]; create parent separator 25.','Search for 30 follows right leaf; range 15–30 starts at left leaf and follows sibling link.'],graph('After leaf split, separator 25 directs search',[['r','25',160,24],['l','10,20',85,125],['q','25,30',235,125]],[['r','l'],['r','q'],['l','q']]),['Action','Left leaf','Root','Right leaf'],[['Before','10,20,30','same leaf','—'],['Insert 25','10,20,25,30','overflow','—'],['Split','10,20','25','25,30']],[F('pP+(p−1)K ≤ B','Internal node capacity with p child pointers of P bytes, keys of K bytes, B usable bytes.'),F('height = O(logₚ N)','Asymptotic balanced lookup for suitably occupied nodes; N records, fan-out roughly p.')],'Point lookup O(height) page I/Os; linked B+ leaves allow sequential range traversal after the first matching leaf.',E('NAT-style','B+ internal node usable size 1024 bytes, child pointer 8 bytes, separator key 12 bytes. Largest order p (maximum children)?',['p×8+(p−1)×12≤1024.','20p≤1036, so p≤51.8.','Largest integer p=51; 52 requires 1028 bytes.'],'51','If order is maximum keys rather than pointers, the numerical definition changes.'),[['Where are data record pointers in a B+ tree?','At leaf nodes.'],['What causes balanced tree height to increase?','A split propagating to a full root creates a new root.']])
+],['Take B+ leaf capacity 3, root currently leaf [10,20,30].','Insert 25: temporary [10,20,25,30] overflows.','Split into [10,20] and [25,30]; create parent separator 25.','Search for 30 follows right leaf; range 15–30 starts at left leaf and follows sibling link.'],graph('After leaf split, separator 25 directs search',[['r','25',160,24],['l','10,20',85,125],['q','25,30',235,125]],[['r','l','<25'],['r','q','≥25'],['l','q','Next leaf']],true),['Action','Left leaf','Root','Right leaf'],[['Before','10,20,30','same leaf','—'],['Insert 25','10,20,25,30','overflow','—'],['Split','10,20','25','25,30']],[F('pP+(p−1)K ≤ B','Internal node capacity with p child pointers of P bytes, keys of K bytes, B usable bytes.'),F('height = O(logₚ N)','Asymptotic balanced lookup for suitably occupied nodes; N records, fan-out roughly p.')],'Point lookup O(height) page I/Os; linked B+ leaves allow sequential range traversal after the first matching leaf.',E('NAT-style','B+ internal node usable size 1024 bytes, child pointer 8 bytes, separator key 12 bytes. Largest order p (maximum children)?',['p×8+(p−1)×12≤1024.','20p≤1036, so p≤51.8.','Largest integer p=51; 52 requires 1028 bytes.'],'51','If order is maximum keys rather than pointers, the numerical definition changes.'),[['Where are data record pointers in a B+ tree?','At leaf nodes.'],['What causes balanced tree height to increase?','A split propagating to a full root creates a new root.']])
 ]),
 db('transactions/transactions','Transactions','Explain ACID, histories, serial equivalence, recoverability and rollback dependencies.',['SQL writes, interleaving'],[
 C('ACID and schedule safety',[
@@ -218,4 +218,256 @@ C('Locks, two-phase locking, deadlock and timestamps',[
 ],['T1 takes X(A); T2 takes X(B).','T1 requests X(B) and waits for T2.','T2 requests X(A) and waits for T1.','Cycle detected; abort one victim, release its locks and allow the other to continue. Enforcing acquisition order A then B avoids this particular cycle.'],graph('Deadlock in wait-for graph, not the precedence graph',[['1','T1',82,70],['2','T2',238,70]],[['1','2'],['2','1']],true),['Existing lock','Request S by other','Request X by other'],[['S','compatible','blocked'],['X','blocked','blocked']],[],'2PL can deadlock; strict 2PL gives recoverable conflict-serializable histories. Timestamp ordering may abort instead of waiting, changing resource costs.',E('MCQ-style','T holds TS=5. Item x has read_TS=8 and write_TS=3. Under basic timestamp ordering T requests write(x). What happens? (A) success (B) abort because TS<read_TS (C) success because TS>write_TS (D) wait for shared lock.',['Compare transaction timestamp to read_TS: 5<8.','A newer transaction has already read x, so permitting older write violates timestamp order.','Basic protocol rejects/aborts T regardless of 5 being greater than 3.'],'B','Both write checks matter; satisfying only the write timestamp check is insufficient.'),[['Can 2PL produce deadlocks?','Yes; it orders lock phases, not necessarily item acquisition.'],['What extra requirement distinguishes strict 2PL from basic 2PL?','Hold all exclusive locks until commit or abort.']])
 ])
 ];
+// Advanced original GATE-style exercises (not authenticated PYQs).
+const osAdvanced = {
+  "cs-os/syscall/system-calls": [
+    [
+      "Advanced — A process performs 12 ordinary arithmetic calls, 5 successful cached read syscalls and 3 blocking read syscalls. Assume each read enters and returns once, and each blocked read switches out and back exactly once. Count mode transitions and process switches.",
+      "16 mode transitions and 6 process switches. Arithmetic stays in user mode; 8 reads cause two user/kernel transitions each. Only the 3 blocked calls switch to another process and back; these switches are counted separately."
+    ],
+    [
+      "Advanced — A read requests 80 bytes but returns 24, the next returns 20, then zero. What is the total and why is asking for 80 not an assurance that 80 arrived?",
+      "44 bytes. Sum only positive returned byte counts (24+20); zero denotes EOF for the stated file read, not 16 missing bytes or an error. The caller must handle short reads and stop at EOF."
+    ]
+  ],
+  "cs-os/process/processes": [
+    [
+      "Advanced — One process executes fork(); then only the child calls fork() again; all resulting processes call fork() once. Assume all forks succeed, no process exits. How many processes and successful calls?",
+      "6 processes, 5 successful forks. First call gives two processes, the child-only call gives three, then each of the three creates one more. Every successful fork increases the process count by one."
+    ],
+    [
+      "Advanced — A process has a 10 ms CPU burst, blocks for I/O for 15 ms, waits ready for 8 ms, executes for 4 ms and terminates. It first ran 3 ms after arrival. Find CPU, turnaround and ready wait times.",
+      "14 ms CPU, 40 ms turnaround, 11 ms ready waiting. Add 3+10+15+8+4 = 40; ready waits are 3+8 and I/O waiting is separate. CPU utilization attributable to this process over its lifetime is 14/40."
+    ]
+  ],
+  "cs-os/process/threads": [
+    [
+      "Advanced — Two threads each increment shared x from x=0 exactly twice. Loads and stores are individually atomic but load-add-store is not; assume sequential consistency. Can final x be 2, 3, 4? Exhibit interleavings.",
+      "All three. Pair both loads before both stores on each round for x=2. Lose only one pair, serializing the next, for x=3. Run threads serially for x=4. Atomic loads/stores alone do not make increments atomic."
+    ],
+    [
+      "Advanced — A four-thread process has 32 MiB shared heap, 8 MiB shared code and 2 MiB per-thread stacks. Compare memory with four separate processes each having the same private heap/code/stack (assume no page sharing).",
+      "48 MiB threaded versus 168 MiB multi-process. Shared memory is counted once: 32+8+4×2; four private copies cost 4×(32+8+2). Real OS code sharing could reduce the latter; this question explicitly excludes it."
+    ]
+  ],
+  "cs-os/process/inter-process-communication": [
+    [
+      "Advanced — Three producer writes of 3, 4 and 2 bytes enter a byte-stream pipe of capacity 8; the consumer then reads 5 bytes. If blocking writes can wait and producer may continue, how many bytes remain once all writes finish?",
+      "4 bytes. Total produced = 9; the pipe cannot contain all nine at once. A read freeing five slots permits the remaining write to finish; conservation gives nine minus five. A byte-stream read need not preserve individual write boundaries."
+    ],
+    [
+      "Advanced — Shared-memory ring has 4 slots, initially empty, semaphore empty=4, full=0. Producer completes 3 puts, consumer completes 2 gets, then producer completes 2 more puts. What are counts and why does a mutex remain necessary with two producers?",
+      "empty=1, full=3. Occupancy evolves 0→3→1→3, and empty + full = capacity at operation boundaries. Semaphores count capacity/items, whereas a mutex prevents simultaneous unsafely updated indices."
+    ]
+  ],
+  "cs-os/sync/concurrency-and-synchronization": [
+    [
+      "Advanced — An empty buffer has capacity 3. Two producers each acquire empty and then compete for a mutex. One holds it while the consumer locks mutex first and waits for full when full=0. Can the mutex-first consumer deadlock the system? Construct a schedule.",
+      "Yes. Arrange the consumer to acquire mutex before either producer obtains it and wait on full=0. Both producers can reserve empty slots but cannot enter the buffer. No producer can publish full, so release requires progress impossible under this order. Acquire the availability semaphore before mutex."
+    ],
+    [
+      "Advanced — Three threads increment a shared counter once using load, add, store. Under sequential consistency, no other writes, enumerate possible final counts from zero and give a schedule attaining the smallest.",
+      "1, 2 or 3. All threads can load zero before any store and each then writes one, giving the minimum. Serialize two and overlap the other with one to get two; fully serialize to get three. Mutual exclusion prevents lost updates."
+    ]
+  ],
+  "cs-os/deadlock/deadlock": [
+    [
+      "Advanced — Two resources A,B. Available=(1,1). P0 allocation=(1,0), remaining need=(1,2); P1 allocation=(0,1), need=(1,0); P2 allocation=(1,1), need=(2,1). Under Banker safety analysis, show a safe order or why none exists.",
+      "P1→P0→P2 is safe. Work starts (1,1); P1 can finish and releases (0,1), giving (1,2). P0 then finishes and releases (1,0), giving (2,2). P2 finishes because (2,1) ≤ (2,2)."
+    ],
+    [
+      "Advanced — Two processes hold A and B respectively and each requests the other. A has one instance, B has a second free instance. Is the cycle in the resource-allocation graph enough to establish deadlock?",
+      "No. If P1 is waiting for B, give it the free B instance; after P1 completes and returns A, P2 can finish. A cycle implies deadlock only under single-instance resource assumptions; multiple instances require availability and allocation analysis."
+    ]
+  ],
+  "cs-os/cpu/cpu-scheduling": [
+    [
+      "Advanced — Nonpreemptive SJF, jobs (arrival,burst) A(0,6), B(1,2), C(2,1), D(3,3); no switching costs. Find average waiting time.",
+      "4.00 ms. A must run 0–6; then C 6–7, B 7–9, D 9–12. Waits in A,B,C,D order are 0,6,4,6, totaling 16; average is 4.00 ms."
+    ],
+    [
+      "Advanced — Round robin q=3 ms, A(0,7), B(1,4), C(2,2), no switching time. New arrivals are enqueued immediately. Find completion times and average turnaround.",
+      "A=13, B=12, C=8 ms. A 0–3, B 3–6, C 6–8, A 8–11, B 11–12, A 12–13. Turnarounds are 13,11,6, so average=30/3=10 ms."
+    ]
+  ],
+  "cs-os/io-scheduling/i-o-scheduling": [
+    [
+      "Advanced — Disk cylinders 0–199, head=50 initially moving upward. Pending requests 10,35,60,70,90. Under SCAN, travel to upper endpoint before reversing and stop after last request; find total movement.",
+      "338 cylinders. Path 50→60→70→90→199→35→10. Upward movement 149, downward movement 189, sum 338. LOOK would reverse at 90 and move only 40+80=120."
+    ],
+    [
+      "Advanced — Same requests and initial head; under LOOK versus SSTF (nearest pending cylinder, no new arrivals), compute total movement for each.",
+      "120 cylinders for both. LOOK visits 60,70,90,35,10: 40+80. SSTF chooses the same order (nearest distances 10,10,20,55,25), adding to 120. Do not assume SSTF always produces a different path."
+    ]
+  ],
+  "cs-os/memory/memory-management": [
+    [
+      "Advanced — One-level page table, TLB access 10 ns and memory access 100 ns, hit ratio 95%, serial lookup, no faults. Compute effective access time.",
+      "115.00 ns. Hit cost is 10+100=110; miss cost is 10+100 (table)+100 (data)=210. Weighted average = .95×110+.05×210."
+    ],
+    [
+      "Advanced — 32-bit virtual addresses, 4 KiB pages, 8-byte PTEs, full single-level page table. Physical RAM 1 GiB. Find table size and physical page number bits.",
+      "8 MiB, 18 bits. Offset is 12 bits, leaving 20 VPN bits and 2^20 entries. At 8 bytes each, table=2^23 bytes. RAM=2^30, so physical frame number uses 30−12=18 bits."
+    ]
+  ],
+  "cs-os/memory/virtual-memory": [
+    [
+      "Advanced — Reference sequence 1,2,3,1,4,2,5,1,2,3. Initially empty three frames, exact LRU. Count faults and list eviction order.",
+      "8 faults. First 1,2,3 fill frames; hit 1; 4 evicts 2; 2 evicts 3; 5 evicts 1; 1 evicts 4; hit 2; 3 evicts 5. Count first three faults plus five replacement faults."
+    ],
+    [
+      "Advanced — No-fault access 80 ns; a fault including restart costs 2 ms; probability 2×10^-5. Find effective access time in ns (two decimals).",
+      "120.00 ns. Convert 2 ms to 2,000,000 ns; EAT=.99998×80+.00002×2,000,000=119.9984 ns. Do not multiply a time in milliseconds by one in nanoseconds."
+    ]
+  ],
+  "cs-os/files/file-systems": [
+    [
+      "Advanced — Inode has 6 direct pointers, one single-indirect and one double-indirect; 4096 B blocks, 8 B pointers. Assuming enough disk, find max file data bytes.",
+      "1075863552 bytes. Each pointer block fits 512 addresses, so data blocks=6+512+512²=262662. Multiply by 4096. Indirect blocks are metadata, excluded from data capacity."
+    ],
+    [
+      "Advanced — 2 KiB data blocks, 4-byte addresses, 10 direct, one single-indirect; file length 21 KiB, allocated full blocks. How many data and extra pointer blocks are required?",
+      "11 data blocks and 1 extra pointer block. ceil(21/2)=11 data blocks, first ten direct; the eleventh uses the single-indirect block. Allocated data bytes total 22 KiB, plus 2 KiB pointer block; inode space excluded."
+    ]
+  ]
+};
+for (const lesson of window.csSystemsLessons) {
+  const practice = osAdvanced[lesson.id];
+  if (practice) lesson.chapters[0].practice.push(...practice);
+}
+
+// Branch labels prevent reading mutually exclusive page-fault outcomes as sequential.
+window.csSystemsLessons.find(l=>l.id==='cs-os/memory/virtual-memory').chapters[0].diagram=graph('Page fault: legal access retries; invalid access is rejected',
+  [['trap','Page fault',160,27],['valid','Legal access?',160,78],['reject','Report invalid',55,132],['load','Load page',263,132],['retry','Retry',263,190]],
+  [['trap','valid'],['valid','reject','False'],['valid','load','True'],['load','retry']],true);
+window.csSystemsLessons.find(l=>l.id==='cs-os/files/file-systems').chapters[0].diagram=graph('Separate inode addressing paths',
+  [['inode','Inode',160,25],['direct','Data block',50,100],['single','Pointer block',260,100],['data','Data block',260,175]],
+  [['inode','direct','Direct'],['inode','single','Indirect'],['single','data','Address']],true);
+
+const dbAdvanced = {
+  "cs-db/er/er-model": [
+    [
+      "Advanced — Employees may participate in zero or one Department; each Department must have at least one Employee. Convert to relations using a foreign key. Which of these constraints cannot be enforced by the FK alone?",
+      "Department existence for each non-null employee reference follows from FK Employee.dept→Department.id. A nullable dept permits zero departments per employee. Requiring every Department to have an Employee is an existence constraint in the reverse direction; the FK alone cannot enforce it."
+    ],
+    [
+      "Advanced — Student and Course have keys sid and cid. A student can enroll once per semester in the same course and grades are attributes of each enrollment. Give a relation key and explain why (sid,cid) alone fails.",
+      "Use (sid,cid,semester) as the Enrollment key, with sid and cid referencing their respective entity tables. With key (sid,cid) a second enrollment in another semester collides. Under the stated restriction these three attributes distinguish every enrollment."
+    ]
+  ],
+  "cs-db/rel/relational-model": [
+    [
+      "Advanced — R(A,B,C,D), F={A→B,B→C,CD→A}. Find every candidate key by closure. Show why D must occur.",
+      "AD, BD, CD. D is not on any dependency right side, so every key includes D. A yields B,C; B yields C then CD yields A; C with D yields A then B. D alone gives only D; each two-attribute listed key is minimal, and any key containing one is not minimal."
+    ],
+    [
+      "Advanced — Given R(A,B,C,D), F={AB→C,C→D,D→B}, calculate (AC)+ and decide if AC is minimal as a superkey.",
+      "ABCD; AC is minimal. C→D→B adds D,B. Neither A alone (no dependency applies) nor C alone (closure BCD lacks A) determines all attributes; hence AC is a candidate key."
+    ]
+  ],
+  "cs-db/rel/relational-algebra": [
+    [
+      "Advanced — R(k,x)={(1,a),(2,a),(3,b),(4,c)}, S(k,y)={(1,p),(1,q),(2,r),(4,p)}. Find count after natural join and after projection onto x alone under set semantics.",
+      "4 joined rows, 2 projected rows. Keys 1,2,4 yield 2+1+1 matches; key 3 has none. Projected x values are a,a,a,c reduced by set semantics to {a,c}. Join output count is not bounded by |R| unless S.k is unique."
+    ],
+    [
+      "Advanced — R(s,c)={(1,A),(1,B),(1,C),(2,A),(3,A),(3,C)}; S(c)={A,C}. Find R÷S, then remove S.C and recompute. Explain universal condition.",
+      "{1,3}; after removing C, {1,2,3}. Division returns students whose set of courses contains every required course, allowing extra courses such as B. Removing a requirement cannot remove previously qualifying students."
+    ]
+  ],
+  "cs-db/rel/tuple-calculus": [
+    [
+      "Advanced — Relations Student(sid)={1,2,3}, Passed(sid,cid)={(1,A),(1,B),(2,A),(3,B)}, Req(cid)={A,B}. Explain the result of {s | Student(s) ∧ ¬∃r(Req(r) ∧ ¬∃p(Passed(p) ∧ p.sid=s.sid ∧ p.cid=r.cid))}.",
+      "{1}. A student qualifies only if no required course is missing. Student 2 lacks B and student 3 lacks A; student 1 has both. Student(s) keeps result finite and domain independent; explicit negative existence is the relational-division pattern."
+    ],
+    [
+      "Advanced — Employee(e) and Department(d) finite relations. Compare queries Q1: {e | Employee(e) ∧ ∀d(Department(d)→e.dept≠d.id)} and Q2: {e | Employee(e) ∧ ∃d(Department(d)∧e.dept≠d.id)} when departments are 1,2 and employees reference 1,3. What if Department is empty? Ignore NULLs.",
+      "Nonempty: Q1 returns only dept 3, Q2 returns both employees (each differs from at least one department). Empty: Q1 returns all employees (universal statement vacuously true), Q2 returns none (no witness). Both restrict output to Employee."
+    ]
+  ],
+  "cs-db/sql/sql": [
+    [
+      "Advanced — Tables R(id)=[1,2,3], S(id,v)=[(1,5),(1,NULL),(2,10),(4,15)]. Under SQL bag semantics, find COUNT(*), COUNT(S.v), SUM(S.v) from R LEFT JOIN S ON R.id=S.id.",
+      "4, 2, 15. id 1 matches two rows, id 2 one, id 3 one NULL-extended row. COUNT(*) includes all four; COUNT(S.v) excludes two NULLs; SUM skips NULL and adds 5+10."
+    ],
+    [
+      "Advanced — R(id)=[1,2,3], S(id)=[2,NULL]. Compare WHERE id NOT IN (SELECT id FROM S) to WHERE NOT EXISTS (SELECT 1 FROM S WHERE S.id=R.id). Explain SQL three-valued logic.",
+      "NOT IN returns no rows; NOT EXISTS returns {1,3}. For 1 or 3 the comparisons include UNKNOWN against NULL, so NOT IN becomes UNKNOWN, not TRUE. id=2 is excluded by actual equality. Correlated EXISTS ignores non-TRUE predicates."
+    ]
+  ],
+  "cs-db/sql/integrity-constraints": [
+    [
+      "Advanced — Parent(id PRIMARY KEY)={1,2}; Child(id PRIMARY KEY,pid FK nullable ON DELETE SET NULL, CHECK(pid>0)) contains (10,1),(11,2),(12,NULL). Delete Parent 1, then insert Child(13,0), then Child(14,NULL) as separate statements. Which succeed?",
+      "Delete 1 succeeds: Child 10 becomes NULL; CHECK is UNKNOWN and passes. Child 13 fails both positive CHECK and the FK; Child 14 passes (nullable FK and UNKNOWN CHECK). A CHECK rejects FALSE, not UNKNOWN."
+    ],
+    [
+      "Advanced — Parent table id has unique primary key. Child pid is nullable but declared UNIQUE and references Parent. Does this enforce at most one child per parent? Does it guarantee every parent has a child? Assume PostgreSQL default NULL semantics.",
+      "At most one non-null child reference per parent is enforced by UNIQUE. A parent may still have zero children because only child→parent existence is checked. NULL child references do not conflict by default in PostgreSQL; parent→child total participation needs another constraint."
+    ]
+  ],
+  "cs-db/normal/normal-forms": [
+    [
+      "Advanced — R(A,B,C), dependencies A→B and B→C. Decompose to AB and AC. Check losslessness and dependency preservation, then propose a better decomposition.",
+      "Lossless because common A determines AB (and AC); not dependency-preserving because B→C cannot be derived from A→B and A→C. AB and BC is lossless (common B determines BC) and preserves both given dependencies; each is BCNF for these FDs."
+    ],
+    [
+      "Advanced — R(A,B,C), F={AB→C,C→B}. Determine all keys and highest normal form assuming 1NF.",
+      "AB and AC are candidate keys: both close to ABC, no singleton does. C→B violates BCNF because C is not a superkey, but B is prime (in AB), satisfying 3NF. AB→C has a superkey determinant. Thus highest is 3NF."
+    ]
+  ],
+  "cs-db/storage/file-organization": [
+    [
+      "Advanced — 8192-byte pages, 300-byte fixed records, unspanned, 80-byte page overhead; 10,003 records. Find records per page and data pages, ignoring slot directory.",
+      "27 records/page; 371 data pages. floor((8192−80)/300)=27; ceil(10003/27)=371 because 370 pages hold 9990. Overhead and rounding down at block capacity matter."
+    ],
+    [
+      "Advanced — Heap contains 1010 pages. Page directory access is cached. Find best and worst data page reads for equality search on a non-indexed unique key: present versus absent. Assuming the record is equally likely on any page, compute expected reads if present.",
+      "Present best=1, worst=1010; absent exactly 1010. Expected present reads average 1 through 1010, i.e. 505.5 pages. Uniqueness allows stopping at first match; an absent key forces entire scan."
+    ]
+  ],
+  "cs-db/storage/indexing": [
+    [
+      "Advanced — Sorted file contains 80,000 records, 50 records/page; sparse index 80 entries/page, one entry per data page. Index tiers built until root fits in one page. Count all index pages and cold equality page reads.",
+      "21 index pages, 3 cold page reads. Data pages=1600; bottom sparse index ceil(1600/80)=20 pages; root fits 20 pointers in one page. A lookup reads root, bottom index, then data page."
+    ],
+    [
+      "Advanced — A secondary dense nonclustered index finds 20 matching records among 1000 data pages. Tree traversal costs 3 pages; each match could be in same data page or distinct pages. Give best and worst reads assuming requested data pages are cached after first read.",
+      "4 to 23 reads. Tree requires 3 index-page reads; all 20 matching records in one data page need one extra, distinct pages need 20. This contrasts clustered access; count distinct data pages rather than records when cache avoids repeated reads."
+    ]
+  ],
+  "cs-db/btrees/b-and-b-trees": [
+    [
+      "Advanced — B+ internal nodes have 4096 bytes, 8-byte keys, 8-byte child pointers, no overhead. Leaves fit 170 records. Tree has root level + one internal level + leaf level, all full. Find maximum fanout and record capacity.",
+      "256 fanout, 11141120 records. Need p×8+(p−1)×8≤4096, or 16p≤4104, so floor=256. Two internal levels permit 256² leaf nodes, each holding 170 records."
+    ],
+    [
+      "Advanced — B+ leaves fit 4 sorted keys, split 5 overflowing keys into first 2 and last 3, separator=first key right leaf. Initially root is leaf [5,10,15,20]. Insert 12 then 25. Give leaves and root separator.",
+      "Left [5,10]; right [12,15,20,25]; root separator 12. Inserting 12 creates [5,10,12,15,20], split as specified; separator copied from right leaf. 25 goes right, which then has four keys; no second split."
+    ]
+  ],
+  "cs-db/transactions/transactions": [
+    [
+      "Advanced — Schedule w1(X); r2(X); w2(Y); r3(Y); c1; c3; c2. Check recoverability, cascadelessness, strictness. Explain changing commit order.",
+      "Not recoverable, not cascadeless, not strict. T3 reads T2's uncommitted Y and commits before T2, violating recoverability. T2 also reads T1's uncommitted X; dirty reads violate cascadelessness and strictness. Changing commits to c1,c2,c3 restores recoverability, but dirty reads persist."
+    ],
+    [
+      "Advanced — Schedule w1(A); c1; r2(A); w2(B); r3(A); c2; r3(B); c3. Is it strict and recoverable? Draw read-from relationships.",
+      "Yes, strict and recoverable. T2 and T3 read A after T1 commits; T3 reads B after T2 commits. Read-from edges are T1→T2, T1→T3,T2→T3, consistent with commit order. No other transaction reads/writes an item before its last writer commits."
+    ]
+  ],
+  "cs-db/transactions/concurrency-control": [
+    [
+      "Advanced — Schedule r1(A),w2(A),r2(B),w3(B),r3(C),w1(C). Build precedence graph; serializable? What if last operation removed?",
+      "Cycle 1→2→3→1, not conflict-serializable. Conflicts on A,B,C establish the respective directed edges. Removing w1(C) removes edge 3→1; order 1,2,3 is then topological and conflict-equivalent."
+    ],
+    [
+      "Advanced — Timestamp ordering TS(T)=12, item X read_TS=15 write_TS=10; Y read_TS=7 write_TS=20. Is read(X) then write(X) allowed? Is read(Y) allowed under basic timestamp ordering (independent checks)?",
+      "Read(X) allowed (12≥10), keeping read_TS=max(15,12)=15. Write(X) aborts because 12<15. Independently read(Y) aborts because 12<20. A successful read need not imply a subsequent write is legal."
+    ]
+  ]
+};
+for (const lesson of window.csSystemsLessons) {
+  const practice = dbAdvanced[lesson.id];
+  if (practice) lesson.chapters[0].practice.push(...practice);
+}
 })();

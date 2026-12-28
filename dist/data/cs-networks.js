@@ -185,4 +185,182 @@ flow('Sequential HTTP/1.1 persistent connection','TCP setup: RTT 1','HTML reques
 'Four objects are fetched sequentially over one persistent TCP connection, RTT 40 ms, ignoring all other delays. Time?',['One TCP handshake RTT.','Four request/response RTTs.','5×40=200 ms.'],'200 ms','Do not count four handshakes.',
 [['What does HTTP status 404 represent?','Requested resource not found.'],['Does HTTP persistence mean the app keeps user login state automatically?','No. Connection reuse and session state are different.']],'NAT-style','HTTP semantics RFC 9110.');
 window.csNetworkLessons=entries;
+
+const networkAdvanced = {
+  "cs-cn/layering/layering-and-protocol-stacks": [
+    [
+      "Advanced — 7200 app bytes split into six 1200-byte TCP payloads; TCP/IP headers 20 each and Ethernet overhead 18 per frame; 3 Ethernet links traversed per segment, no retransmission or fragmentation. Count all frame bytes transmitted over all links.",
+      "22644 bytes. Each frame carries 1258 bytes (1200+20+20+18); 6 frames per link, 3 links gives 1258×6×3. Each hop re-encapsulates the packet; count each physical transmission separately."
+    ],
+    [
+      "Advanced — A 1500-byte IPv4 MTU, TCP header 32 bytes, IPv4 header 24 bytes, application sends 3000 bytes with full first two segments and Ethernet overhead 18 per frame. Find total application segments and frame bytes across one link.",
+      "3 segments, 3222 frame bytes. Maximum TCP data=1500−24−32=1444; payloads 1444,1444,112. Add 74 bytes of overhead for each segment (32+24+18). Total=3000+3×74."
+    ]
+  ],
+  "cs-cn/switching/circuit-packet-and-virtual-circuit-switching": [
+    [
+      "Advanced — Three store-and-forward links, 2 Mb/s each, propagation 5 ms per link; 6000 bytes sent in 3 equal packets with no headers, processing or queueing. Find last-bit arrival from first send.",
+      "55 ms. Each packet serialization is 2000×8/2,000,000=8 ms. Three links and three packets take (3+3−1)×8=40 ms under ideal pipeline; add 3×5=15 ms propagation. Last bit arrives at 55 ms."
+    ],
+    [
+      "Advanced — Message 12000 bits. Two links 1 Mb/s each, propagation 4 ms each. Circuit setup 10 ms, immediate bit forwarding. Packet approach splits into three 4000-bit packets, no headers or queues, store-and-forward. Compare completion times.",
+      "30 ms circuit, 24 ms packet. Circuit=10+12+2×4; packet serialization 4 ms, ideal pipeline 4×(3+2−1)=16 ms, plus 8 ms propagation. Circuit setup can dominate small transfers; no other overhead assumed."
+    ]
+  ],
+  "cs-cn/switching/performance-metrics": [
+    [
+      "Advanced — Two store-and-forward links: 6 Mb/s,3 Mb/s, lengths 600 km and 400 km, propagation speed 2×10^8 m/s. Packet 1500 B, queue delays 1 and 2 ms. No processing. Find single packet delay.",
+      "14 ms. Serializations are 12000/6e6=2 ms and 12000/3e6=4 ms. Propagations 3 and 2 ms; queueing 3 ms. Total=2+4+3+2+3=14 ms."
+    ],
+    [
+      "Advanced — An 8 Mb/s link has roundtrip propagation 40 ms, frame payload 1000 B, total frame 1100 B. Stop-and-wait with negligible ACK serialization. Find goodput and minimum ideal sliding-window frames to fill link.",
+      "194647 b/s (approximately) and 38 frames. Frame serialization=8800/8e6=1.1 ms. Stop-wait period=41.1 ms, useful 8000 bits per period. Need ceil(41.1/1.1)=38 outstanding frames for full utilization under this model."
+    ]
+  ],
+  "cs-cn/errors/data-link-layer-error-detection": [
+    [
+      "Advanced — CRC generator 1011 and message 1101. Append three zero bits, divide over GF(2), transmit codeword; will flipping bit at rightmost position be detected?",
+      "1101001. Polynomial division of 1101000 by 1011 gives remainder 001. A rightmost bit flip adds error polynomial 1; nonzero remainder means detection because a degree-3 generator cannot divide 1."
+    ],
+    [
+      "Advanced — A block code has minimum Hamming distance 5. What can it guarantee for detection alone and correction alone? If decoder corrects up to 2 errors, is every 3-bit error detected as uncorrectable?",
+      "Detection up to 4, correction up to 2. Balls of radius 2 around valid words do not overlap. But a 3-bit error from one codeword can move within distance 2 of another codeword at distance 5, causing miscorrection; not guaranteed detected as uncorrectable."
+    ]
+  ],
+  "cs-cn/mac/medium-access-control": [
+    [
+      "Advanced — Half-duplex shared CSMA/CD network operates 100 Mb/s, maximum one-way propagation 4 µs; no repeater delay. Find theoretical collision-detection minimum frame bits and bytes, and whether 64 B suffices.",
+      "800 bits / 100 bytes. Transmission duration must span roundtrip propagation 8 µs, hence 100e6×8e−6=800 bits. 64 B=512 bits, shorter than 800; under these assumptions it cannot guarantee detecting far-end collisions."
+    ],
+    [
+      "Advanced — Slotted ALOHA with Poisson attempts G=1.5 frames/slot, slot duration 2 ms, payload 400 bits. Compute successful payload goodput; compare with pure ALOHA at same offered load and frame duration.",
+      "66939 b/s slotted, 14936 b/s pure (approx). Slotted S=G exp(−G)=0.334695 successes/slot; multiply 400/.002. Pure S=G exp(−2G)=0.074681; use same 200000 b/s factor. Compare model throughput, not nominal link rate."
+    ]
+  ],
+  "cs-cn/mac/ethernet-and-bridging": [
+    [
+      "Advanced — Switch ports 1,2,3 connect A,B,C. Initially empty learning table, no VLANs. A→B then C→A then B→C. Identify outgoing ports and learned table after each frame.",
+      "A→B floods ports 2,3, learn A:1; C→A forwards only port 1, learn C:3; B→C forwards only port 3, learn B:2. Final table A1,B2,C3. Switch learns source, then looks up destination; broadcast never sent back to ingress."
+    ],
+    [
+      "Advanced — A frame enters port 2 from X, destination Y. Table X→1, Y→2, Z→3. What changes and where forwarded? Then a broadcast from X arrives on port 2.",
+      "First update X→2 (MAC move), then filter because Y is on ingress port 2. Broadcast from X refreshes X→2 and floods ports 1,3. A source MAC change does not require flooding a known unicast destination."
+    ]
+  ],
+  "cs-cn/routing/distance-vector-routing": [
+    [
+      "Advanced — Node A neighbors B (cost 2), C (cost 5); B advertises destination D cost 8, C advertises 3. What route does A choose? C link rises to 9 and neighbors' advertised costs temporarily remain unchanged; recompute.",
+      "8 via C initially: min(2+8,5+3)=8. After increase, B path 10 and C path 12, thus A chooses B at cost 10 using the stated advertisements. Recompute neighbor plus local cost, not the advertised distance alone."
+    ],
+    [
+      "Advanced — Line topology A−B−D with unit costs, original distances to D: A=2,B=1. Link B−D fails; B still hears A advertise 2. With naive synchronous updates and no split horizon/infinity cap, give B's next distance then A's next, then B's.",
+      "B=3, A=4, B=5. B erroneously routes via A using stale 2; A subsequently uses B's advertised 3; B then uses A's 4. This is count-to-infinity; poisoned reverse can break the two-node feedback loop, not every possible routing loop."
+    ]
+  ],
+  "cs-cn/routing/link-state-routing": [
+    [
+      "Advanced — Undirected links A−B=4,A−C=1,C−B=2,B−D=1,C−D=7. Run Dijkstra from A, list extraction order and shortest distance to D.",
+      "4 via A−C−B−D. Start A(0), C(1) improves B to 3 and D to 8, B(3) improves D to 4, then D(4). Extraction order A,C,B,D. Settle smallest tentative distance, not node visited first."
+    ],
+    [
+      "Advanced — In the preceding graph now B−D cost becomes 10. Recompute shortest path to D and explain why unchanged A−B still does not mean the previous route is optimal.",
+      "8 via A−C−D (1+7). Via A−C−B−D costs 1+2+10=13, via A−B−D costs 14. Link-state recomputation uses the changed cost even for routes where first hop previously differed."
+    ]
+  ],
+  "cs-cn/ipv4/ipv4-and-fragmentation": [
+    [
+      "Advanced — IPv4 datagram total length 3600 B, header 20 B, MTU 1000 B, no DF. Give data sizes, offsets and MF bits for all fragments.",
+      "976,976,976,652 bytes data; offsets 0,122,244,366; MF 1,1,1,0. Payload=3580. Max nonfinal data=floor((1000−20)/8)×8=976; 3×976=2928, last=652. Offset is cumulative prior data divided by 8."
+    ],
+    [
+      "Advanced — Fragment with original offset 185, MF=1, data 1480 B, 20-byte header meets smaller MTU 620. Give new data lengths, offsets and MF flags.",
+      "600,600,280 data bytes; offsets 185,260,335, MF all 1. New limit=600 aligned to eight. Add offsets 0,75,150 to original 185. Even last subfragment sets MF because the original fragment indicated further datagram data."
+    ]
+  ],
+  "cs-cn/ipv4/cidr-addressing": [
+    [
+      "Advanced — Subnet 172.16.7.199/27. Find network address, broadcast, usable hosts and whether 172.16.7.224 is local.",
+      "172.16.7.192 network, .223 broadcast, 30 usable hosts; .224 not local. Block size 32, 199 belongs to aligned range 192–223. Addresses .193–.222 are conventional usable hosts."
+    ],
+    [
+      "Advanced — Routing table 10.0.0.0/8→A,10.16.0.0/12→B,10.20.0.0/16→C,10.20.32.0/19→D,default→E. Find next hops for 10.20.63.1,10.20.64.1,10.31.2.7,11.0.0.1.",
+      "D,C,B,E. /19 spans third octet 32–63, while /16 spans any third octet at second octet 20. 31 is within /12 second-octet 16–31. Longest matching prefix wins; default only for unmatched 11.x."
+    ]
+  ],
+  "cs-cn/ipv4/nat": [
+    [
+      "Advanced — NAT maps TCP 10.0.0.1:5000→203.0.113.5:40001, 10.0.0.2:5000→203.0.113.5:40002 and UDP 10.0.0.3:5000→203.0.113.5:40001. Identify internal destinations of incoming TCP 40001, UDP 40001, TCP 40002.",
+      "TCP→10.0.0.1:5000; UDP→10.0.0.3:5000; TCP→10.0.0.2:5000. Same public numeric port across different transport protocols is distinguishable by protocol; translator restores internal destination and updates affected checksums."
+    ],
+    [
+      "Advanced — A NAT offers public ports 40000–40099 exclusively for distinct TCP source mappings, irrespective of destination. Hosts each maintain 8 simultaneous TCP flows with distinct internal source ports and no sharing. How many complete hosts fit? What if 13 request that capacity?",
+      "12 complete hosts with 4 spare mappings. Inclusive port range has 100 values; floor(100/8)=12. For 13 hosts, 104 mappings required, so four cannot be allocated under this stated policy. Real NAT policies can reuse ports for distinct endpoints."
+    ]
+  ],
+  "cs-cn/tcp/tcp-flow-control": [
+    [
+      "Advanced — TCP receiver advertises window 5000 B, cumulative ACK=2001 (next expected byte), sender has sent through byte 6100 inclusive. Congestion window 7000 B. Find amount of outstanding data and additionally sendable bytes.",
+      "4100 outstanding, 900 additionally sendable. Unacknowledged bytes are 2001–6100 inclusive; effective window=min(5000,7000)=5000. Sendable=max(0,5000−4100)=900 bytes. Do not count next expected byte as acknowledged."
+    ],
+    [
+      "Advanced — TCP data sequence starts 1001; segments span 1001–1500, 1501–2000, 2001–2500. Receiver has latter two but first missing, buffers out of order, no SYN/FIN. Give cumulative ACK values before and after first arrives.",
+      "ACK 1001 before missing segment arrives, then 2501. The cumulative ACK names first not-yet-contiguous byte, even if later bytes are buffered. On receiving 1001–1500 all three ranges become contiguous. SACK may describe later ranges separately."
+    ]
+  ],
+  "cs-cn/tcp/tcp-congestion-control": [
+    [
+      "Advanced — Textbook slow start doubles cwnd each RTT until ssthresh=8 MSS, then congestion avoidance increases by 1 MSS per RTT. Starting cwnd=1 MSS, list values after five successful RTTs and total MSS sent in those RTTs.",
+      "2,4,8,9,10 after RTTs; 24 MSS sent (1+2+4+8+9). Congestion-avoidance step begins at threshold, and transmissions use cwnd at start of each RTT. Assume receiver window does not constrain it."
+    ],
+    [
+      "Advanced — Textbook TCP model assumes timeout at cwnd=20 MSS sets ssthresh=10, cwnd=1; each RTT increases by min(2×cwnd,ssthresh) in slow start and +1 at threshold. Find cwnd after 5 successful recovery RTTs.",
+      "11 MSS. After timeout values 1 initially, then 2,4,8,10,11 after five RTTs. The exercise explicitly caps doubling at threshold; real TCP operates per ACK and algorithm-specific loss recovery must not be inferred."
+    ]
+  ],
+  "cs-cn/tcp/socket-api": [
+    [
+      "Advanced — One TCP server listens on port 8080. Clients 10.0.0.1:5000 and 10.0.0.2:5000 connect to server 10.0.0.5:8080 simultaneously. How many server sockets (include listening), and what distinguishes the established connections?",
+      "3 server sockets: one listening descriptor plus two accepted connected descriptors. Each established socket is identified by protocol and local/remote addresses and ports; differing client IPs distinguish the equal source-port numbers. Listening socket stays available."
+    ],
+    [
+      "Advanced — TCP client performs two send calls for 40 and 60 bytes; receiver reads with buffer size 70. Assuming 100 total bytes arrive without error, can it observe reads 70+30 or 10+60+30? Explain robust record handling.",
+      "Both possible. TCP preserves ordered bytes but not application send-call boundaries; receiver may see partial or combined data. Define framing (fixed length, delimiter with escaping, or length prefix), accumulate across reads, and parse complete records only."
+    ]
+  ],
+  "cs-cn/dns-http/dns": [
+    [
+      "Advanced — Stub-to-recursive RTT 20 ms. Recursive cache empty and iterative root, TLD, authoritative RTTs 30,40,50 ms; authoritative answers A record directly. Neglect all other delays. Total first lookup time, then cached repeat?",
+      "140 ms first, 20 ms repeat. Sequential iterative resolution needs 30+40+50 ms within one stub roundtrip 20 ms. If complete response cached and unexpired, repeat incurs only stub-recursive RTT. DNS may be more complex in reality."
+    ],
+    [
+      "Advanced — A record inserted into recursive cache at t=0, TTL 120 s. Authoritative record changes at t=50. Stub queries at t=90 and t=121; no prefetch; new record TTL 60. What responses and remaining TTLs?",
+      "Old record with remaining TTL 30 at t=90; new record with TTL approximately 60 at t=121 after fresh lookup. Authority changes do not immediately invalidate an unexpired resolver cache. TTL countdown is measured from insertion, not last use."
+    ]
+  ],
+  "cs-cn/dns-http/http": [
+    [
+      "Advanced — HTML plus 5 objects fetched after parsing HTML; RTT 30 ms, zero object transfer, no DNS/TLS. HTTP/1 nonpersistent sequential vs persistent sequential vs persistent with all five object requests pipelined once HTML arrives. Find times.",
+      "360 ms, 210 ms, 90 ms. Nonpersistent 6×2 RTT. Persistent sequential one handshake plus six request RTTs=7 RTT. Pipeline handshake, HTML request, concurrent resource requests=3 RTT under stated no-transfer assumption."
+    ],
+    [
+      "Advanced — HTTP/1 persistent sequential, one connection already established, RTT 40 ms, two app objects of 20 kB and 60 kB, link 8 Mb/s, no other overhead. Find completion time; compare fresh TCP connection.",
+      "160 ms reused, 200 ms fresh. Use decimal kB: total bits 640000 /8e6=80 ms serialization; two request/response RTTs=80 ms. Add one RTT if TCP handshake required; do not assume connection setup per object."
+    ]
+  ]
+};
+for (const lesson of entries) {
+  const practice = networkAdvanced[lesson.id];
+  if (practice) lesson.chapters[0].practice.push(...practice);
+}
+
+const networkChapter = id => entries.find(l=>l.id==='cs-cn/'+id).chapters[0];
+networkChapter('ipv4/ipv4-and-fragmentation').diagram=graph('Each fragment carries a distinct range of the original 4000-byte payload',
+  [['orig','4000 B payload',160,35],['f1','1480 B',50,145],['f2','1480 B',160,145],['f3','1040 B',270,145]],
+  [['orig','f1','Offset 0'],['orig','f2','Offset 185'],['orig','f3','Offset 370']],true);
+networkChapter('ipv4/cidr-addressing').diagram=graph('Four independent /26 children of one /24',
+  [['p','/24',160,25],['a','0–63',40,155],['b','64–127',120,155],['c','128–191',205,155],['d','192–255',290,155]],
+  [['p','a'],['p','b'],['p','c'],['p','d']],true);
+networkChapter('ipv4/nat').diagram=graph('NAT rewrites two private source ports to distinct public source ports',
+  [['a','A:5000',40,50],['b','B:5000',40,150],['n','NAT',155,100],['s','Server',275,100]],
+  [['a','n','private:5000'],['b','n','private:5000'],['n','s','public:40001/40002']],true);
 })();

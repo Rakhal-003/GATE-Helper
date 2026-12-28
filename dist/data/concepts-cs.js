@@ -171,3 +171,125 @@ revision:'Check limits and sign, choose linearity, symmetry, substitution or par
 }
 ];
 })();
+
+// Original advanced practice (not previous-year questions).
+(() => {
+const advanced = {
+  "orders/partial-orders": [
+    [
+      "MSQ: S={1,2,3,6,10,15,30} under divisibility. Which statements hold: A 2 and 3 are incomparable; B 6 and 10 cover 2; C 30 has three immediate predecessors; D every pair has a meet?",
+      "A,B,C,D. 2 and 3 do not divide each other. No intermediate member lies between 2 and 6 or 10. The maximal proper divisors present are 6,10,15. Every pair has its gcd as meet except 10 and 15: their gcd 5 is absent, but 1 is their only common lower bound. Thus this pair also has a meet."
+    ],
+    [
+      "NAT: How many ordered comparable pairs (a,b) with a|b, including equality, exist among all positive divisors of 72?",
+      "60. Since 72=2³·3², write a=2^i3^j, b=2^k3^l; 0≤i≤k≤3 gives 10 choices, 0≤j≤l≤2 gives 6. Multiply independent exponent choices: 10×6=60."
+    ]
+  ],
+  "orders/lattices": [
+    [
+      "NAT: In the divisor lattice of 180, evaluate ((12∨18)∧45)∨10.",
+      "90. lcm(12,18)=36; gcd(36,45)=9; lcm(9,10)=90. Every result divides 180."
+    ],
+    [
+      "MSQ: In P({a,b,c}) under inclusion: A exactly eight elements; B {a,b} has two complements; C singleton a∨(b∧c) equals (a∨b)∧(a∨c); D six maximal chains. Interpret singleton letters as sets.",
+      "A,C,D. Each of 3 symbols may be present/absent. Complement of {a,b} must be disjoint and cover the universe, so only {c}. Both sides in C are {a}. A maximal chain adds one distinct element at a time, giving 3!=6."
+    ]
+  ],
+  "groups/monoids": [
+    [
+      "MSQ: On integers let a*b=a+b+ab. A closed; B associative; C identity 0; D every element invertible.",
+      "A,B,C. Closure by integer arithmetic. 1+(a*b)=(1+a)(1+b), so multiplication associativity proves associativity. Identity 0. −1 has no inverse because (1−1)(1+b)=0 cannot equal 1."
+    ],
+    [
+      "NAT: In the monoid of residues modulo 12 under multiplication, how many elements have two-sided inverses?",
+      "4. An inverse exists iff gcd(a,12)=1, by Bézout. Exclude multiples of 2 or 3: 12−6−4+2=4, namely 1,5,7,11."
+    ]
+  ],
+  "groups/groups": [
+    [
+      "NAT: In the additive group Z₃₆, how many elements have order exactly 6?",
+      "2. Order of residue k is 36/gcd(k,36); require gcd(k,36)=6. Write k=6t, 0≤t<6; coprime t are 1,5, giving residues 6,30."
+    ],
+    [
+      "MSQ: For the units modulo 15 under multiplication, A order is 8; B 2 has order 4; C 4 is its own inverse; D group is cyclic.",
+      "A,B,C. Units are 1,2,4,7,8,11,13,14. Powers of 2 are 2,4,8,1. 4²≡1. Every unit to fourth power ≡1 (mod 3 and mod 5 by direct checking), hence no element has order 8 and D is false."
+    ]
+  ],
+  "graph-theory/connectivity": [
+    [
+      "NAT: Two disjoint triangles joined by a single edge between vertices u and v. How many bridges plus articulation vertices?",
+      "3. A triangle edge lies on a cycle so is not a bridge. The joining edge is the only bridge. Removing either endpoint separates the rest of its triangle from the other triangle; no other vertex removal disconnects. Total 1+2=3."
+    ],
+    [
+      "MCQ: Four components contain 2,3,4,5 vertices. Minimum new edges to connect graph and maximum distinct cross-component edges possible? A 3,71 B 4,71 C 3,91 D 3,24.",
+      "A. Each connecting edge reduces components by at most one; a chain of four components needs 3. Cross edges total 2·3+2·4+2·5+3·4+3·5+4·5=71."
+    ]
+  ],
+  "graph-theory/matching": [
+    [
+      "NAT: Bipartite graph U={a,b,c,d}, V={1,2,3,4}; N(a)=N(b)={1}, N(c)={2,3}, N(d)={3,4}. Maximum matching size?",
+      "3. At most one of a,b can match because their shared neighbor set has size 1. Match a−1,c−2,d−4 to attain 3. Hall condition fails for {a,b}, excluding perfect matching."
+    ],
+    [
+      "MSQ: In path P₇ (vertices 1 through 7), A maximum matching has size 3; B perfect matching exists; C edges (2,3),(4,5),(6,7) are maximal; D every maximal matching is maximum.",
+      "A,C. Floor(7/2)=3 upper bound, attained by C; odd vertex count excludes perfect matching. Edges (2,3),(5,6) form a maximal matching of size 2: unmatched 1,4,7 have no edge between them."
+    ]
+  ],
+  "graph-theory/colouring": [
+    [
+      "NAT: Join a 5-cycle to one new vertex adjacent to all five cycle vertices. Find its chromatic number.",
+      "4. Odd cycle requires at least 3 colors (alternation fails at closing edge); pattern 1,2,1,2,3 works. New vertex touches all existing colors and requires a fourth."
+    ],
+    [
+      "NAT: Two triangles share exactly one vertex and otherwise have no cross edges. Count proper colorings with four labeled colors.",
+      "144. Common vertex: 4 choices; two other vertices of each triangle: 3×2 choices. Independent choices between triangles give 4×6×6=144."
+    ]
+  ],
+  "recurrences/recurrence-relations": [
+    [
+      "NAT: a₀=1,a₁=4 and aₙ=4aₙ₋₁−4aₙ₋₂. Find a₅.",
+      "192. Repeated characteristic root 2 gives aₙ=(A+Bn)2ⁿ. A=1 and (1+B)2=4 gives B=1. Thus a₅=6·32=192."
+    ],
+    [
+      "NAT: T(1)=1 and T(n)=2T(n/2)+n for powers of 2. Find T(32).",
+      "192. At each of log₂32=5 internal levels the total nonrecursive cost is 32. There are 32 leaves costing 1 each. Total 5·32+32=192."
+    ]
+  ],
+  "recurrences/generating-functions": [
+    [
+      "NAT: Find coefficient of x⁸ in (1−x)^−3 when each factor is expanded as 1+x+x²+⋯.",
+      "45. Count triples of nonnegative exponents summing to 8. Stars and bars yields C(8+3−1,3−1)=C(10,2)=45."
+    ],
+    [
+      "NAT: Count nonnegative solutions x+y+z=8 with x≤2 and y even.",
+      "13. Generating function (1+t+t²)(1+t²+t⁴+⋯)(1+t+t²+⋯); for x=0,1,2 there are respectively 5,4,4 choices of even y up to 8−x with unique z. Sum=13."
+    ]
+  ],
+  "mvt/mean-value-theorem": [
+    [
+      "NAT: For f(x)=x³ on [1,3], find c² for the MVT point c.",
+      "13/3. Polynomial is continuous and differentiable on required intervals. Average slope (27−1)/(3−1)=13. Set 3c²=13; positive root lies in (1,3)."
+    ],
+    [
+      "MSQ: A f(x)=|x| on [−1,1] meets Rolle hypotheses; B x²−4x on [0,4] has Rolle point 2; C 1/x on [−1,1] meets MVT hypotheses; D x³ has exactly one MVT point in [0,2].",
+      "B,D. A lacks derivative at 0. B endpoints equal 0, f′=2x−4=0 at 2. C not continuous at 0. D average slope=4, 3c²=4 has exactly one root c=2/√3 in (0,2)."
+    ]
+  ],
+  "mvt/integration": [
+    [
+      "NAT: Find geometric area between y=x²−1 and x-axis over [−2,2].",
+      "4. Roots ±1. Symmetry gives 2(∫₀¹(1−x²)dx + ∫₁²(x²−1)dx)=2(2/3+4/3)=4. Signed integral would be 4/3."
+    ],
+    [
+      "NAT: Evaluate ∫₀¹ x·e^(2x) dx, expressed as a+b e². Find 4(a+b).",
+      "2. Integration by parts gives [x e^(2x)/2−e^(2x)/4]₀¹=(e²+1)/4. Therefore a=b=1/4, and 4(a+b)=2."
+    ]
+  ]
+};
+for (const lesson of window.csMathLessons) {
+  const pairs = advanced[lesson.id.replace("cs-math/", "")];
+  if (pairs) lesson.practice.push(...pairs.map(([q,a]) => ["Original GATE-style · "+q,a]));
+}
+const monoid = window.csMathLessons.find(l=>l.id==="cs-math/groups/monoids");
+monoid.diagram={kind:"graph",directed:true,caption:"Only yes moves to the next condition; any no stops the monoid classification.",nodes:[{id:"closed",label:"Closed?",x:75,y:30},{id:"assoc",label:"Associative?",x:75,y:90},{id:"identity",label:"Identity?",x:75,y:150},{id:"yes",label:"Monoid",x:75,y:195},{id:"no1",label:"Not closed",x:235,y:30},{id:"no2",label:"Not semigroup",x:235,y:90},{id:"no3",label:"Semigroup only",x:235,y:150}],edges:[{from:"closed",to:"assoc",label:"Yes"},{from:"assoc",to:"identity",label:"Yes"},{from:"identity",to:"yes",label:"Yes"},{from:"closed",to:"no1",label:"No"},{from:"assoc",to:"no2",label:"No"},{from:"identity",to:"no3",label:"No"}]};
+})();

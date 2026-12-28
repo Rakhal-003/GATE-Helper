@@ -169,3 +169,88 @@ for(const l of lessons)Object.assign(l,enhancements[l.id]||{});
 
 window.deepLessons=Object.freeze(lessons);
 })();
+
+// Original advanced practice (not previous-year questions).
+(() => {
+const advanced = {
+  "cs-math/logic/propositional-logic": [
+    [
+      "NAT: For 3 boolean variables, how many assignments satisfy (P→Q)∧(Q→R) and P∨R?",
+      "3. Implications require P≤Q≤R. Allowed triples 000,001,011,111; P∨R eliminates 000, leaving 3."
+    ],
+    [
+      "MSQ: A (P→Q)≡(¬Q→¬P); B (P→Q)≡(Q→P); C ¬(P→Q)≡P∧¬Q; D (P∨Q)∧(P∨¬Q)≡P.",
+      "A,C,D. Rewrite implication as ¬P∨Q: contrapositive same, negation P∧¬Q. Converse fails P=true,Q=false. Distributivity reduces D to P∨(Q∧¬Q)=P."
+    ]
+  ],
+  "cs-math/logic/first-order-logic": [
+    [
+      "MSQ: Universe {1,2}, R(x,y): x+y=3. A ∀x∃y R; B ∃y∀x R; C ∀y∃x R; D ∃x∀y R.",
+      "A,C. Pairs satisfying R are (1,2),(2,1). Every row and column has a witness, but no single row or column contains only true entries."
+    ],
+    [
+      "MCQ: Negate ∀x(P(x)→∃y Q(x,y)). A ∃x(P(x)∧∀y¬Q(x,y)); B ∀x(P(x)∧∀y¬Q); C ∃x(¬P(x)∨∃y Q); D ∀x(¬P(x)∧∀y¬Q).",
+      "A. Negation changes outer ∀ to ∃. Negate implication to P∧¬(∃y Q), then move negation through ∃ giving ∀y¬Q."
+    ]
+  ],
+  "cs-math/sets/sets": [
+    [
+      "NAT: |A|=40,|B|=35,|C|=30, pair intersections 15,12,10, triple 5. Find union size.",
+      "73. Inclusion-exclusion adds singles 105, subtracts pairs 37, restores triple 5: 105−37+5=73."
+    ],
+    [
+      "NAT: Two sets each size 4 with 2 common elements. |P(A)∪P(B)|?",
+      "28. Each power set has 16 members. Common subsets are precisely subsets of intersection, count 2²=4. Inclusion-exclusion gives 16+16−4."
+    ]
+  ],
+  "cs-math/sets/relations": [
+    [
+      "NAT: Equivalence classes of sizes 2,3,4. Number of ordered pairs in the equivalence relation?",
+      "29. All pairs within each class and no pairs across classes, including self-pairs. Count 2²+3²+4²=29."
+    ],
+    [
+      "NAT: Directed path relation on {1,2,3,4} with edges (1,2),(2,3),(3,4). How many pairs in reflexive transitive closure?",
+      "10. Reachability gives all pairs i<j, count C(4,2)=6. Reflexivity adds 4 loops, total 10."
+    ]
+  ],
+  "cs-math/sets/functions": [
+    [
+      "NAT: Number of surjections from 4-element set onto 3-element labeled set?",
+      "36. Total 3⁴=81; subtract functions missing at least one target (3·2⁴), restore missing two (3·1⁴). 81−48+3=36."
+    ],
+    [
+      "NAT: f(x)=2x+1, g(x)=x² over R. Number of real x with (g∘f)(x)=(f∘g)(x)?",
+      "2. (2x+1)²=2x²+1 gives 2x²+4x=0, x=0,−2. Thus composition need not commute."
+    ]
+  ],
+  "da-ai/logic/propositional-logic": [
+    [
+      "MSQ: KB={A→B,B→C,¬C}. A KB entails ¬A; B entails ¬B; C entails A∨B; D satisfiable.",
+      "A,B,D. ¬C and B→C imply ¬B by modus tollens, then ¬A from A→B. All false assignment satisfies KB; it falsifies A∨B."
+    ],
+    [
+      "NAT: CNF KB=(P∨Q)∧(¬P∨R)∧¬R. How many models over P,Q,R?",
+      "1. Unit ¬R sets R=false. Second clause forces P=false. First forces Q=true. Unique assignment; unit propagation yields model."
+    ]
+  ],
+  "da-ai/logic/predicate-logic": [
+    [
+      "MSQ: KB={∀x Human(x)→Mortal(x),Human(ada),¬Mortal(bob)}. A Mortal(ada); B ¬Human(bob); C Human(bob); D every mortal human. Which entailed?",
+      "A,B. Instantiate first rule at ada and bob, then modus ponens and modus tollens respectively. C contradicts inferred ¬Human(bob); converse D is not stated."
+    ],
+    [
+      "MCQ: Resolve clauses ¬Parent(x,y)∨Ancestor(x,y) and Parent(ana,bob). A Ancestor(ana,bob); B Parent(bob,ana); C ¬Ancestor(ana,bob); D Ancestor(bob,ana).",
+      "A. Unify Parent(x,y) with ground fact Parent(ana,bob) using substitution {x↦ana,y↦bob}. Complementary literals cancel; remaining instantiated literal is Ancestor(ana,bob)."
+    ]
+  ]
+};
+for (const lesson of window.deepLessons) {
+  const pairs = advanced[lesson.id];
+  if (pairs) lesson.practice.push(...pairs.map(([q,a]) => ["Original GATE-style · "+q,a]));
+}
+})();
+
+(() => {
+  const l=window.deepLessons.find(l=>l.id==="cs-math/logic/propositional-logic");
+  l.diagram={kind:"graph",directed:true,caption:"A single violating assignment disproves a tautological implication. Otherwise exhaustive checking establishes validity.",nodes:[{id:"test",label:"Any bad row?",x:160,y:35},{id:"bad",label:"Not a tautology",x:75,y:125},{id:"good",label:"Tautology",x:245,y:125}],edges:[{from:"test",to:"bad",label:"Yes"},{from:"test",to:"good",label:"No"}]};
+})();
