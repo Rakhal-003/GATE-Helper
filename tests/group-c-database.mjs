@@ -29,7 +29,7 @@ print(json.dumps([c.execute("SELECT g,COUNT(*),COUNT(x),SUM(x) FROM t GROUP BY g
  verify('discretization',[0,2,4,6,8,10].map(x=>Math.min(4,Math.floor(x/2))),[[1,2,2],[2,3,4]].map(a=>a.reduce((a,b)=>a+b)/a.length));
  verify('sampling',(40*3+60*5)/100,1-(4/5)*(3/4)*(2/3));
  const chars=[...'AAAABCCCCC'];
- verify('compression',chars.length*8/(3*16), (8+4*3+2*1)/14);
+ verify('compression',chars.length*8/(3*16), (8*1+4*2+2*2)/14);
  verify('data-warehouse-modelling',[2*10,1*20,4*5].reduce((a,b)=>a+b), (2*10+1*20+4*5)/(2+1+4));
  verify('multidimensional-schema', [4,3,2].reduce((a,b)=>a*b), [4,3,2].reduce((a,b)=>a*(b+1),1));
  verify('concept-hierarchies',[2+3,4+5],2+3+4+5);
