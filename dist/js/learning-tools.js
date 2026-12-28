@@ -11,13 +11,13 @@ function queue(rows,state,questions,today,track='All'){
  const byId=new Map(questions.map(q=>[q.id,q]));
  const mistakes=arr(state.mistakes).filter(m=>!m.resolved&&(!m.nextRevision||m.nextRevision<=today)&&paperMatch(track,byId.get(m.id||m.questionId)||{track:rows.find(r=>r.s.id===m.subject)?.s.track})).sort((a,b)=>String(a.nextRevision||'').localeCompare(String(b.nextRevision||'')));
  const prior=new Set(),doneToday=new Set();
- function mark(id,date){
+ function mark(id,date,skipped=false){
   if(!id)return;
   const d=new Date(date);
   const local=Number.isFinite(d.getTime())?[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'):'';
-  (local===today?doneToday:prior).add(id);
+  if(local===today)doneToday.add(id);else if(!skipped)prior.add(id);
  }
- for(const a of arr(state.attempts))mark(a.id||a.questionId,a.date);
+ for(const a of arr(state.attempts))mark(a.id||a.questionId,a.date,a.status==='skipped'||a.decision==='skip');
  for(const h of arr(state.history))for(const d of arr(h.questions))if(d.status==='correct'||d.status==='incorrect'||(!d.status&&typeof d.correct==='boolean'))mark(d.id,h.date);
  // Select a stable cohort from questions not attempted before today. Do not
  // replace a completed daily item with an unlimited stream of new questions.
@@ -32,16 +32,16 @@ function report(state,questions,subjects,track='All'){
  const byId=new Map(questions.map(q=>[q.id,q])), rows=new Map();
  const norm=x=>String(x??'').trim().toLowerCase();
  function record(id,status,seconds){
-  const q=byId.get(id);if(!q||!paperMatch(track,q)||!['correct','incorrect','unattempted'].includes(status))return;
+  const q=byId.get(id);if(!q||!paperMatch(track,q)||!['correct','incorrect','unattempted','skipped'].includes(status))return;
   const s=subjects.find(s=>s.id===q.subject), t=arr(s?.topics).find(t=>q.topicId===t.id||norm(q.topic)===norm(t.title)||norm(q.topic)===norm(t.id));
   const topic=t?.title||q.topic||q.title||'Unmapped topic',key=q.track+'/'+q.subject+'/'+(t?.id||topic);
-  if(!rows.has(key))rows.set(key,{track:q.track,subject:q.subject,subjectTitle:s?.title||q.subject,topic,topicId:t?.id,questionId:q.id,correct:0,incorrect:0,unattempted:0,timed:0,seconds:0,lost:0});
+  if(!rows.has(key))rows.set(key,{track:q.track,subject:q.subject,subjectTitle:s?.title||q.subject,topic,topicId:t?.id,questionId:q.id,correct:0,incorrect:0,unattempted:0,skipped:0,timed:0,seconds:0,lost:0});
   const r=rows.get(key);r[status]++;
-  if(status!=='unattempted'&&typeof seconds==='number'&&Number.isFinite(seconds)&&seconds>=0){r.timed++;r.seconds+=seconds}
+  if((status==='correct'||status==='incorrect')&&typeof seconds==='number'&&Number.isFinite(seconds)&&seconds>=0){r.timed++;r.seconds+=seconds}
   if(status==='incorrect')r.lost+=q.marks+(q.type==='MCQ'?q.marks/3:0);
   if(status==='unattempted')r.lost+=q.marks;
  }
- for(const a of arr(state.attempts))if(typeof a.correct==='boolean')record(a.id||a.questionId,a.correct?'correct':'incorrect',a.seconds);
+ for(const a of arr(state.attempts)){if(a.status==='skipped'||a.decision==='skip')record(a.id||a.questionId,'skipped');else if(typeof a.correct==='boolean')record(a.id||a.questionId,a.correct?'correct':'incorrect',a.seconds);}
  for(const h of arr(state.history))for(const d of arr(h.questions))record(d.id,d.status||(typeof d.correct==='boolean'?(d.correct?'correct':'incorrect'):''),d.seconds>0?d.seconds:undefined);
  return [...rows.values()].map(r=>({...r,accuracy:r.correct+r.incorrect?100*r.correct/(r.correct+r.incorrect):null,average:r.timed?r.seconds/r.timed:null})).sort((a,b)=>b.lost-a.lost||a.topic.localeCompare(b.topic));
 }
@@ -85,7 +85,7 @@ function topicLink(subject,topic){G().openTopic=topic;G().state.subject=subject;
 function qButton(q,label){return '<button class="btn secondary" data-question="'+E(q.id)+'">'+E(label)+'</button>'}
 function render(main){
  const state=G().state,subjects=G().subjects(),questions=bank();
- main.innerHTML='<div class="page-head"><div><h1>Learning tools</h1><p>Revise, identify gaps and recall what you learned.</p></div></div><div class="lt-toolbar" role="group" aria-label="Learning tool">'+[['revision','Daily revision'],['report','Weak areas'],['formulas','Formula sheets'],['offline','Offline downloads']].map(([id,label])=>'<button class="btn '+(tab===id?'primary':'secondary')+'" data-tool="'+id+'" aria-pressed="'+(tab===id)+'">'+label+'</button>').join('')+'</div><div id="lt-content"></div>';
+ main.innerHTML='<div class="page-head"><div><h1>Learning tools</h1><p>Revise, identify gaps and recall what you learned.</p></div></div><div class="lt-toolbar" role="group" aria-label="Learning tool">'+[['revision','Daily revision'],['report','Weak areas'],['formulas','Formula sheets'],['offline','Offline downloads'],['reports','Issue reports']].map(([id,label])=>'<button class="btn '+(tab===id?'primary':'secondary')+'" data-tool="'+id+'" aria-pressed="'+(tab===id)+'">'+label+'</button>').join('')+'</div><div id="lt-content"></div>';
  main.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tab=b.dataset.tool;render(main);main.querySelector('[data-tool="'+tab+'"]').focus()});
  const host=main.querySelector('#lt-content');
  const trackSelect='<label class="field lt-narrow">Paper<select id="lt-track">'+['All','CS','DA','GA'].map(t=>'<option '+(t===track?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';
@@ -95,7 +95,7 @@ function render(main){
   host.querySelectorAll('[data-revised-mistake]').forEach(b=>b.onclick=()=>{G().reviewMistake(b.dataset.revisedMistake);render(main)});
  }else if(tab==='report'){
   const rows=report(state,questions,subjects,track);
-  host.innerHTML='<section class="card lt-panel"><h2>Weak-area report</h2><p class="muted">Practice and completed mock attempts, grouped by paper and topic. Sorted by cumulative GATE-style marks missed (including negative marks; not a predicted exam score). Accuracy excludes blanks; average time excludes unmeasured attempts and blanks. Repeated attempts count separately.</p>'+trackSelect+(rows.length?'<div class="lt-report">'+rows.map(r=>'<article class="lt-row"><div><h3>'+E(r.topic)+'</h3><p class="muted">'+E(r.track+' · '+r.subjectTitle)+'</p><p>'+r.correct+' correct · '+r.incorrect+' wrong · '+r.unattempted+' blank</p></div><div><strong>'+ (r.accuracy===null?'—':Math.round(r.accuracy)+'%')+' accuracy</strong><p>'+ (r.average===null?'Time unmeasured':Math.round(r.average)+'s avg · '+r.timed+' timed')+'</p><p>'+Number(r.lost.toFixed(2))+' marks missed</p></div>'+(r.topicId?'<button class="btn secondary" data-learn-sub="'+E(r.subject)+'" data-learn-topic="'+E(r.topicId)+'">Review topic</button>':qButton({id:r.questionId},'Review question'))+'</article>').join('')+'</div>':'<p>Complete practice questions or a mock to see your actual results here.</p>')+'</section>';
+  host.innerHTML='<section class="card lt-panel"><h2>Weak-area report</h2><p class="muted">Practice and completed mock attempts, grouped by paper and topic. Sorted by cumulative GATE-style marks missed (including negative marks; not a predicted exam score). Accuracy excludes blanks; average time excludes unmeasured attempts and blanks. Deliberate practice skips are counted separately and do not affect accuracy or weakness ranking. Repeated attempts count separately.</p>'+trackSelect+(rows.length?'<div class="lt-report">'+rows.map(r=>'<article class="lt-row"><div><h3>'+E(r.topic)+'</h3><p class="muted">'+E(r.track+' · '+r.subjectTitle)+'</p><p>'+r.correct+' correct · '+r.incorrect+' wrong · '+r.unattempted+' mock blank · '+r.skipped+' practice skipped</p></div><div><strong>'+ (r.accuracy===null?'—':Math.round(r.accuracy)+'%')+' accuracy</strong><p>'+ (r.average===null?'Time unmeasured':Math.round(r.average)+'s avg · '+r.timed+' timed')+'</p><p>'+Number(r.lost.toFixed(2))+' marks missed</p></div>'+(r.topicId?'<button class="btn secondary" data-learn-sub="'+E(r.subject)+'" data-learn-topic="'+E(r.topicId)+'">Review topic</button>':qButton({id:r.questionId},'Review question'))+'</article>').join('')+'</div>':'<p>Complete practice questions or a mock to see your actual results here.</p>')+'</section>';
  }else if(tab==='formulas'){
   const subject=subjects.find(s=>s.id===subjectId)||subjects[0],cards=formulas(subject);
   subjectId=subject?.id;flash=Math.min(flash,Math.max(0,cards.length-1));const card=cards[flash];
@@ -110,7 +110,7 @@ function render(main){
    host.querySelector('#lt-print').onclick=()=>print(false);
    host.querySelector('#lt-print-quick').onclick=()=>print(true);
   }
- }else renderOffline(host);
+ }else if(tab==='reports'){if(window.GD_REPORT)window.GD_REPORT.render(host);else host.textContent='Issue reports unavailable in this release.';}else renderOffline(host);
  host.querySelector('#lt-track')?.addEventListener('change',e=>{track=e.target.value;render(main);main.querySelector('#lt-track')?.focus()});
  host.querySelectorAll('[data-learn-sub]').forEach(b=>b.onclick=()=>topicLink(b.dataset.learnSub,b.dataset.learnTopic));
  host.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>window.openPracticeQuestion(b.dataset.question));

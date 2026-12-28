@@ -115,35 +115,312 @@ function answerFeedback(q,a){let status=classify(q,a);return '<div class="as-fee
 function bindAnswer(container,q,read,write){container.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{let i=Number(b.dataset.option),a=read();write(q.type==='MCQ'?i:[...(Array.isArray(a)?a:[]).filter(v=>v!==i),...(Array.isArray(a)&&a.includes(i)?[]:[i])]);container.querySelectorAll('[data-option]').forEach(o=>{let selected=q.type==='MCQ'?read()===Number(o.dataset.option):(read()||[]).includes(Number(o.dataset.option));o.classList.toggle('selected',selected);o.setAttribute('aria-pressed',selected)})});
  const input=container.querySelector('.as-nat');if(input)input.oninput=()=>write(input.value)
 }
+const authoredHints={
+ "cs-math-001": {
+  "prompt": "What is the cardinality of the power set of a 5-element set?",
+  "steps": [
+   "Ask how many choices one named element has when constructing a subset.",
+   "Represent a subset by a yes/no membership decision for each element.",
+   "Multiply the independent choices across all five elements, rather than counting just singleton sets."
+  ]
+ },
+ "cs-dl-001": {
+  "prompt": "The expression X+XY simplifies to:",
+  "steps": [
+   "Look for a variable shared by both Boolean terms.",
+   "Factor out that common variable using the Boolean distributive law.",
+   "Use the OR identity involving 1 inside the factor, then the AND identity involving 1."
+  ]
+ },
+ "cs-coa-001": {
+  "prompt": "In direct-mapped cache, a memory block maps to:",
+  "steps": [
+   "Distinguish a direct-mapped cache from a fully associative cache.",
+   "A direct mapping uses address index bits, not a cache-wide search.",
+   "For one block number, determine how many index values the mapping function can yield."
+  ]
+ },
+ "cs-ds-001": {
+  "prompt": "Which operator obtains the address of an ordinary C object x?",
+  "steps": [
+   "Distinguish an object's address from the value stored inside it.",
+   "Recall that pointer dereferencing retrieves an object through its address.",
+   "Which unary operator instead produces the address of its operand?"
+  ]
+ },
+ "cs-alg-001": {
+  "prompt": "Which sorting algorithm is stable in its standard insertion-based implementation?",
+  "steps": [
+   "Stability is about the relative order of records with equal keys.",
+   "Imagine two records with the same key but different labels.",
+   "Look for the standard algorithm that inserts a key into a sorted prefix while moving only strictly larger keys."
+  ]
+ },
+ "cs-toc-001": {
+  "prompt": "Which language is not regular?",
+  "steps": [
+   "Try to imagine a finite-state recognizer for each language.",
+   "An empty language needs no counting, and arbitrary independent repetitions can use loops.",
+   "Which language would require matching two unbounded counts?"
+  ]
+ },
+ "cs-compiler-001": {
+  "prompt": "A scanner typically recognizes tokens using:",
+  "steps": [
+   "Identify the compilation stage that groups characters into tokens.",
+   "Think of patterns for identifiers and numbers, rather than machine-level resources.",
+   "What recognition mechanism corresponds to regular expressions?"
+  ]
+ },
+ "cs-os-001": {
+  "prompt": "Which is NOT a Coffman necessary condition for deadlock?",
+  "steps": [
+   "Read the NOT carefully: select the statement that is not necessary.",
+   "Think about resources held exclusively, processes waiting while holding resources, and waiting in a cycle.",
+   "Ask what would happen to the possibility of deadlock if resources could always be forcibly taken back."
+  ]
+ },
+ "cs-db-001": {
+  "prompt": "Projection in relational algebra primarily chooses:",
+  "steps": [
+   "Picture a relation as a two-dimensional table.",
+   "Relational selection and projection have different effects on rows and attributes.",
+   "Which table dimension changes when a projection lists column names?"
+  ]
+ },
+ "cs-cn-001": {
+  "prompt": "TCP provides which service?",
+  "steps": [
+   "Distinguish a transport protocol's service to applications from the underlying network delivery.",
+   "Consider how sequence numbers, acknowledgements and retransmission affect data delivery.",
+   "Would the application observe independently delivered datagrams, or a stream whose order is preserved?"
+  ]
+ },
+ "da-prob-001": {
+  "prompt": "If two events A and B are independent, then:",
+  "steps": [
+   "Independence is not the same as mutual exclusion.",
+   "If one event has positive probability, independence means learning it occurred does not change the other's probability.",
+   "Apply the multiplication identity for joint probability to that unchanged conditional probability."
+  ]
+ },
+ "da-la-001": {
+  "prompt": "Eigenvalues of a real symmetric matrix are always:",
+  "steps": [
+   "Identify the useful assumption: the matrix is real and symmetric.",
+   "Recall the spectral theorem and what it says about an orthonormal eigenbasis.",
+   "The eigenvalues need not have one particular sign, but consider their number system."
+  ]
+ },
+ "da-opt-001": {
+  "prompt": "For differentiable f, a necessary condition at an unconstrained interior local minimum is:",
+  "steps": [
+   "The point is interior and the function is differentiable.",
+   "If a nonzero first derivative existed, a sufficiently small step in one direction would reduce the function.",
+   "Use this to decide the necessary first-order condition; do not assume any particular function value or curvature."
+  ]
+ },
+ "da-ds-001": {
+  "prompt": "Which Python built-in type is immutable?",
+  "steps": [
+   "Think of mutation as changing an existing object in place.",
+   "Compare replacing elements or keys of a list, set, dictionary and ordered sequence.",
+   "Which type does not allow replacing one of its element references after construction?"
+  ]
+ },
+ "da-db-001": {
+  "prompt": "A star schema normally places which table at the center?",
+  "steps": [
+   "Imagine a star-shaped warehouse schema with descriptive tables around one center.",
+   "The surrounding tables hold attributes such as time, product and region.",
+   "The center needs transaction measurements and keys to those surrounding dimensions; distinguish the corresponding table role."
+  ]
+ },
+ "da-ml-001": {
+  "prompt": "Predicting a continuous target from labeled examples is primarily:",
+  "steps": [
+   "The examples already have labels, so identify a supervised task.",
+   "Class labels are categories, while a target like temperature takes numerical values.",
+   "Which supervised method estimates a continuous numeric target?"
+  ]
+ },
+ "da-ai-001": {
+  "prompt": "A breadth-first search uses which frontier policy?",
+  "steps": [
+   "Breadth-first search expands one depth level before the next.",
+   "When a vertex is discovered, imagine adding it at the tail of a container.",
+   "To preserve level order, decide which inserted element must be removed first."
+  ]
+ },
+ "ga-001": {
+  "prompt": "Choose the grammatically correct sentence.",
+  "steps": [
+   "Check agreement between each subject and its verb.",
+   "For the present perfect tense, identify a form of have followed by a past participle.",
+   "Test the third-person singular pronoun separately from plural pronouns."
+  ]
+ },
+ "cs-math-002": {
+  "prompt": "Which properties does an equivalence relation have?",
+  "steps": [
+   "Recall the definition of an equivalence relation rather than a partial order.",
+   "Check what must hold for an element with itself, a reversed pair, and two composable pairs.",
+   "A reversal in an equivalence class need not force the two elements to be identical. Evaluate whether that extra condition is required."
+  ]
+ },
+ "cs-math-007": {
+  "prompt": "How many k-element subsets, k=3, does a set with 7 elements have?",
+  "steps": [
+   "A subset does not have an order, unlike a sequence of choices.",
+   "First count ordered choices of three distinct elements from seven.",
+   "Divide by the number of reorderings of those three selected elements, or use the binomial coefficient directly."
+  ]
+ },
+ "cs-math-015": {
+  "prompt": "Find the determinant of the matrix [[3, 5], [2, 7]].",
+  "steps": [
+   "The matrix is square and has order two.",
+   "Write a general two-by-two matrix with entries a,b,c,d in row order.",
+   "Use the product along the main diagonal minus the other diagonal product, substituting the entries."
+  ]
+ }
+};
+
+const practiceModes={topic:'Topic-wise',mixed:'Mixed practice',guess:'Guess or skip'};
+const confidenceLevels=['Not sure','Somewhat confident','Confident'];
+const confidenceLabels={'Not sure':'Guess (not sure)','Somewhat confident':'Somewhat confident','Confident':'Confident'};
+function practiceHints(q){
+ const item=Object.hasOwn(authoredHints,q.id)?authoredHints[q.id]:null;
+ if(item&&item.prompt===q.prompt)return {kind:'question',steps:[...item.steps]};
+ // General prompts deliberately do not extract text from the solution or answer key.
+ const final=q.type==='MCQ'?'Compare each remaining option against your reasoning, and eliminate contradictions before committing.':q.type==='MSQ'?'Check each option independently. One false option in your selection makes the entire response incorrect.':q.type==='NAT'?'Substitute the given values, check units and precision, and independently recheck your computation.':'Test your reasoning against a simple case and recheck what the question asks.';
+ return {kind:'general',steps:['Restate exactly what must be found, and list the information and assumptions supplied. Watch for qualifiers such as NOT or always.','Choose an applicable definition or rule and work through an intermediate example or calculation before looking at the options.',final]};
+}
+function practiceAnswered(a){
+ // Older backups do not have a status; preserve their original attempt semantics.
+ if(!a||a.status==='skipped'||a.decision==='skip')return false;
+ return a.status==='correct'||a.status==='incorrect'||typeof a.correct==='boolean'||(a.answer!==null&&a.answer!==undefined);
+}
+function practiceAttempt(q,a,{mode='topic',decision='answer',confidence=null,seconds=0,hintsUsed=0}={}){
+ if(!Object.hasOwn(practiceModes,mode)||!['answer','skip'].includes(decision))throw Error('Unknown practice decision.');
+ if(!confidenceLevels.includes(confidence))confidence=null;
+ if(mode==='guess'&&!confidence)throw Error('Choose your confidence first.');
+ if(decision==='skip'&&mode!=='guess')throw Error('Skip is only recorded in Guess or skip mode.');
+ if(decision==='answer'&&!answered(q,a))throw Error('Choose an answer first.');
+ const status=decision==='skip'?'skipped':classify(q,a);
+ const answer=decision==='skip'?null:Array.isArray(a)?[...a]:a;
+ return {id:q.id,track:q.track,subject:q.subject,answer,correct:status==='skipped'?null:status==='correct',status,decision,points:status==='skipped'?0:score(q,answer),mode,confidence,seconds:Number.isFinite(seconds)?Math.max(0,Math.round(seconds)):0,hintsUsed:Number.isFinite(hintsUsed)?Math.max(0,Math.min(3,Math.trunc(hintsUsed))):0,date:new Date().toISOString()};
+}
+function guessReport(records,track='All'){
+ let rows=confidenceLevels.map(confidence=>({confidence,answered:0,correct:0,skipped:0,assisted:0,gain:0,loss:0}));
+ for(const a of records||[]){
+  // Old "Not sure" was a default selection, so legacy records cannot prove a deliberate guess.
+  if(a?.mode!=='guess'||(track!=='All'&&track!==a.track&&!(a.track==='GA'&&['CS','DA'].includes(track))))continue;
+  const row=rows.find(r=>r.confidence===a.confidence);if(!row)continue;
+  if(a.status==='skipped'||a.decision==='skip'){row.skipped++;continue}
+  if(a.decision!=='answer'||!['correct','incorrect'].includes(a.status)||!Number.isFinite(a.points))continue;
+  row.answered++;if(a.status==='correct')row.correct++;if(a.hintsUsed>0)row.assisted++;
+  if(a.points>0)row.gain+=a.points;else row.loss-=a.points;
+ }
+ return rows.map(r=>({...r,accuracy:r.answered?100*r.correct/r.answered:null,net:r.gain-r.loss}));
+}
+function mixedQuestions(items){
+ const buckets=new Map();
+ for(const q of separateVariants(shuffle([...new Map(items.map(q=>[q.id,q])).values()]))){
+  const key=q.subject+'|'+(q.topicId||q.topic||q.title||'Other');
+  if(!buckets.has(key))buckets.set(key,[]);
+  buckets.get(key).push(q);
+ }
+ const out=[];
+ // Interleave topic buckets. Only repeat a topic after other active buckets have had a turn.
+ while(buckets.size)for(const [key,qs] of buckets){out.push(qs.shift());if(!qs.length)buckets.delete(key)}
+ return out;
+}
 const practiceFilters={track:'All',subject:'All',topic:'All',type:'All',difficulty:'All',status:'All'};
-let practiceId=null,practiceAnswer=null,checked=false,practiceSeconds=0,practiceSince=null;
+let practiceMode='topic',mixedOrder=[],practiceId=null,practiceAnswer=null,checked=false,practiceSeconds=0,practiceSince=null,practiceConfidence=null,confidenceLocked=false,practiceDecision=null,hintsShown=0;
+const blindPractice=()=>practiceMode!=='topic';
 function questionBudget(marks){return marks===2?180:90}
 function pausePractice(){if(practiceSince!==null){practiceSeconds+=Math.max(0,(Date.now()-practiceSince)/1000);practiceSince=null}}
 function resumePractice(){if(practiceId&&!checked&&practiceSince===null&&typeof document!=='undefined'&&!document.hidden)practiceSince=Date.now()}
 function practiceElapsed(){return practiceSeconds+(practiceSince===null?0:Math.max(0,(Date.now()-practiceSince)/1000))}
 function timingMarkup(q,seconds){const target=questionBudget(q.marks);return '<p class="lt-timing'+(seconds>=target?' over':'')+'" id="lt-question-time" role="timer" aria-label="Question time">'+Math.floor(seconds)+'s / '+target+'s suggested'+(seconds>=target?' · Consider reviewing later':'')+'</p>'}
 function updateTiming(q,seconds){const el=document.getElementById('lt-question-time');if(!el||!q)return;const target=questionBudget(q.marks);el.textContent=Math.floor(seconds)+'s / '+target+'s suggested'+(seconds>=target?' · Consider reviewing later':'');el.classList.toggle('over',seconds>=target)}
-window.openPracticeQuestion=id=>{if(!byId(id))return;Object.keys(practiceFilters).forEach(k=>practiceFilters[k]='All');delete gd().state.practiceTopic;selectPractice(id);gd().navigate('practice')};
+function resetPracticeFilters(){Object.keys(practiceFilters).forEach(k=>practiceFilters[k]='All');mixedOrder=[]}
+window.openPracticeQuestion=id=>{if(!byId(id))return;practiceMode='topic';resetPracticeFilters();delete gd().state.practiceTopic;selectPractice(id);gd().navigate('practice')};
 const optionSel=(vals,val,labels={})=>vals.map(v=>'<option value="'+esc(v)+'" '+(v===val?'selected':'')+'>'+esc(labels[v]||v)+'</option>').join('');
-function filteredQuestions(){let G=gd(),f=practiceFilters;return Q().filter(q=>(f.track==='All'||f.track===q.track||q.track==='GA'&&['CS','DA'].includes(f.track))&&(f.subject==='All'||q.subject===f.subject)&&(f.topic==='All'||(q.topic||q.title||'Other')===f.topic)&&(f.type==='All'||q.type===f.type)&&(f.difficulty==='All'||q.difficulty===f.difficulty)&&(f.status==='All'||f.status==='Unattempted'&&!G.state.attempts.some(a=>a.id===q.id)||f.status==='Mistakes'&&G.state.mistakes.some(a=>a.id===q.id&&!a.resolved)||f.status==='Bookmarked'&&G.state.bookmarks.includes('question:'+q.id)))}
-function selectPractice(id){practiceId=id;practiceAnswer=null;checked=false;practiceSeconds=0;practiceSince=null}
+function filteredQuestions(){let G=gd(),f=practiceFilters;return Q().filter(q=>(f.track==='All'||f.track===q.track||q.track==='GA'&&['CS','DA'].includes(f.track))&&(blindPractice()||f.subject==='All'||q.subject===f.subject)&&(blindPractice()||f.topic==='All'||(q.topic||q.title||'Other')===f.topic)&&(f.type==='All'||q.type===f.type)&&(blindPractice()||f.difficulty==='All'||q.difficulty===f.difficulty)&&(f.status==='All'||f.status==='Unattempted'&&!G.state.attempts.some(a=>a.id===q.id&&practiceAnswered(a))||f.status==='Mistakes'&&G.state.mistakes.some(a=>a.id===q.id&&!a.resolved)||f.status==='Bookmarked'&&G.state.bookmarks.includes('question:'+q.id)))}
+function selectPractice(id){practiceId=id;practiceAnswer=null;checked=false;practiceSeconds=0;practiceSince=null;practiceConfidence=null;confidenceLocked=false;practiceDecision=null;hintsShown=0}
+function orderedPracticePool(){
+ const ids=new Set(filteredQuestions().map(q=>q.id));if(checked&&practiceId)ids.add(practiceId);
+ const available=Q().filter(q=>ids.has(q.id));
+ if(!blindPractice())return separateVariants(available);
+ const known=new Set(mixedOrder);
+ mixedOrder.push(...mixedQuestions(available.filter(q=>!known.has(q.id))).map(q=>q.id));
+ const byKey=new Map(available.map(q=>[q.id,q]));
+ return mixedOrder.filter(id=>byKey.has(id)).map(id=>byKey.get(id));
+}
+function confidenceMarkup(){
+ return '<label class="as-confidence">Confidence '+(practiceMode==='guess'?'before deciding (required)':'before checking (optional)')+' <select id="as-confidence" '+(confidenceLocked?'disabled':'')+'><option value="" '+(!practiceConfidence?'selected':'')+'>Choose confidence</option>'+optionSel(confidenceLevels,practiceConfidence,confidenceLabels)+'</select></label>'+(practiceMode==='guess'?'<p class="as-instruction">Choose confidence to unlock the response. Your confidence is fixed once you enter an answer or reveal a hint. Skipping gives zero marks and is not a wrong answer.</p>':'');
+}
+function hintMarkup(q){
+ const data=practiceHints(q);
+ return '<section class="as-hints" aria-label="Progressive hints"><h3>'+ (data.kind==='question'?'Question-specific hints':'General solving prompts')+'</h3><p class="muted">'+ (data.kind==='question'?'Original staged guidance for this question. The solution is shown only after you check or skip.':'No authored hints for this question yet. These are general strategies, not question-specific hints.')+'</p><ol id="as-hint-list">'+data.steps.slice(0,hintsShown).map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol><button class="btn secondary" id="as-hint-next" type="button" '+(hintsShown===data.steps.length?'disabled':'')+'>'+(hintsShown===data.steps.length?'All prompts revealed':'Reveal '+(data.kind==='question'?'hint ':'prompt ')+(hintsShown+1)+' of '+data.steps.length)+'</button><p class="as-instruction" id="as-hint-count" role="status">'+hintsShown+' of '+data.steps.length+' revealed · recorded as assistance</p></section>';
+}
+function decisionReportMarkup(records,track){
+ const report=guessReport(records,track),count=report.reduce((n,r)=>n+r.answered+r.skipped,0);
+ return '<section class="card as-section as-decision-report"><h2>Guess or skip performance</h2><p class="muted">Actual practice marks under GATE marking rules (MCQ negative marking; MSQ and NAT no penalty). Only explicit decisions in this mode are included. Accuracy excludes skips. Repeated attempts count separately.</p>'+(count?'<div class="as-decision-rows">'+report.map(r=>'<div class="as-decision-row"><h3>'+esc(confidenceLabels[r.confidence])+'</h3><p>'+r.answered+' answered · '+r.correct+' correct · '+r.skipped+' skipped'+(r.assisted?' · '+r.assisted+' with hints/prompts':'')+'</p><p><strong>'+(r.accuracy===null?'—':Math.round(r.accuracy)+'%')+' accuracy</strong> · '+fmt(r.gain)+' marks gained · '+fmt(r.loss)+' marks lost · net '+fmt(r.net)+'</p></div>').join('')+'</div>':'<p>No decisions yet. Rate your confidence, then answer or skip a question.</p>')+'<p class="muted">Compare accuracy across confidence levels to check how well confidence matches performance. No probability is assumed from your label.</p></section>';
+}
+function practiceFeedback(q){
+ const decisions=practiceDecision, skipped=decisions?.status==='skipped';
+ return (skipped?'<div class="as-feedback skipped"><strong>Skipped · zero marks</strong><p>Correct answer: '+esc(optionAt(q,q.answer))+'</p><p>'+esc(q.explanation)+'</p></div>':answerFeedback(q,practiceAnswer))+'<p class="as-context">Marks: '+fmt(decisions?.points??score(q,practiceAnswer))+' / '+q.marks+' · '+(hintsShown?'With assistance ('+hintsShown+' revealed)':'Without hints or prompts')+(practiceConfidence?' · '+esc(confidenceLabels[practiceConfidence]):'')+'</p>';
+}
 window.renderPractice=function(main){
  let G=gd(),f=practiceFilters;
- if(Object.prototype.hasOwnProperty.call(G.state,'practiceTopic')){const sub=G.subjects().find(s=>s.id===G.state.subject);Object.keys(f).forEach(k=>f[k]='All');if(sub){f.track=sub.track;f.subject=sub.id;if(Q().some(q=>q.subject===sub.id&&(q.topic||q.title||'Other')===G.state.practiceTopic))f.topic=G.state.practiceTopic}delete G.state.practiceTopic;G.save();selectPractice(null)}
- let pool=separateVariants(filteredQuestions()),q=pool.find(q=>q.id===practiceId);if(!q&&checked&&practiceId){q=byId(practiceId);if(q)pool=[...pool,q]}if(!q){q=pool[0];selectPractice(q?.id||null)}
+ if(Object.prototype.hasOwnProperty.call(G.state,'practiceTopic')){const sub=G.subjects().find(s=>s.id===G.state.subject);practiceMode='topic';resetPracticeFilters();if(sub){f.track=sub.track;f.subject=sub.id;if(Q().some(q=>q.subject===sub.id&&(q.topic||q.title||'Other')===G.state.practiceTopic))f.topic=G.state.practiceTopic}delete G.state.practiceTopic;G.save();selectPractice(null)}
+ let pool=orderedPracticePool(),q=pool.find(q=>q.id===practiceId);if(!q){q=pool[0];selectPractice(q?.id||null)}
  resumePractice();
- const subIds=[...new Set(Q().filter(q=>f.track==='All'||q.track===f.track||q.track==='GA').map(q=>q.subject))];let topics=[...new Set(Q().filter(q=>f.subject==='All'||q.subject===f.subject).filter(q=>f.track==='All'||q.track===f.track||q.track==='GA').map(q=>q.topic||q.title||'Other'))].sort();
- main.innerHTML='<div class="page-head"><div><h1>Practice Arena</h1><p>Build confidence, one concept at a time.</p></div><span class="as-count-badge">'+pool.length+' matching questions</span></div><div class="as-layout"><aside class="card as-filter"><h2>Find a question</h2><label>Track<select data-filter="track">'+optionSel(['All','CS','DA','GA'],f.track)+'</select></label><label>Subject<select data-filter="subject">'+optionSel(['All',...subIds],f.subject,Object.fromEntries(subIds.map(id=>[id,subjectName(id)])))+'</select></label><label>Topic<select data-filter="topic">'+optionSel(['All',...topics],f.topic)+'</select></label><label>Question type<select data-filter="type">'+optionSel(['All','MCQ','MSQ','NAT'],f.type)+'</select></label><label>Difficulty<select data-filter="difficulty">'+optionSel(['All',...new Set(Q().map(q=>q.difficulty))],f.difficulty)+'</select></label><label>Progress<select data-filter="status">'+optionSel(['All','Unattempted','Mistakes','Bookmarked'],f.status)+'</select></label><button class="btn secondary" id="as-reset-filters">Reset filters</button><p class="muted">The bank contains '+Q().length+' practice questions. Original problems are not official PYQs.</p></aside><section class="card as-main">'+(!q?'<div class="as-empty"><h2>No matching questions</h2><p>Change the filters to explore another concept.</p></div>':'<div class="as-topline"><span class="as-pill track-'+q.track.toLowerCase()+'">'+esc(q.track)+'</span><span class="as-pill">'+esc(q.type)+'</span><span class="as-pill">'+q.marks+' mark'+(q.marks===2?'s':'')+'</span><span class="as-pill">'+esc(q.difficulty||'Practice')+'</span><button class="btn as-bookmark" id="as-bookmark">'+(G.state.bookmarks.includes('question:'+q.id)?'★ Saved':'☆ Save')+'</button></div><p class="as-context">'+esc(subjectName(q.subject))+' · '+esc(q.topic||q.title||'Practice')+'</p>'+reviewBadge(q)+'<h2 class="as-prompt">'+esc(q.prompt)+'</h2><p class="as-instruction">'+(q.type==='MSQ'?'Select all correct options.':q.type==='NAT'?'Enter a numerical answer.':'Choose one option.')+'</p>'+timingMarkup(q,practiceElapsed())+optionMarkup(q,practiceAnswer,checked)+(checked?answerFeedback(q,practiceAnswer):'')+'<div class="as-progress-mini"><span>Question '+(pool.indexOf(q)+1)+' of '+pool.length+'</span><span>'+esc(q.id)+'</span></div><div class="as-actions"><button class="btn secondary" id="as-prev" '+(pool.indexOf(q)===0?'disabled':'')+'>Previous</button><button class="btn secondary" id="as-next" '+(pool.indexOf(q)===pool.length-1?'disabled':'')+'>Next</button><button class="btn secondary" id="as-shuffle">Random</button>'+(checked?'<button class="btn primary" id="as-retry">Retry</button>':'<button class="btn primary" id="as-check">Check answer</button>')+'</div>'+(checked?'<div class="as-actions"><button class="btn secondary" id="as-study-concept">Review subject</button><button class="btn secondary" id="as-mistake">Log mistake</button></div>':'<label class="as-confidence">Confidence before checking <select id="as-confidence"><option>Not sure</option><option>Somewhat confident</option><option>Confident</option></select></label>'))+'</section></div>'+calcMarkup();
- bindCalc(main,window.renderPractice);
- main.querySelectorAll('[data-filter]').forEach(el=>el.onchange=()=>{f[el.dataset.filter]=el.value;if(el.dataset.filter==='track'){f.subject='All';f.topic='All'}if(el.dataset.filter==='subject')f.topic='All';selectPractice(null);window.renderPractice(main)});
- main.querySelector('#as-reset-filters').onclick=()=>{Object.keys(f).forEach(k=>f[k]='All');selectPractice(null);window.renderPractice(main)};
+ const hidden=blindPractice()&&!checked,subIds=[...new Set(Q().filter(q=>f.track==='All'||q.track===f.track||q.track==='GA').map(q=>q.subject))],topics=[...new Set(Q().filter(q=>f.subject==='All'||q.subject===f.subject).filter(q=>f.track==='All'||q.track===f.track||q.track==='GA').map(q=>q.topic||q.title||'Other'))].sort();
+ const filter=(label,key,values,labels)=>'<label>'+label+'<select data-filter="'+key+'">'+optionSel(values,f[key],labels)+'</select></label>';
+ main.innerHTML='<div class="page-head"><div><h1>Practice Arena</h1><p>Build confidence, one concept at a time.</p></div><span class="as-count-badge">'+pool.length+' matching questions</span></div><div class="as-layout"><aside class="card as-filter"><h2>Find a question</h2><label>Practice mode<select id="as-practice-mode">'+optionSel(Object.keys(practiceModes),practiceMode,practiceModes)+'</select></label>'+filter('Track','track',['All','CS','DA','GA'])+(!blindPractice()?filter('Subject','subject',['All',...subIds],Object.fromEntries(subIds.map(id=>[id,subjectName(id)])))+filter('Topic','topic',['All',...topics]):'<p class="muted">Subject, topic, difficulty and question ID are hidden until you submit. Questions rotate across available topics.</p>')+filter('Question type','type',['All','MCQ','MSQ','NAT'])+(!blindPractice()?filter('Difficulty','difficulty',['All',...new Set(Q().map(q=>q.difficulty))]):'')+filter('Progress','status',['All','Unattempted','Mistakes','Bookmarked'])+'<button class="btn secondary" id="as-reset-filters">Reset filters</button><p class="muted">The bank contains '+Q().length+' practice questions. Original problems are not official PYQs.</p></aside><section class="card as-main">'+(!q?'<div class="as-empty"><h2>No matching questions</h2><p>Change the filters to explore another concept.</p></div>':'<div class="as-topline">'+(!hidden?'<span class="as-pill track-'+q.track.toLowerCase()+'">'+esc(q.track)+'</span>':'')+'<span class="as-pill">'+esc(q.type)+'</span><span class="as-pill">'+q.marks+' mark'+(q.marks===2?'s':'')+'</span>'+(!hidden?'<span class="as-pill">'+esc(q.difficulty||'Practice')+'</span>':'')+'<button class="btn as-bookmark" id="as-bookmark">'+(G.state.bookmarks.includes('question:'+q.id)?'★ Saved':'☆ Save')+'</button></div>'+(!hidden?'<p class="as-context">'+esc(subjectName(q.subject))+' · '+esc(q.topic||q.title||'Practice')+'</p>'+reviewBadge(q):'')+'<h2 class="as-prompt">'+esc(q.prompt)+'</h2><p class="as-instruction">'+(q.type==='MSQ'?'Select all correct options.':q.type==='NAT'?'Enter a numerical answer.':'Choose one option.')+'</p>'+timingMarkup(q,practiceElapsed())+(!checked?confidenceMarkup():'')+optionMarkup(q,practiceAnswer,checked||practiceMode==='guess'&&!practiceConfidence)+(checked?practiceFeedback(q):hintMarkup(q))+'<div class="as-progress-mini"><span>Question '+(pool.indexOf(q)+1)+' of '+pool.length+'</span>'+(!hidden?'<span>'+esc(q.id)+'</span>':'')+'</div><div class="as-actions"><button class="btn secondary" id="as-prev" '+(pool.indexOf(q)===0?'disabled':'')+'>Previous</button><button class="btn secondary" id="as-next" '+(pool.indexOf(q)===pool.length-1?'disabled':'')+'>Next</button><button class="btn secondary" id="as-shuffle">Random</button>'+(checked?'<button class="btn primary" id="as-retry">Retry</button>':'<button class="btn primary" id="as-check">Check answer</button>'+(practiceMode==='guess'?'<button class="btn secondary" id="as-skip">Skip question (0 marks)</button>':''))+'</div>'+(checked?'<div class="as-actions"><button class="btn secondary" id="as-study-concept">Review subject</button><button class="btn secondary" id="as-mistake">Log mistake</button></div>':'')+(!hidden?(window.GD_REPORT?.questionMarkup?.(q)||''):'') )+'</section></div>'+calcMarkup()+(practiceMode==='guess'?decisionReportMarkup(G.state.attempts,f.track):'');
+ bindCalc(main,window.renderPractice);window.GD_REPORT?.bind?.(main);
+ main.querySelector('#as-practice-mode').onchange=el=>{practiceMode=el.target.value;if(blindPractice()){f.subject='All';f.topic='All';f.difficulty='All'}mixedOrder=[];selectPractice(null);window.renderPractice(main)};
+ main.querySelectorAll('[data-filter]').forEach(el=>el.onchange=()=>{f[el.dataset.filter]=el.value;if(el.dataset.filter==='track'){f.subject='All';f.topic='All'}if(el.dataset.filter==='subject')f.topic='All';mixedOrder=[];selectPractice(null);window.renderPractice(main)});
+ main.querySelector('#as-reset-filters').onclick=()=>{resetPracticeFilters();selectPractice(null);window.renderPractice(main)};
  if(!q)return;
  function go(newQ){selectPractice(newQ.id);window.renderPractice(main)}
  main.querySelector('#as-prev').onclick=()=>{if(pool.indexOf(q)>0)go(pool[pool.indexOf(q)-1])};
  main.querySelector('#as-next').onclick=()=>{if(pool.indexOf(q)<pool.length-1)go(pool[pool.indexOf(q)+1])};
  main.querySelector('#as-shuffle').onclick=()=>go(pool.length>1?shuffle(pool.filter(x=>x.id!==q.id))[0]:q);
  main.querySelector('#as-bookmark').onclick=()=>{let key='question:'+q.id,i=G.state.bookmarks.indexOf(key);if(i<0)G.state.bookmarks.push(key);else G.state.bookmarks.splice(i,1);G.save();window.renderPractice(main)};
- if(!checked){bindAnswer(main,q,()=>practiceAnswer,a=>practiceAnswer=a);main.querySelector('#as-check').onclick=()=>{if(!answered(q,practiceAnswer)){G.toast('Choose an answer first.');return}pausePractice();let status=classify(q,practiceAnswer);G.state.attempts.push({id:q.id,track:q.track,subject:q.subject,answer:practiceAnswer,correct:status==='correct',seconds:Math.round(practiceSeconds),confidence:main.querySelector('#as-confidence').value,date:new Date().toISOString()});if(status==='incorrect')G.logMistake(q,'Incorrect practice answer');G.recordActivity();G.save();checked=true;window.renderPractice(main)}}
+ if(!checked){
+  const confidence=main.querySelector('#as-confidence');
+  confidence.onchange=()=>{if(confidenceLocked)return;practiceConfidence=confidenceLevels.includes(confidence.value)?confidence.value:null;if(practiceMode==='guess')main.querySelectorAll('[data-option],.as-nat').forEach(el=>el.disabled=!practiceConfidence)};
+  function lockConfidence(){if(practiceMode==='guess'){confidenceLocked=true;confidence.disabled=true}}
+  function needConfidence(){if(practiceMode==='guess'&&!practiceConfidence){G.toast('Choose your confidence first.');confidence.focus();return true}return false}
+  bindAnswer(main,q,()=>practiceAnswer,a=>{if(needConfidence())return;practiceAnswer=a;lockConfidence()});
+  const hintData=practiceHints(q),hintButton=main.querySelector('#as-hint-next');
+  hintButton.onclick=()=>{
+   if(hintsShown>=hintData.steps.length||needConfidence())return;
+   lockConfidence();
+   const item=document.createElement('li');item.textContent=hintData.steps[hintsShown++];
+   main.querySelector('#as-hint-list').append(item);
+   hintButton.disabled=hintsShown===hintData.steps.length;
+   hintButton.textContent=hintButton.disabled?'All prompts revealed':'Reveal '+(hintData.kind==='question'?'hint ':'prompt ')+(hintsShown+1)+' of '+hintData.steps.length;
+   main.querySelector('#as-hint-count').textContent=hintsShown+' of '+hintData.steps.length+' revealed · recorded as assistance';
+  };
+  function finish(decision){
+   if(needConfidence()||checked)return;
+   if(decision==='answer'&&!answered(q,practiceAnswer)){G.toast('Choose an answer first.');return}
+   pausePractice();
+   practiceDecision=practiceAttempt(q,practiceAnswer,{mode:practiceMode,decision,confidence:practiceConfidence,seconds:practiceSeconds,hintsUsed:hintsShown});
+   if(decision==='skip')practiceAnswer=null;
+   G.state.attempts.push(practiceDecision);
+   if(practiceDecision.status==='incorrect')G.logMistake(q,'Incorrect practice answer');
+   G.recordActivity();G.save();checked=true;window.renderPractice(main);
+  }
+  main.querySelector('#as-check').onclick=()=>finish('answer');
+  if(practiceMode==='guess')main.querySelector('#as-skip').onclick=()=>finish('skip');
+ }
  else{
  const study=main.querySelector('#as-study-concept')
  for(const lesson of window.studioLinks?.(q.subject,q.topic)||[]){
@@ -152,7 +429,7 @@ window.renderPractice=function(main){
    link.onclick=()=>window.openLesson(lesson.id)
    study.parentElement.append(link)
  }
- main.querySelector('#as-retry').onclick=()=>go(q);main.querySelector('#as-mistake').onclick=()=>{G.logMistake(q,'Manual review');G.toast('Saved to Mistake Lab.')};main.querySelector('#as-study-concept').onclick=()=>{G.state.subject=q.subject;G.state.track='All';G.save();G.navigate('library')}}
+ main.querySelector('#as-retry').onclick=()=>go(q);main.querySelector('#as-mistake').onclick=()=>{G.logMistake(q,'Manual review');G.toast('Saved to Mistake Lab.')};main.querySelector('#as-study-concept').onclick=()=>{G.state.subject=q.subject;G.state.track='All';if(q.topicId)G.openTopic=q.topicId;G.save();G.navigate('library')}}
 };
 // Safe expression parser, no dynamic evaluation. 
 function calculate(expr,degree=false){
@@ -174,7 +451,8 @@ function bindCalc(main,rerender=window.renderMock){let toggle=main.querySelector
 function timeString(ms){let secs=Math.max(0,Math.ceil(ms/1000));return [Math.floor(secs/3600),Math.floor(secs%3600/60),secs%60].map(x=>String(x).padStart(2,'0')).join(':')}
 function paletteStatus(q,d){if(d.reviews[q.id])return answered(q,d.answers[q.id])?'reviewed-answered':'reviewed';if(answered(q,d.answers[q.id]))return'answered';return d.visited[q.id]?'visited':'unvisited'}
 function renderResult(main,r){
- main.innerHTML='<div class="page-head"><div><h1>Examination analysis</h1><p>'+esc(r.track)+' · '+when(r.date)+'</p></div><button class="btn secondary" id="as-back-exams">Exam Studio</button></div><div class="as-result-banner"><div><span>Raw score</span><strong>'+fmt(r.score)+'<small> / '+r.total+'</small></strong></div><div><span>Accuracy</span><strong>'+r.accuracy+'%</strong></div><div><span>Attempted</span><strong>'+(r.correct+r.incorrect)+' / 65</strong></div></div><div class="as-kpis"><div class="card"><strong>'+r.correct+'</strong><span>Correct</span></div><div class="card"><strong>'+r.incorrect+'</strong><span>Incorrect</span></div><div class="card"><strong>'+r.unattempted+'</strong><span>Unattempted</span></div><div class="card"><strong>'+fmt(r.negative)+'</strong><span>Negative marks</span></div></div><div class="card"><h2>Subject performance</h2>'+Object.entries(r.bySubject||{}).map(([id,v])=>'<div class="as-sub-result"><span>'+esc(subjectName(id))+'</span><div class="as-score-track"><div style="width:'+Math.max(0,Math.min(100,100*v.marks/v.total))+'%"></div></div><strong>'+fmt(v.marks)+' / '+v.total+'</strong></div>').join('')+'</div><div class="card as-section"><h2>Question type breakdown</h2>'+Object.entries(r.byType||{}).map(([key,v])=>'<div class="as-sub-result"><strong>'+esc(key)+'</strong><span>'+v.correct+' correct · '+v.incorrect+' incorrect · '+v.unattempted+' blank</span><strong>'+fmt(v.marks)+' / '+v.total+'</strong></div>').join('')+'</div><div class="card as-section"><h2>Review responses</h2><p class="muted">Missed questions have been added to Mistake Lab.</p>'+r.questions.map((d,i)=>{const q=byId(d.id);return q?'<details class="as-review"><summary><span class="as-mark '+(d.status==='correct'?'ok':d.status==='unattempted'?'blank':'bad')+'">'+(i+1)+'</span>'+esc(q.topic||subjectName(q.subject))+' <span>'+fmt(d.points)+' / '+q.marks+' · '+Math.round(d.seconds)+'s</span></summary>'+reviewBadge(q)+'<p>'+esc(q.prompt)+'</p><p>Your response: '+esc(optionAt(q,d.answer))+'</p>'+answerFeedback(q,d.answer)+'</details>':''}).join('')+'</div>';
+ main.innerHTML='<div class="page-head"><div><h1>Examination analysis</h1><p>'+esc(r.track)+' · '+when(r.date)+'</p></div><button class="btn secondary" id="as-back-exams">Exam Studio</button></div><div class="as-result-banner"><div><span>Raw score</span><strong>'+fmt(r.score)+'<small> / '+r.total+'</small></strong></div><div><span>Accuracy</span><strong>'+r.accuracy+'%</strong></div><div><span>Attempted</span><strong>'+(r.correct+r.incorrect)+' / 65</strong></div></div><div class="as-kpis"><div class="card"><strong>'+r.correct+'</strong><span>Correct</span></div><div class="card"><strong>'+r.incorrect+'</strong><span>Incorrect</span></div><div class="card"><strong>'+r.unattempted+'</strong><span>Unattempted</span></div><div class="card"><strong>'+fmt(r.negative)+'</strong><span>Negative marks</span></div></div><div class="card"><h2>Subject performance</h2>'+Object.entries(r.bySubject||{}).map(([id,v])=>'<div class="as-sub-result"><span>'+esc(subjectName(id))+'</span><div class="as-score-track"><div style="width:'+Math.max(0,Math.min(100,100*v.marks/v.total))+'%"></div></div><strong>'+fmt(v.marks)+' / '+v.total+'</strong></div>').join('')+'</div><div class="card as-section"><h2>Question type breakdown</h2>'+Object.entries(r.byType||{}).map(([key,v])=>'<div class="as-sub-result"><strong>'+esc(key)+'</strong><span>'+v.correct+' correct · '+v.incorrect+' incorrect · '+v.unattempted+' blank</span><strong>'+fmt(v.marks)+' / '+v.total+'</strong></div>').join('')+'</div><div class="card as-section"><h2>Review responses</h2><p class="muted">Missed questions have been added to Mistake Lab.</p>'+r.questions.map((d,i)=>{const q=byId(d.id);return q?'<details class="as-review"><summary><span class="as-mark '+(d.status==='correct'?'ok':d.status==='unattempted'?'blank':'bad')+'">'+(i+1)+'</span>'+esc(q.topic||subjectName(q.subject))+' <span>'+fmt(d.points)+' / '+q.marks+' · '+Math.round(d.seconds)+'s</span></summary>'+reviewBadge(q)+'<p>'+esc(q.prompt)+'</p><p>Your response: '+esc(optionAt(q,d.answer))+'</p>'+answerFeedback(q,d.answer)+(window.GD_REPORT?.questionMarkup?.(q)||'')+'</details>':''}).join('')+'</div>';
+ window.GD_REPORT?.bind?.(main);
  main.querySelector('#as-back-exams').onclick=()=>{resultView=null;window.renderMock(main)}
 }
 window.renderMock=function(main){
@@ -204,17 +482,18 @@ window.renderMock=function(main){
 };
 window.renderMistakes=function(main){
  let G=gd(),list=G.state.mistakes,active=list.filter(m=>!m.resolved);
- main.innerHTML='<div class="page-head"><div><h1>Mistake Lab</h1><p>Turn each missed concept into a stronger one.</p></div><span class="as-count-badge">'+active.length+' to review</span></div><div class="as-kpis"><div class="card"><strong>'+list.length+'</strong><span>Logged errors</span></div><div class="card"><strong>'+active.length+'</strong><span>Unresolved</span></div><div class="card"><strong>'+list.filter(m=>m.count>1).length+'</strong><span>Repeated</span></div><div class="card"><strong>'+list.filter(m=>m.resolved).length+'</strong><span>Resolved</span></div></div><div class="card as-section"><div class="section-head"><h2>Your error journal</h2></div>'+(!list.length?'<div class="as-empty"><h3>No mistakes yet</h3><p>Incorrect practice and mock responses will appear here.</p><button class="btn primary" id="as-start-practice">Start practice</button></div>':list.slice().reverse().map((m)=>'<article class="as-error-row"><div><span class="as-pill '+(m.resolved?'track-da':'')+'">'+(m.resolved?'Resolved':'Review needed')+'</span><h3>'+esc(m.prompt||byId(m.id)?.prompt||'Saved question')+'</h3><p class="muted">'+esc(subjectName(m.subject))+' · '+(m.count||1)+' occurrence'+((m.count||1)>1?'s':'')+' · '+when(m.lastDate||m.date)+'</p><label class="as-field">Mistake category<select data-classify="'+esc(m.id)+'">'+optionSel([...new Set([m.reason||'Incorrect answer','Conceptual error','Calculation error','Misread question','Guessing error','Time-management error','Unattempted in mock'])],m.reason||'Incorrect answer')+'</select></label></div><div class="as-error-actions">'+(m.resolved?'':'<span>Due '+esc(m.nextRevision||'Today')+'</span><button class="btn secondary" data-review="'+esc(m.id)+'">Mark revised</button>')+'<button class="btn secondary" data-retry="'+esc(m.id)+'" '+(!byId(m.id)?'disabled':'')+'>Retry</button><button class="btn secondary" data-learn="'+esc(m.subject)+'">Review subject</button><button class="btn '+(m.resolved?'secondary':'primary')+'" data-resolve="'+esc(m.id)+'">'+(m.resolved?'Reopen':'Mark resolved')+'</button></div></article>').join(''))+'</div>';
+ main.innerHTML='<div class="page-head"><div><h1>Mistake Lab</h1><p>Turn each missed concept into a stronger one.</p></div><span class="as-count-badge">'+active.length+' to review</span></div><div class="as-kpis"><div class="card"><strong>'+list.length+'</strong><span>Logged errors</span></div><div class="card"><strong>'+active.length+'</strong><span>Unresolved</span></div><div class="card"><strong>'+list.filter(m=>m.count>1).length+'</strong><span>Repeated</span></div><div class="card"><strong>'+list.filter(m=>m.resolved).length+'</strong><span>Resolved</span></div></div><div class="card as-section"><div class="section-head"><h2>Your error journal</h2></div>'+(!list.length?'<div class="as-empty"><h3>No mistakes yet</h3><p>Incorrect practice and mock responses will appear here.</p><button class="btn primary" id="as-start-practice">Start practice</button></div>':list.slice().reverse().map((m)=>'<article class="as-error-row"><div><span class="as-pill '+(m.resolved?'track-da':'')+'">'+(m.resolved?'Resolved':'Review needed')+'</span><h3>'+esc(m.prompt||byId(m.id)?.prompt||'Saved question')+'</h3><p class="muted">'+esc(subjectName(m.subject))+' · '+(m.count||1)+' occurrence'+((m.count||1)>1?'s':'')+' · '+when(m.lastDate||m.date)+'</p><label class="as-field">Mistake category<select data-classify="'+esc(m.id)+'">'+optionSel([...new Set([m.reason||'Incorrect answer','Conceptual error','Calculation error','Misread question','Guessing error','Time-management error','Unattempted in mock'])],m.reason||'Incorrect answer')+'</select></label></div><div class="as-error-actions">'+(m.resolved?'':'<span>Due '+esc(m.nextRevision||'Today')+'</span><button class="btn secondary" data-review="'+esc(m.id)+'">Mark revised</button>')+'<button class="btn secondary" data-retry="'+esc(m.id)+'" '+(!byId(m.id)?'disabled':'')+'>Retry</button><button class="btn secondary" data-learn="'+esc(m.subject)+'">Review subject</button><button class="btn '+(m.resolved?'secondary':'primary')+'" data-resolve="'+esc(m.id)+'">'+(m.resolved?'Reopen':'Mark resolved')+'</button>'+(byId(m.id)?(window.GD_REPORT?.questionMarkup?.(byId(m.id))||''):'')+'</div></article>').join(''))+'</div>';
+ window.GD_REPORT?.bind?.(main);
  if(main.querySelector('#as-start-practice'))main.querySelector('#as-start-practice').onclick=()=>G.navigate('practice');
  main.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{G.reviewMistake(b.dataset.review);window.renderMistakes(main)});
  main.querySelectorAll('[data-classify]').forEach(el=>el.onchange=()=>{let m=list.find(m=>m.id===el.dataset.classify);if(m){m.reason=el.value;G.save()}});
  main.querySelectorAll('[data-resolve]').forEach(b=>b.onclick=()=>{let m=list.find(m=>m.id===b.dataset.resolve);if(m){m.resolved=!m.resolved;G.save();window.renderMistakes(main)}});
- main.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>{Object.keys(practiceFilters).forEach(k=>practiceFilters[k]='All');selectPractice(b.dataset.retry);G.navigate('practice')});
+ main.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>window.openPracticeQuestion(b.dataset.retry));
  main.querySelectorAll('[data-learn]').forEach(b=>b.onclick=()=>{G.state.subject=b.dataset.learn;G.state.track='All';G.save();G.navigate('library')})
 };
 // Absolute wall-clock deadline survives browser refresh and tab navigation.
 if(typeof document!=='undefined'&&typeof setInterval!=='undefined')setInterval(()=>{const G=gd(),d=G?.state.mockDraft;if(G?.page==='practice'&&typeof document!=='undefined'){if(document.hidden)pausePractice();else resumePractice();updateTiming(byId(practiceId),practiceElapsed())}if(!d)return;if(Date.now()>=d.deadline){endMock();if(G.page==='mock')window.renderMock(document.getElementById('main'));else G.toast('Your mock was automatically submitted.');return}if(G.page==='mock'){let el=document.getElementById('as-time');if(el)el.textContent=timeString(d.deadline-Date.now());if(!d.activeSince)d.activeSince=Date.now();const q=byId(d.questions[d.index]);updateTiming(q,(Number(d.seconds?.[q.id])||0)+Math.max(0,(Math.min(Date.now(),d.deadline)-d.activeSince)/1000))}else if(d.activeSince){recordTime(d);G.save()}},1000);
 if(typeof window.addEventListener==='function')window.addEventListener('beforeunload',()=>{let d=gd()?.state.mockDraft;if(d){recordTime(d);gd().save()}});
 if(typeof document!=='undefined'&&typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(document.hidden)pausePractice();else if(gd()?.page==='practice')resumePractice()});
-window.GD_EXAM={answered,isCorrect,score,buildMock,summary,calculate,timeString,questionBudget,pausePractice};
+window.GD_EXAM={answered,isCorrect,score,buildMock,summary,calculate,timeString,questionBudget,pausePractice,practiceAnswered,practiceAttempt,guessReport,mixedQuestions,practiceHints};
 })();

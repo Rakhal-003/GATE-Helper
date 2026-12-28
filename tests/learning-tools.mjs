@@ -68,3 +68,12 @@ test('Python verification worker uses a local cache-only base, not the CDN',asyn
  await self.onmessage({data:{code:'print(42)',offlineOnly:true}});
  assert.equal(imported,'https://app.test/__python_offline__/pyodide.js');assert.equal(index,'https://app.test/__python_offline__/');assert.equal(output.output,'42\n');
 });
+
+test('Explicit skip counts as today’s decision, not a prior answered attempt or a wrong answer',()=>{
+ const st=state(),today='2026-12-28',first=L.queue(rows,st,Q,today).newQuestions[0];
+ st.attempts=[{id:first.id,status:'skipped',decision:'skip',answer:null,correct:null,date:new Date(2026,11,28,12).toISOString(),seconds:32}];
+ assert.ok(!L.queue(rows,st,Q,today).newQuestions.some(q=>q.id===first.id));
+ assert.ok(L.queue(rows,st,Q,'2026-12-29').newQuestions.some(q=>q.id===first.id));
+ const row=L.report(st,Q,S).find(r=>r.questionId===first.id);
+ assert.equal(row.skipped,1);assert.equal(row.incorrect,0);assert.equal(row.accuracy,null);assert.equal(row.lost,0);assert.equal(row.average,null);
+});

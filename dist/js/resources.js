@@ -49,6 +49,10 @@
       .resource-form[hidden]{display:none}
       .resource-form .resource-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
       .resource-form .resource-wide{grid-column:1/-1}
+      #pyq-catalogue summary{cursor:pointer}
+      #pyq-catalogue article details p{margin:.65rem 0 .35rem}
+      #pyq-catalogue article details a{overflow-wrap:anywhere}
+      #pyq-catalogue button:disabled{cursor:default;opacity:1;color:var(--muted)}
       .resource-empty{border:1px dashed var(--border);border-radius:14px;text-align:center;padding:2.5rem 1rem;color:var(--muted);grid-column:1/-1}
       .resource-result{color:var(--muted);font-size:.83rem;margin-bottom:.85rem}
       .resource-fineprint{font-size:.78rem;color:var(--muted);line-height:1.5;margin:.8rem 0}
@@ -60,6 +64,7 @@
   function bindPyqs(container) {
     const GD=window.GD, state=GD.state, form=container.querySelector('#pyq-form')
     const f=form.elements, rows=container.querySelector('#pyq-rows')
+    let onChange=()=>{};
     function subjects(){
       f.subject.innerHTML=GD.subjects().filter(s=>s.track===f.paper.value||s.track==='GA')
         .map(s=>`<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('')
@@ -70,6 +75,7 @@
       const saved=GD.save()
       if(!saved)state.pyqs=old
       draw()
+      onChange()
       return saved
     }
     function draw(){
@@ -100,6 +106,14 @@
     }
     subjects()
     draw()
+    return {
+      onChange(callback){onChange=callback},
+      track(record){
+        if(!GD.validPyq(record))return false;
+        if(state.pyqs.some(r=>['paper','year','number','session'].every(k=>r[k]===record[k])))return true;
+        return update([record,...state.pyqs]);
+      }
+    }
   }
   window.renderResources = function (container) {
     addStyle();
@@ -116,6 +130,7 @@
         <div><h1 style="margin:0 0 .4rem">Resource Explorer</h1><p style="color:var(--muted);margin:0">Find trusted learning material by subject, paper, and format.</p></div>
         <button class="resource-action primary" id="resource-add" type="button">+ Add personal link</button>
       </div>
+      ${window.GD_PYQ?.markup()||''}
       <details class="resource-form">
         <summary style="cursor:pointer"><strong>Previous-year question tracker</strong> · <span id="pyq-total" aria-live="polite"></span></summary>
         <p>${archive?`<a href="${esc(archive)}" target="_blank" rel="noopener noreferrer">Open the official GATE paper archive ↗</a>`:''} Check your answer against the key, then record the question number here. Use set 1 for a single session.</p>
@@ -159,7 +174,8 @@
       <p class="resource-fineprint">External links require internet access. Verification dates refer to public provider pages, not a guarantee of future availability. Personal links are not independently verified.</p>
     `;
     const $ = id => container.querySelector('#'+id);
-    bindPyqs(container);
+    const tracker=bindPyqs(container);
+    window.GD_PYQ?.bind(container.querySelector('#pyq-catalogue'),tracker);
     const form = $('resource-form');
     const getSubject = s=>Object.prototype.hasOwnProperty.call(labels,s)?labels[s]:String(s);
     function selectTab(t) {

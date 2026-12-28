@@ -18,9 +18,14 @@
     const {l,c}=entry,q=c.exam,code=c.code;
     const links=(c.studio||l.studio||[]).map(id=>window.lessons?.find(x=>x.id===id)).filter(Boolean);
     const language=code?.language||(l.id.startsWith('da-')?'Python':'C');
-    return '<article class="course-chapter"><header class="course-head"><p class="course-context">'+esc(l.title)+'</p><h5 tabindex="-1" data-chapter-heading>'+esc(c.title)+'</h5><p>'+esc(l.goal)+'</p>'+(l.prerequisites?.length?'<p class="muted course-prerequisite"><strong>Prerequisites:</strong> '+esc(l.prerequisites.join(' · '))+'</p>':'')+'</header>'+
+    const [subject,topic]=l.id.split('/'),chapterId=l.id+'/chapter/'+entry.i;
+    const prereq=window.GD_PREREQUISITES?.markup(window.GD_PREREQUISITES.chapterRefs(l,entry.i))||'';
+    const report=window.GD_REPORT?.button(window.GD_REPORT.forTopic(subject,topic,'chapter',chapterId,c.title),'Report chapter issue')||'';
+    const diagram=window.renderLessonDiagram(c.diagram);
+    const diagramReport=diagram?(window.GD_REPORT?.button(window.GD_REPORT.forTopic(subject,topic,'diagram',chapterId+'/diagram',c.diagram?.caption||c.title),'Report diagram issue')||''):'';
+    return '<article class="course-chapter"><header class="course-head"><p class="course-context">'+esc(l.title)+'</p><h5 tabindex="-1" data-chapter-heading>'+esc(c.title)+'</h5><p>'+esc(l.goal)+'</p>'+(l.prerequisites?.length?'<p class="muted course-prerequisite"><strong>Prerequisites:</strong> '+esc(l.prerequisites.join(' · '))+'</p>':'')+'</header>'+prereq+report+
       '<section class="course-section"><h6>Understand the concept</h6>'+paragraphs(c.explanation)+'</section>'+
-      '<section class="course-section"><h6>How it works</h6>'+list(c.steps)+window.renderLessonDiagram(c.diagram)+'<h6>Dry run</h6>'+trace(c.trace,c.title)+'</section>'+
+      '<section class="course-section"><h6>How it works</h6>'+list(c.steps)+diagram+diagramReport+'<h6>Dry run</h6>'+trace(c.trace,c.title)+'</section>'+
       (c.formulas?.length?'<section class="course-section"><h6>Formulas and why they work</h6>'+c.formulas.map(f=>'<div class="formula-line">'+esc(f.expression)+'</div><p>'+esc(f.meaning)+'</p>').join('')+'</section>':'')+
       (code?'<section class="course-section"><div class="course-code-header"><h6>'+esc(language)+' implementation</h6><button type="button" class="study-action" data-course-copy>Copy code</button></div><p class="muted">Complete example. Predict the output before revealing it.</p><pre class="course-code" role="region" aria-label="'+esc(c.title+' source code')+'" tabindex="0"><code>'+esc(code.source)+'</code></pre>'+reveal('Expected output','<pre class="course-output" tabindex="0" role="region" aria-label="'+esc(c.title+' expected output')+'">'+esc(code.output)+'</pre>')+'</section>':'')+
       '<section class="course-section"><h6>'+(code?'Efficiency and correctness':'Key properties and assumptions')+'</h6><p>'+esc(c.complexity)+'</p></section>'+
@@ -42,6 +47,8 @@
     let index=0;
     function bindChapter(){
       window.GD_LEARNING?.bindExplain(content);
+      window.GD_PREREQUISITES?.bind(content);
+      window.GD_REPORT?.bind(content);
       const {l,c}=items[index];const language=c.code?.language||(l.id.startsWith('da-')?'Python':'C');
       const copy=content.querySelector('[data-course-copy]');
       if(copy)copy.addEventListener('click',async()=>{
@@ -71,6 +78,14 @@
     previous.addEventListener('click',()=>go(index-1,true));
     next.addEventListener('click',()=>go(index+1,true));
     bindChapter();
+  };
+  window.openProgrammingChapter=(root,target)=>{
+    if(!target)return false;
+    const reader=root.querySelector('.course-reader');if(!reader)return false;
+    const items=chapterList(reader.dataset.courseSubject,reader.dataset.courseTopic);
+    const index=items.findIndex(({l,i})=>l.id===target.course&&i===target.index);if(index<0)return false;
+    const picker=reader.querySelector('[data-course-select]');
+    picker.value=String(index);picker.dispatchEvent(new Event('change'));return true;
   };
   window.programmingPrintMarkup=(subject,topic)=>chapterList(subject,topic).map(chapter).join('');
 })();

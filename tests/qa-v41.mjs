@@ -214,3 +214,18 @@ test('P3 Studio keeps unsaved code and stdin visible and warns until both writes
  assert.equal(data.get(key+'.input'),'12')
  assert.equal(warning.textContent,'')
 })
+
+test('New practice decisions and private issue drafts survive legacy-compatible backup without changing Studio drafts',()=>{
+ const {api,gd,data}=boot()
+ const skip={id:'sample',status:'skipped',mode:'guess',decision:'skip',correct:null,answer:null,points:0,confidence:'Not sure',hintsUsed:0,date:'2026-12-28T12:00:00Z'}
+ const issue=JSON.stringify({id:'sample',note:'Only entered issue text',target:{kind:'topic',subject:'cs-math',topic:'sets'}})
+ gd.state.attempts.push(skip);gd.state.notes['issue-report:sample']=issue;gd.state.notes['private']='Personal learning note'
+ data.set('gd.code.C.sum','existing draft')
+ const raw=JSON.parse(JSON.stringify(api.makeBackup(false)))
+ const {candidate,entries}=api.readBackup(raw)
+ api.restoreBackup(candidate,entries)
+ assert.equal(JSON.stringify(gd.state.attempts[0]),JSON.stringify(skip))
+ assert.equal(gd.state.notes['issue-report:sample'],issue)
+ assert.equal(gd.state.notes.private,'Personal learning note')
+ assert.equal(data.get('gd.code.C.sum'),'existing draft')
+})

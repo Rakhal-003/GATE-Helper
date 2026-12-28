@@ -94,3 +94,15 @@
 @media(max-width:1040px){.as-exam-layout{grid-template-columns:minmax(0,1fr) minmax(220px,280px)}.as-palette-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.as-layout:not(.as-exam-start){grid-template-columns:minmax(175px,210px) minmax(0,1fr)}}
 @media(max-width:750px){.as-layout,.as-layout:not(.as-exam-start),.as-exam-layout{grid-template-columns:minmax(0,1fr)}.as-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.as-filter h2,.as-filter p{grid-column:1/-1}.as-exam-head{gap:.7rem}.as-exam-head>div:first-child{width:100%}.as-timer{margin-left:0}.as-exam-head .btn.primary{margin-left:auto}.as-main{min-height:0}.as-palette-grid{grid-template-columns:repeat(10,minmax(0,1fr))}.as-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.as-error-row{grid-template-columns:1fr}.as-error-actions{flex-direction:row;flex-wrap:wrap;justify-content:flex-start}}
 @media(max-width:420px){.as-paper-stats strong{font-size:1.3rem;padding:.6rem}.as-palette-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.as-result-banner{gap:.4rem;padding:.8rem}.as-result-banner small{font-size:.75rem}.as-sub-result{grid-template-columns:minmax(0,1fr) 65px auto;font-size:.78rem}.as-history-row{grid-template-columns:1fr auto}.as-history-row span{display:none}.as-actions .btn{padding:.62rem .7rem;font-size:.83rem}}
+
+/* Practice support: confidence decisions, progressive help, and measured results. */
+.as-hints{border:1px solid var(--border);background:var(--surface2);border-radius:12px;display:grid;gap:.6rem;padding:.85rem}
+.as-hints h3,.as-decision-row h3{font-size:1rem}
+.as-hints .btn{justify-self:start;max-width:100%}
+.as-hints ol{display:grid;gap:.5rem;padding-inline-start:1.35rem;overflow-wrap:anywhere}
+.as-hints ol:empty{display:none}
+.as-decision-report{display:grid;gap:.75rem}
+.as-decision-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.75rem}
+.as-decision-row{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.75rem;display:grid;gap:.4rem;overflow-wrap:anywhere}
+.as-decision-row p{font-size:.9rem}
+.as-feedback.skipped{background:var(--surface2);color:var(--text)}

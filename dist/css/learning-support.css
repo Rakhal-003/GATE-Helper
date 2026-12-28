@@ -1,0 +1,30 @@
+/* Paper-specific learning links and private issue notebook. */
+.learning-prerequisites {background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:10px 0;min-width:0}
+.learning-prerequisites p {margin:0 0 7px}
+.learning-prerequisites ul {display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.learning-prerequisites li {margin:0;max-width:100%}
+.learning-prerequisites button {text-align:left;white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.learning-prerequisites small {color:var(--muted)}
+.issue-report-button {margin:6px 0;white-space:normal}
+.issue-report-dialog {width:min(560px,calc(100% - 24px));padding:clamp(12px,3vw,24px)}
+.issue-report-dialog form {display:grid;gap:12px}
+.issue-report-dialog .issue-heading {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.issue-report-dialog h2 {margin:0}
+.issue-report-dialog .field {margin:0}
+.issue-report-dialog textarea,.issue-report-dialog select {width:100%;max-width:100%;min-width:0}
+.issue-location {overflow-wrap:anywhere;margin:0}
+.issue-actions {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.issue-report-list {min-width:0}
+.issue-records {list-style:none;display:grid;gap:12px;padding:0;margin:12px 0}
+.issue-records li {min-width:0;overflow-wrap:anywhere}
+.issue-description {white-space:pre-wrap;overflow-wrap:anywhere}
+@media print {
+ .learning-prerequisites,.issue-report-button,.issue-report-dialog {display:none!important}
+}
+.study-topic,.concept-lesson,[data-chapter-heading] {scroll-margin-top:76px}
+
+/* Avoid blending a light button background with dark text colors during theme
+   changes while the dialog is open. Keep the interactive colors immediate. */
+.issue-report-dialog .btn {transition:transform .15s}
+.issue-report-dialog [data-issue-cancel] {background:var(--surface);color:var(--text)}
+.issue-report-dialog [data-issue-cancel]:hover {background:var(--surface2)}

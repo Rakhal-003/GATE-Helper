@@ -268,7 +268,9 @@
     const formula=window.renderFormulaLesson?.(subject.id,t.id)||"";
     const revision=blockText(t.summary||"")+(t.formula?'<div class="study-formula">'+blockText(t.formula)+'</div>':'')+(t.example?'<h4>Worked example</h4>'+blockText(t.example):'')+(t.trap?'<div class="study-trap"><strong>Common trap</strong>'+blockText(t.trap)+'</div>':'');
     const explain=(!programming&&!detailed)?(window.GD_LEARNING?.explainMarkup(subject.id,t.id,"topic",t.title,[t.summary,t.formula,t.trap])||""):"";
-    const lessonBody=programming+detailed+formula+explain+((programming||detailed)?'<details class="course-overview"><summary>Quick revision notes</summary>'+revision+'</details>':revision);
+    const foundations=window.GD_PREREQUISITES?.markup(window.GD_PREREQUISITES.refs(subject.id,t.id))||"";
+    const report=window.GD_REPORT?.button(window.GD_REPORT.forTopic(subject.id,t.id),"Report topic issue")||"";
+    const lessonBody=foundations+report+programming+detailed+formula+explain+((programming||detailed)?'<details class="course-overview"><summary>Quick revision notes</summary>'+revision+'</details>':revision);
 
     return '<details class="study-topic" data-topic="'+esc(t.id)+'"><summary><div class="study-topic-name"><strong>'+esc(t.title)+'</strong>'+(shared?'<span class="study-badge study-yellow">Shared</span>':'')+'</div><span class="study-topic-state status-'+esc(status)+'">'+esc(statusLabels[status]||"Not started")+'</span></summary><div class="study-topic-body">'+lessonBody+'<div class="study-topic-controls"><label class="study-label">Progress<select data-progress-status>'+options(states,status)+'</select></label><label class="study-label">Confidence<select data-confidence>'+options(Object.entries(confidenceLabels),conf)+'</select></label><button type="button" class="study-action study-action-revise" data-revise>Mark revised</button><button type="button" class="study-action" data-practice-topic>'+(practiceMatch?"Practice this topic":"Practice this subject")+'</button><button type="button" class="study-action" data-bookmark-topic aria-pressed="'+bookmarked("topic",k)+'">'+(bookmarked("topic",k)?"Saved ✓":"Bookmark")+'</button></div><p class="study-revision-label muted" aria-live="polite">'+(p.nextRevision?'Next revision: '+esc(p.nextRevision)+(p.nextRevision<=today()?' · due now':''):'No revision scheduled')+(p.lastRevised?' · last revised '+esc(p.lastRevised):'')+'</p><label class="study-label">Personal note<textarea data-topic-note rows="3" placeholder="What should I remember?">'+esc(getState().notes["topic:"+k]||"")+'</textarea></label></div></details>';
   }
@@ -319,6 +321,8 @@
         });
         window.bindProgrammingTopic?.(el);
         window.GD_LEARNING?.bindExplain(el);
+        window.GD_PREREQUISITES?.bind(el);
+        window.GD_REPORT?.bind(el);
         addFocusToggle(el);
         el.addEventListener('toggle',()=>{if(!el.open&&el.querySelector('[data-focus-topic][aria-pressed="true"]'))setFocus(null)});
         if(!el.querySelector('.course-reader')){
@@ -371,9 +375,13 @@
       if(!selected){doc.innerHTML='<p class="study-empty">No subject available. Check your filters.</p>';return;}
       const notes=arr(selected.notes),traps=arr(selected.traps),source=arr(selected.sources),subKey=selected.id;
       const hasDetailed=arr(selected.topics).some(t=>window.programmingTopicLessons?.(subKey,t.id)?.length||(window.deepLessons||[]).some(l=>l.id.startsWith(subKey+'/'+t.id+'/')));
-      const overview='<section class="library-section"><h3>Study notes</h3>'+notes.map(n=>'<div class="library-note"><h4>'+esc(n.title||"Revision point")+'</h4>'+blockText(n.body||n.summary||"")+'</div>').join("")+(notes.length?'':'<p class="muted">Use the syllabus topics below for concise revision.</p>')+'</section>'+drawDiagram(selected.diagram);
+      const overviewDiagram=drawDiagram(selected.diagram);
+      const overviewReport=window.GD_REPORT?.button(window.GD_REPORT.forTopic(subKey,'','subject',subKey,selected.title),"Report subject issue")||"";
+      const diagramReport=overviewDiagram?(window.GD_REPORT?.button(window.GD_REPORT.forTopic(subKey,'','diagram',subKey+'/overview-diagram',selected.diagram?.title||'Subject overview diagram'),"Report diagram issue")||""):"";
+      const overview='<section class="library-section"><h3>Study notes</h3>' +notes.map(n=>'<div class="library-note"><h4>'+esc(n.title||"Revision point")+'</h4>'+blockText(n.body||n.summary||"")+'</div>').join("")+(notes.length?'':'<p class="muted">Use the syllabus topics below for concise revision.</p>')+'</section>'+overviewReport+overviewDiagram+diagramReport;
       doc.innerHTML='<header class="library-doc-header"><div>'+badge(selected)+'<h2>'+esc(selected.title)+'</h2><p class="muted">'+esc(selected.description||"")+'</p></div><div class="library-tools"><button class="study-action study-action-revise" id="library-practice">Practice subject</button><button class="study-action" id="library-bookmark" aria-pressed="'+bookmarked("subject",subKey)+'">'+(bookmarked("subject",subKey)?"Saved ✓":"Bookmark")+'</button><button class="study-action" id="library-print">Print notes</button><button class="study-action" id="library-formulas">Formula sheet</button></div></header><div class="library-metric" id="library-metric"></div>' + (hasDetailed?'<details class="course-overview library-overview"><summary>Subject overview and revision diagram</summary>'+overview+'</details>':overview)+'<section class="library-section"><div class="section-head"><h3>Syllabus topics</h3><button type="button" class="study-action" id="library-expand">Expand all</button></div><div class="study-topic-filters"><input type="search" id="topic-search" aria-label="Search topics" placeholder="Search inside this subject" value="'+esc(topicQuery)+'"><label class="study-label"><span><input type="checkbox" id="topic-due" '+(dueOnly?"checked":"")+'> Revision due</span></label></div><div id="library-topics"></div></section>'+(traps.length?'<section class="study-trap"><h3>Common GATE traps</h3><ul>'+traps.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></section>':'')+'<section class="library-section library-personal"><h3>Personal scratchpad</h3><label class="study-label">Your subject notes<textarea id="subject-scratchpad" rows="5" placeholder="Capture your own examples, mnemonics and questions.">'+esc(state.notes[subKey]||"")+'</textarea></label><p class="muted">Saved locally as you type.</p></section><section class="library-section library-personal"><h3>Future syllabus changes</h3><p class="muted">Record changes only after the target-year official syllabus is published. These notes do not alter the verified baseline.</p><label class="study-label">Your comparison notes<textarea id="subject-updates" rows="4" placeholder="Year, official source, added topics and removed topics">'+esc(state.updates[subKey]||"")+'</textarea></label></section><footer class="library-sources"><h3>Sources</h3>'+source.filter(s=>/^https:\/\//.test(s.url||"")).map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.name||"Official syllabus")+'</a>').join("")+'</footer>';
       refreshMetric();topicsRefresh();
+      window.GD_REPORT?.bind(doc);
       doc.querySelector("#library-formulas").onclick=()=>window.GD_LEARNING?.open("formulas",subKey);
       const lessonTopics=arr(selected.topics).filter(t=>(track!=="Overlap"||selected.track==="GA"||sharedAcross(t))&&((window.deepLessons||[]).some(l=>l.id.startsWith(selected.id+'/'+t.id+'/'))||window.formulaLessons?.[selected.id+'/'+t.id]||window.programmingTopicLessons?.(selected.id,t.id)?.length));
       if(lessonTopics.length){
@@ -401,11 +409,21 @@
     container.querySelector("#library-search").addEventListener("input",e=>{query=e.target.value;listSubjects()});
     container.querySelector("#library-saved").addEventListener("change",e=>{bookmarksOnly=e.target.checked;listSubjects()});
     listSubjects();renderDocument();
-    const topic=D().openTopic;
-    delete D().openTopic;
+    const topic=D().openTopic, concept=D().openConcept, chapter=D().openChapter;
+    delete D().openTopic;delete D().openConcept;delete D().openChapter;
     if(topic){
       const item=[...doc.querySelectorAll("details.study-topic")].find(d=>d.dataset.topic===topic);
-      if(item){item.open=true;item.querySelector("summary").focus()}
+      if(item){
+        item.open=true;
+        const specific=concept&&[...item.querySelectorAll('[data-concept-id]')].find(l=>l.dataset.conceptId===concept);
+        let destination=item;
+        if(specific){specific.open=true;const chooser=item.querySelector('[data-concept-choice]');if(chooser)chooser.value=concept;specific.querySelector('summary').focus();destination=specific;}
+        else if(chapter&&window.openProgrammingChapter?.(item,chapter)){destination=item.querySelector('[data-chapter-heading]')||item;}
+        else item.querySelector("summary").focus();
+        // app.render resets window scroll after this function; reveal the exact
+        // destination in the next frame, without restoring a stale prior reader.
+        if(typeof window.requestAnimationFrame==="function")window.requestAnimationFrame(()=>{if(destination.isConnected)destination.scrollIntoView({block:'start'});});
+      }
     }
   }
   window.renderSyllabus=renderSyllabus;

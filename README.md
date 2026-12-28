@@ -55,6 +55,10 @@ Use #dashboard, #studio, #syllabus, #library, #visuals, #practice, #mock, #mista
 
 Open **Learning Tools** for the daily revision queue, topic-wise weak-area report, subject formula sheets with flashcards and optional Python offline download/verification. Practice and mock questions show advisory individual timing; practice also has the scientific calculator. Detailed Study Library lessons include locally saved Explain it back self-assessment. See [Learning tools](docs/LEARNING_TOOLS.md) for details and limitations.
 
+## Exam learning phases
+
+Practice Arena includes mixed-topic recognition, guess/skip decision practice and staged hints. Study Library offers prerequisite links and local content issue reporting. Resource Explorer includes official PYQ references with evidence labels; full official papers are not bundled. See [Exam learning phases](docs/EXAM_LEARNING_PHASES.md) for scope and privacy.
+
 ## Development and testing
 
 Edit dist/data/lessons.js and dist/data/extra-lessons.js for lesson content. Update the cache version for releases. Run `npm test` with Node 24 and Python 3.10+. The Python tracer runs under CPython in these tests. The offline unit tests simulate the cache. Refresh coverage with `node scripts/coverage.mjs` and the question checklist with `node tests/questions.mjs --write`.
