@@ -1,7 +1,7 @@
 ﻿Paper,Subject,Tracker concepts,Implemented drafts,Pending independent review,Learning units (chapters or concept lessons),Formula or property entries,Diagram assets,Worked tables,Worked examples or traces,Solved original GATE-style questions,Independent practice prompts,Runnable C examples,Runnable Python examples,Draft coverage,Content inventory source commit,Inventory updated date
 CS,Engineering Mathematics,27,27,27,27,91,30,27,27,27,84,0,0,100%,e8d41390af3e0171bc1ba32d580369252efda2a2,2026-12-27
 CS,Digital Logic,7,7,7,10,27,10,10,10,10,23,0,0,100%,e8d41390af3e0171bc1ba32d580369252efda2a2,2026-12-27
-CS,Computer Organization and Architecture,11,11,11,13,27,13,13,13,13,26,0,0,100%,e8d41390af3e0171bc1ba32d580369252efda2a2,2026-12-27
+CS,Computer Organization and Architecture,11,11,11,13,28,13,13,13,13,28,0,0,100%,e8d41390af3e0171bc1ba32d580369252efda2a2 + local uncommitted COA audit patch,2026-12-28
 CS,Programming and Data Structures,10,10,10,24,0,24,24,24,24,48,24,0,100%,e8d41390af3e0171bc1ba32d580369252efda2a2,2026-12-27
 CS,Algorithms,10,10,10,28,0,28,28,28,28,56,28,0,100%,e8d41390af3e0171bc1ba32d580369252efda2a2,2026-12-27
 CS,Theory of Computation,9,9,9,12,18,12,12,12,12,24,0,0,100%,e8d41390af3e0171bc1ba32d580369252efda2a2,2026-12-27
@@ -20,4 +20,4 @@ GA,Verbal Aptitude,5,5,5,5,0,5,5,5,5,10,0,0,100%,e8d41390af3e0171bc1ba32d5803692
 GA,Quantitative Aptitude,9,9,9,9,22,9,9,9,9,18,0,0,100%,e8d41390af3e0171bc1ba32d580369252efda2a2,2026-12-27
 GA,Analytical Aptitude,3,3,3,3,4,3,3,3,3,6,0,0,100%,e8d41390af3e0171bc1ba32d580369252efda2a2,2026-12-27
 GA,Spatial Aptitude,4,4,4,4,9,4,4,4,4,8,0,0,100%,e8d41390af3e0171bc1ba32d580369252efda2a2,2026-12-27
-ALL,Total (GA counted once),239,239,239,329,584,337,329,329,329,757,52,37,100%,e8d41390af3e0171bc1ba32d580369252efda2a2,2026-12-27
+ALL,Total (GA counted once),239,239,239,329,585,337,329,329,329,759,52,37,100%,e8d41390af3e0171bc1ba32d580369252efda2a2 + local uncommitted COA audit patch,2026-12-28
