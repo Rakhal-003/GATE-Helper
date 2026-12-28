@@ -57,3 +57,9 @@ Independent educator and learner review of all concepts, authentic prior-year re
 
 ## Resume
 Extract the supplied ZIP (including .git). Use git status and git log, read this file and task file, run npm test (expected checkpoint baseline 150), then edit the next subject only. Do not start from GitHub main or reapply already-committed fixes.
+
+## Parallel pass (groups A-D), merged and checked 2026-12-28
+- 212 concept IDs gained 437 new practice questions (original, not PYQs). 172 tests pass.
+- Claude (AI, not independent review) read the new questions and found no wrong answers.
+- Open: many new questions are easier than GATE level (mostly single-step); runnable examples,
+  deeper derivations, source pages, PYQs, real-device, Safari, Edge and warm Pyodide checks remain.

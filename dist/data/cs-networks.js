@@ -361,6 +361,6 @@ networkChapter('ipv4/cidr-addressing').diagram=graph('Four independent /26 child
   [['p','/24',160,25],['a','0–63',40,155],['b','64–127',120,155],['c','128–191',205,155],['d','192–255',290,155]],
   [['p','a'],['p','b'],['p','c'],['p','d']],true);
 networkChapter('ipv4/nat').diagram=graph('NAT rewrites two private source ports to distinct public source ports',
-  [['a','A:5000',40,50],['b','B:5000',40,150],['n','NAT',155,100],['s','Server',275,100]],
+  [['a','A:5000',40,50],['b','B:5000',40,150],['n','NAT',140,100],['s','Server',305,100]],
   [['a','n','private:5000'],['b','n','private:5000'],['n','s','public:40001/40002']],true);
 })();
