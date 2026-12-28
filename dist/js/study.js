@@ -268,9 +268,10 @@
     const formula=window.renderFormulaLesson?.(subject.id,t.id)||"";
     const revision=blockText(t.summary||"")+(t.formula?'<div class="study-formula">'+blockText(t.formula)+'</div>':'')+(t.example?'<h4>Worked example</h4>'+blockText(t.example):'')+(t.trap?'<div class="study-trap"><strong>Common trap</strong>'+blockText(t.trap)+'</div>':'');
     const explain=(!programming&&!detailed)?(window.GD_LEARNING?.explainMarkup(subject.id,t.id,"topic",t.title,[t.summary,t.formula,t.trap])||""):"";
+    const visual=window.GD_VISUAL_PILOT?.find(subject.id,t.id)?'<button type="button" class="study-action" data-explore-visual>Explore in Visual Lab</button>':"";
     const foundations=window.GD_PREREQUISITES?.markup(window.GD_PREREQUISITES.refs(subject.id,t.id))||"";
     const report=window.GD_REPORT?.button(window.GD_REPORT.forTopic(subject.id,t.id),"Report topic issue")||"";
-    const lessonBody=foundations+report+programming+detailed+formula+explain+((programming||detailed)?'<details class="course-overview"><summary>Quick revision notes</summary>'+revision+'</details>':revision);
+    const lessonBody=visual+foundations+report+programming+detailed+formula+explain+((programming||detailed)?'<details class="course-overview"><summary>Quick revision notes</summary>'+revision+'</details>':revision);
 
     return '<details class="study-topic" data-topic="'+esc(t.id)+'"><summary><div class="study-topic-name"><strong>'+esc(t.title)+'</strong>'+(shared?'<span class="study-badge study-yellow">Shared</span>':'')+'</div><span class="study-topic-state status-'+esc(status)+'">'+esc(statusLabels[status]||"Not started")+'</span></summary><div class="study-topic-body">'+lessonBody+'<div class="study-topic-controls"><label class="study-label">Progress<select data-progress-status>'+options(states,status)+'</select></label><label class="study-label">Confidence<select data-confidence>'+options(Object.entries(confidenceLabels),conf)+'</select></label><button type="button" class="study-action study-action-revise" data-revise>Mark revised</button><button type="button" class="study-action" data-practice-topic>'+(practiceMatch?"Practice this topic":"Practice this subject")+'</button><button type="button" class="study-action" data-bookmark-topic aria-pressed="'+bookmarked("topic",k)+'">'+(bookmarked("topic",k)?"Saved ✓":"Bookmark")+'</button></div><p class="study-revision-label muted" aria-live="polite">'+(p.nextRevision?'Next revision: '+esc(p.nextRevision)+(p.nextRevision<=today()?' · due now':''):'No revision scheduled')+(p.lastRevised?' · last revised '+esc(p.lastRevised):'')+'</p><label class="study-label">Personal note<textarea data-topic-note rows="3" placeholder="What should I remember?">'+esc(getState().notes["topic:"+k]||"")+'</textarea></label></div></details>';
   }
@@ -313,6 +314,7 @@
       topicHost.querySelectorAll("[data-topic]").forEach(el=>{
         const t=topics.find(x=>x.id===el.dataset.topic),k=keyOf(t);
         if(!t)return;
+        el.querySelector('[data-explore-visual]')?.addEventListener("click",()=>window.GD_VISUAL?.open(selected.id,t.id));
         const chooser=el.querySelector('[data-concept-choice]');
         if(chooser)chooser.addEventListener('change',()=>{
           const items=[...el.querySelectorAll('[data-concept-id]')];

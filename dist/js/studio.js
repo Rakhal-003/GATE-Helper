@@ -80,7 +80,7 @@ function showSaveWarning(){
  if(saveWarning.textContent!==message)saveWarning.textContent=message
 }
 function load(){
-if(closeLab){closeLab();closeLab=null;$('#studioLab').replaceChildren();demo.open=false}
+if(closeLab){closeLab.destroy?.();closeLab();closeLab=null;$('#studioLab').replaceChildren();demo.open=false}
 codeUnsaved=inputUnsaved=false
 showSaveWarning()
 progress()

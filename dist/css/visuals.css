@@ -87,3 +87,63 @@
 /* Network-bit and host-bit identity uses a softer swatch and a high-contrast theme foreground. */
 .vl-bits .vl-network{background:color-mix(in srgb,var(--blue,#4263eb) 30%,var(--surface,#fff));color:var(--text,#22232b);border:1px solid var(--blue,#4263eb)}
 .vl-bits .vl-host{background:color-mix(in srgb,var(--yellow,#ffd84d) 45%,var(--surface,#fff));color:var(--text,#22232b);border:1px solid var(--yellow,#ffd84d)}
+/* Visual Lab pilot: preserve the app design, prioritize the experiment and reasoning. */
+.vl-page{container-type:inline-size;min-width:0}
+.vl-heading{align-items:center}
+.vl-heading .vl-kicker{margin:0}
+.vl-heading [data-vl-focus]{flex-shrink:0}
+.vl-search-label{display:flex;align-items:center;gap:.8rem;font-size:.85rem;font-weight:700;margin-bottom:.65rem}
+.vl-search-label input,.vl-prediction input{min-width:0;max-width:100%;padding:.6rem .75rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;min-height:44px}
+.vl-search-label input{flex:1;max-width:340px}
+.vl-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.vl-tab{min-height:58px;border-radius:9px;transition:none;padding:.55rem .65rem}
+.vl-tab:hover{transform:none}
+.vl-tab[aria-pressed=true]{border-color:var(--vl-accent);box-shadow:inset 0 0 0 1px var(--vl-accent);background:color-mix(in srgb,var(--vl-accent) 10%,var(--surface))}
+.vl-tab[hidden],.vl-catalog [hidden]{display:none}
+.vl-icon{background:color-mix(in srgb,var(--vl-accent) 20%,var(--surface));color:var(--text);border:1px solid var(--border);border-radius:8px}
+.vl-work-grid{grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:1rem}
+.vl-stage,.vl-panel{border-radius:12px}
+.vl-stage-header{padding:1rem 1.1rem}
+.vl-stage-header h2,.vl-stage-header h4{margin:.35rem 0;font-size:1.35rem}
+.vl-canvas{min-height:0;padding:.65rem;overflow:auto;border-radius:9px}
+.vl-canvas svg{min-width:0}
+.vl-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vl-form-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.vl-btn{min-height:44px;white-space:normal}
+.vl-form-actions .vl-primary{flex:1}
+.vl-draft-status{font-size:.85rem;border-left:3px solid var(--orange);padding:.4rem .6rem;background:var(--bg)}
+.vl-draft-status:empty{display:none}
+.vl-side{grid-template-columns:minmax(0,1fr);gap:.75rem}
+.vl-side .vl-panel:first-child{grid-row:auto}
+.vl-concept{border-top:1px solid var(--border)}
+.vl-concept h4,.vl-player h3{margin:1rem 0 .4rem;font-size:.98rem}
+.vl-concept h4:first-child{margin-top:0}
+.vl-pseudocode{font-size:.8rem;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:.75rem;border:1px solid var(--border);border-radius:8px;color:var(--text)}
+.vl-formula{font-weight:700;overflow-wrap:anywhere;padding:.65rem;background:var(--bg);border:1px solid var(--border);border-radius:6px}
+.vl-warning{border-left:3px solid var(--orange);padding:.5rem .75rem;background:var(--bg);margin-top:.75rem}
+.vl-warning p{margin-top:.2rem}
+.vl-source{font-size:.75rem!important;overflow-wrap:anywhere}
+.vl-state{margin:.65rem 0;padding:.6rem;border:1px solid var(--border);border-radius:8px}
+.vl-state summary,.vl-concept summary{cursor:pointer;font-weight:700;padding:.35rem 0}
+.vl-state dl{margin:.4rem 0 0}
+.vl-state dl div{display:grid;grid-template-columns:minmax(95px,1fr) minmax(0,1.4fr);gap:.5rem;padding:.4rem;border-top:1px solid var(--border);font-size:.85rem}
+.vl-state dt{font-weight:700}
+.vl-state dd{margin:0;overflow-wrap:anywhere}
+.vl-prediction{border:1px solid var(--border);border-radius:9px;padding:.75rem;margin-top:.75rem}
+.vl-prediction h3{margin:0 0 .4rem}
+.vl-prediction form{display:flex;align-items:end;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.vl-prediction label{display:grid;gap:.3rem;flex:1;min-width:100px;font-size:.85rem;font-weight:700}
+.vl-code-actions{display:flex;flex-wrap:wrap;gap:.5rem;padding:0 1rem 1rem}
+.vl-code-actions small{flex-basis:100%;color:var(--muted)}
+.vl-focus .vl-catalog{display:none}
+.vl-focus .vl-work-grid{grid-template-columns:minmax(0,1fr)}
+.vl-focus .vl-canvas svg{max-height:55vh}
+.vl-page button:focus-visible,.vl-page input:focus-visible,.vl-page select:focus-visible,.vl-page summary:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.vl-page [aria-invalid=true]{border:2px solid var(--red)}
+@container (max-width:900px){.vl-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.vl-work-grid{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:440px){.vl-heading{align-items:flex-start;flex-wrap:wrap;gap:.4rem}.vl-search-label{display:grid;gap:.35rem}.vl-search-label input{width:100%;max-width:none}.vl-tab{padding:.45rem;gap:.4rem;min-height:52px}.vl-tab small{font-size:.7rem}.vl-icon{width:25px;height:25px}.vl-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.vl-state dl div{grid-template-columns:1fr;gap:.1rem}.vl-prediction label{min-width:0;flex-basis:100%}}
+.vl-toolbar{padding:0 .95rem .3rem}
+.vl-toolbar .vl-progress-row{margin:.5rem 0}
+.vl-toolbar .vl-player-row{margin:0}
+.vl-stage .vl-player{border-top:0}
+@container (max-width:440px){.vl-toolbar{padding:0 .5rem .3rem}}
