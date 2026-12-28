@@ -56,10 +56,11 @@ finally:
 result=json.dumps(dict(output=out.getvalue(),error=err,frames=frames))
 result
 `;
-self.onmessage = async ({data:{code,input}}) => {
+self.onmessage = async ({data:{code,input,offlineOnly=false}}) => {
   try {
-    importScripts(base+'pyodide.js');
-    const py = await loadPyodide({indexURL:base});
+    const runtimeBase=offlineOnly?new URL('../__python_offline__/',self.location.href).href:base;
+    importScripts(runtimeBase+'pyodide.js');
+    const py = await loadPyodide({indexURL:runtimeBase});
     py.globals.set('user_code', String(code));
     py.globals.set('user_input', String(input ?? ''));
     self.postMessage(JSON.parse(py.runPython(tracer)));

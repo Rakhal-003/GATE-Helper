@@ -51,6 +51,10 @@ Use #dashboard, #studio, #syllabus, #library, #visuals, #practice, #mock, #mista
 - **Settings & backup** exports a version 2 JSON file. Optionally include code, input and full checks. Imports accept version 1 study backups. Restoring replaces study records on confirmation. Studio restore separately replaces matching entries and leaves unrelated drafts alone. Active mocks are excluded. Make a backup first. This is manual transfer in plain text. Treat the file as private.
 - The app includes 445 practice questions. Review flags identify items awaiting independent review.
 
+## Learning tools
+
+Open **Learning Tools** for the daily revision queue, topic-wise weak-area report, subject formula sheets with flashcards and optional Python offline download/verification. Practice and mock questions show advisory individual timing; practice also has the scientific calculator. Detailed Study Library lessons include locally saved Explain it back self-assessment. See [Learning tools](docs/LEARNING_TOOLS.md) for details and limitations.
+
 ## Development and testing
 
 Edit dist/data/lessons.js and dist/data/extra-lessons.js for lesson content. Update the cache version for releases. Run `npm test` with Node 24 and Python 3.10+. The Python tracer runs under CPython in these tests. The offline unit tests simulate the cache. Refresh coverage with `node scripts/coverage.mjs` and the question checklist with `node tests/questions.mjs --write`.

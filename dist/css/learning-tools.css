@@ -1,0 +1,44 @@
+/* Learning tools use the existing light/night design tokens. */
+.lt-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1rem}
+.lt-panel{display:grid;gap:1rem;min-width:0}
+.lt-panel h3{font-size:1rem}
+.lt-narrow{max-width:35rem}
+.lt-narrow select{width:100%}
+.lt-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:.8rem 0;overflow-wrap:anywhere}
+.lt-row>div:first-child{flex:1 1 13rem;min-width:0}
+.lt-row p{margin:.2rem 0}
+.lt-report{display:grid;gap:.3rem}
+.lt-formula-row{border-top:1px solid var(--border);padding:.75rem 0}
+.lt-formula{font-size:1.08rem;font-weight:700;overflow-wrap:anywhere;color:var(--text);padding:.55rem .7rem;background:var(--surface2);border-radius:8px}
+.lt-flash{padding:1rem;border:1px solid var(--border);border-radius:12px;display:grid;gap:.75rem;background:var(--surface2)}
+.lt-explain{margin:1rem 0;border:1px solid var(--border);border-radius:10px;padding:.8rem;background:var(--surface)}
+.lt-explain summary{font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.lt-explain p,.lt-explain label,.lt-explain button{margin-top:.7rem}
+.lt-check{display:flex;align-items:flex-start;gap:.55rem;font-weight:400;overflow-wrap:anywhere}
+.lt-check input{flex:none;margin-top:.3rem}
+.lt-timing{color:var(--muted);font-variant-numeric:tabular-nums;margin:.65rem 0}
+.lt-timing.over{color:var(--orange-ink);font-weight:700}
+@media(max-width:550px){.lt-row{align-items:flex-start}.lt-row>div:first-child{flex-basis:100%}}
+@media print{
+ body.lt-printing{--text:#111;--muted:#444;--surface:#fff;--surface2:#fff;--border:#bbb;background:#fff;color:#111}
+ body.lt-printing .main-content>.page-head,body.lt-printing .main-content>.lt-toolbar,body.lt-printing .lt-panel>:not(#lt-sheet){display:none!important}
+ body.lt-printing .lt-panel{display:block;border:0;box-shadow:none;break-inside:auto;padding:0}
+ body.lt-printing #lt-sheet{display:block}
+ body.lt-printing .lt-formula-row{break-inside:avoid;font-size:10pt}
+ body.lt-printing .lt-formula{color:#111;background:white;font-size:11pt;padding:0}
+ body.lt-printing #lt-sheet h3{font-size:10pt}
+ body.study-printing .lt-explain{display:none!important}
+}
+@media print{
+ body.lt-print-quick .lt-formula-row:not(.lt-quick-entry){display:none}
+ body.lt-print-quick .lt-formula-row{padding:.2rem 0}
+ body.lt-print-quick #lt-sheet h2{font-size:14pt;margin-bottom:.4rem}
+ body.lt-print-quick #lt-sheet h3{font-size:9pt}
+ body.lt-print-quick #lt-sheet p{font-size:9pt;line-height:1.2}
+}
+
+#main>.as-calculator{max-width:38rem;margin-top:1rem}
+@media print{
+ body.lt-print-quick #lt-sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5mm}
+ body.lt-print-quick #lt-sheet>h2{grid-column:1/-1}
+}
