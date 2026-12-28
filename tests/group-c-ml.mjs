@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {runPython, normalizeLF} from './platform.mjs';
 globalThis.window=globalThis;
 await import('../dist/data/da-machine-learning.js');
 const lessons=Object.fromEntries(daMachineLearningLessons.map(l=>[l.id.split('/').at(-1),l]));
@@ -34,6 +34,6 @@ test('ML calculations and predicted challenge values',()=>{
 });
 test('ML native Python exact output',()=>{
  let count=0;
- for(const l of daMachineLearningLessons)for(const c of l.chapters)if(c.code){const r=execFileSync('python',['-c',c.code.source],{encoding:'utf8',timeout:3000});assert.equal(r,c.code.output,l.id+': '+c.title);count++}
+ for(const l of daMachineLearningLessons)for(const c of l.chapters)if(c.code){const r=runPython(c.code.source,{encoding:'utf8',timeout:3000});assert.equal(normalizeLF(r),normalizeLF(c.code.output),l.id+': '+c.title);count++}
  assert.equal(count,4);
 });

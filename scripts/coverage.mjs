@@ -121,7 +121,7 @@ const check=process.argv.includes('--check')
 if(!check)mkdirSync(dir,{recursive:true})
 for(const [name,lines] of [['README.md',report],['ISSUES.md',tickets]]){
   const path=new URL(name,dir),body=lines.join('\n')+'\n'
-  if(check)assert(text(path.href)===body,'Stale '+name+'. Run node scripts/coverage.mjs')
+  if(check)assert(text(path.href).replace(/\r\n/g,'\n')===body,'Stale '+name+'. Run node scripts/coverage.mjs')
   else writeFileSync(path,body)
 }
 console.log(report[2],tickets.filter(line=>line.startsWith('## ')).length+' draft issues.')

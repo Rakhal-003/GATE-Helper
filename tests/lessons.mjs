@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import {execFileSync} from 'node:child_process'
+import {runPython} from './platform.mjs'
 global.window=globalThis
 global.fetch=async u=>new Response(fs.readFileSync(new URL(u)))
 global.self={}
@@ -27,7 +27,7 @@ for(const l of lessons){
     assert.equal(result.error,'',label)
     assert.equal(result.output.trim(),expected.trim(),label+' C')
     if(i===0)assert.ok(result.frames.length,label+' needs a trace')
-    const python=JSON.parse(execFileSync(process.env.PYTHON||'python',['-c',script],{
+    const python=JSON.parse(runPython(script,{
       input:JSON.stringify([l.Python,input]),encoding:'utf8',timeout:8000,maxBuffer:8388608
     }))
     assert.equal(python.error,'',label+' Python')

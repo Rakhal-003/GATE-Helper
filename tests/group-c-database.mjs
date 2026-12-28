@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {runPython, normalizeLF} from './platform.mjs';
 globalThis.window=globalThis;
 await import('../dist/data/da-database.js');
 const lessons=Object.fromEntries(daDatabaseLessons.map(l=>[l.id.split('/').at(-1),l]));
@@ -17,7 +17,7 @@ c=sqlite3.connect(':memory:')
 c.executescript('CREATE TABLE t(g TEXT,x INTEGER); INSERT INTO t VALUES ("A",2),("A",NULL),("A",4),("B",3),("B",3),("B",NULL);')
 print(json.dumps([c.execute("SELECT g,COUNT(*),COUNT(x),SUM(x) FROM t GROUP BY g HAVING AVG(x)>=3 ORDER BY g").fetchall(),c.execute("SELECT COUNT(DISTINCT x),COUNT(x),COUNT(*) FROM t").fetchone()]))
 `;
- verify('sql',...JSON.parse(execFileSync('python',['-c',query],{encoding:'utf8'})));
+ verify('sql',...JSON.parse(runPython(query,{encoding:'utf8'})));
  const cascade=orders.filter(o=>o[1]===1).map(o=>o[0]);
  verify('integrity-constraints',[orders.length-cascade.length,lines.filter(l=>!cascade.includes(l[0])).length], [1,2,3].filter(x=>x>=0&&x<=2).length);
  function closure(seed,fd){const s=new Set(seed);for(let i=0;i<fd.length;i++)for(const [lhs,rhs] of fd)if([...lhs].every(x=>s.has(x)))for(const x of rhs)s.add(x);return [...s].sort().join('')}
@@ -37,6 +37,6 @@ print(json.dumps([c.execute("SELECT g,COUNT(*),COUNT(x),SUM(x) FROM t GROUP BY g
 });
 test('database Python examples match output',()=>{
  let count=0;
- for(const l of daDatabaseLessons)for(const c of l.chapters)if(c.code){const r=execFileSync('python',['-c',c.code.source],{encoding:'utf8',timeout:3000});assert.equal(r,c.code.output,l.id+': '+c.title);count++}
+ for(const l of daDatabaseLessons)for(const c of l.chapters)if(c.code){const r=runPython(c.code.source,{encoding:'utf8',timeout:3000});assert.equal(normalizeLF(r),normalizeLF(c.code.output),l.id+': '+c.title);count++}
  assert.equal(count,3);
 });

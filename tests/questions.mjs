@@ -2,6 +2,7 @@
 import {strict as assert} from 'node:assert'
 import {readFileSync, writeFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
+import {normalizeLF} from './platform.mjs'
 const window={}
 for(const file of ['data/syllabus.js','data/questions.js','js/assessment.js'])
  runInNewContext(readFileSync(new URL('../dist/'+file,import.meta.url),'utf8'),{window})
@@ -42,5 +43,5 @@ for(const track of ['CS','DA'])for(let i=0;i<100;i++){
 const file=new URL('../docs/QUESTION_REVIEW.md',import.meta.url)
 const document=report.join('\n')+'\n'
 if(process.argv.includes('--write'))writeFileSync(file,document)
-assert.ok(readFileSync(file,'utf8')===document,'Refresh docs/QUESTION_REVIEW.md')
+assert.ok(normalizeLF(readFileSync(file,'utf8'))===document,'Refresh docs/QUESTION_REVIEW.md')
 console.log(bank.length+' questions, '+distinct(bank)+' templates, 200 mock papers without repeated numeric templates')

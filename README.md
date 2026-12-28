@@ -61,7 +61,7 @@ Practice Arena includes mixed-topic recognition, guess/skip decision practice an
 
 ## Development and testing
 
-Edit dist/data/lessons.js and dist/data/extra-lessons.js for lesson content. Update the cache version for releases. Run `npm test` with Node 24 and Python 3.10+. The Python tracer runs under CPython in these tests. The offline unit tests simulate the cache. Refresh coverage with `node scripts/coverage.mjs` and the question checklist with `node tests/questions.mjs --write`.
+Edit dist/data/lessons.js and dist/data/extra-lessons.js for lesson content. Update the cache version for releases. Run `npm test` with Node 24 and Python 3.10+. The Python tracer runs under CPython in these tests. Native Python subprocesses use UTF-8; raw output and the question-review ledger treat CRLF and LF as equivalent while preserving other whitespace and characters. Set the optional PYTHON environment variable to select a Python executable. The offline unit tests simulate the cache. Refresh coverage with `node scripts/coverage.mjs` and the question checklist with `node tests/questions.mjs --write`.
 
 For optional browser checks run the following in a disposable development copy. These tools are only for QA.
 

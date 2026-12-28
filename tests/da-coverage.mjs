@@ -2,7 +2,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {execFileSync} from 'node:child_process'
+import {runPython} from './platform.mjs'
 globalThis.window=globalThis
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8')
 const modules=['da-database','da-machine-learning','da-artificial-intelligence']
@@ -101,7 +101,7 @@ const script='import sys,json\nuser_code,user_input=json.load(sys.stdin)\n'+trac
 test('New DA Python examples match their expected output using the existing Python tracer',()=>{
  let count=0
  for(const l of newLessons)for(const c of l.chapters)if(c.code){
-  const result=JSON.parse(execFileSync(process.env.PYTHON||'python',['-c',script],{input:JSON.stringify([c.code.source,'']),encoding:'utf8',timeout:10000,maxBuffer:8388608}))
+  const result=JSON.parse(runPython(script,{input:JSON.stringify([c.code.source,'']),encoding:'utf8',timeout:10000,maxBuffer:8388608}))
   assert.equal(result.error,'',l.id+' / '+c.title)
   assert.equal(result.output,c.code.output,l.id+' / '+c.title)
   count++
@@ -132,6 +132,6 @@ CREATE TABLE A(ID); INSERT INTO A VALUES (1),(2),(3);
 CREATE TABLE B(ID); INSERT INTO B VALUES (2),(NULL);
 """)
 print(json.dumps([sorted(db.execute(q).fetchall()) for q in queries]))`
- const actual=JSON.parse(execFileSync(process.env.PYTHON||'python',['-c',sqlite],{input:JSON.stringify(SQL),encoding:'utf8',timeout:10000}))
+ const actual=JSON.parse(runPython(sqlite,{input:JSON.stringify(SQL),encoding:'utf8',timeout:10000}))
  assert.deepEqual(actual,[[['N',120]],[['C1',2],['C2',0],['C3',1]],[[1],[3]]])
 })

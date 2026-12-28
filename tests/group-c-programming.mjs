@@ -1,12 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {runPython, normalizeLF} from './platform.mjs';
 globalThis.window=globalThis;
 await import('../dist/data/programming-da.js');
 const ch=Object.fromEntries(daProgrammingLessons.map(l=>[l.id.split('/').at(-1),l.chapters]));
 const get=(id,n)=>ch[id].flatMap(c=>c.practice).find(([q])=>q.startsWith('Challenge '+n+':'))?.[1]?.split(' | ')[0];
 const verify=(id,values)=>values.forEach((v,i)=>assert.equal(get(id,i+1),JSON.stringify(v),id+' challenge '+(i+1)));
-function py(s){return JSON.parse(execFileSync('python',['-c','import json\n'+s],{encoding:'utf8'}))}
+function py(s){return JSON.parse(runPython('import json\n'+s,{encoding:'utf8'}))}
 test('14 concept-specific challenge pairs independently recompute',()=>{
  verify('programming-in-python',[py('a=[[1],[2]]; b=a[:]; b[0].append(3); b[1]=[4]; print(json.dumps([a,b]))'),py('print(json.dumps(sum(i*j for i in range(1,5) for j in range(i) if (i+j)%2==1)))')]);
  verify('stacks',[py('s=[];m=0\nfor c in "(([])[])":\n if c in "([": s.append(c);m=max(m,len(s))\n else:s.pop()\nprint(json.dumps([m,len(s)]))'),py('s=[]\nfor x in "5 3 - 4 2 + *".split():\n if x.isdigit(): s.append(int(x))\n else:\n  b=s.pop();a=s.pop();s.append(a-b if x=="-" else a+b if x=="+" else a*b)\nprint(json.dumps(s[0]))')]);
@@ -25,7 +25,7 @@ test('14 concept-specific challenge pairs independently recompute',()=>{
 });
 test('published 28 Python examples exactly match stated output',()=>{
  let count=0;
- for(const l of daProgrammingLessons)for(const c of l.chapters){const r=execFileSync('python',['-c',c.code.source],{encoding:'utf8',timeout:3000});assert.equal(r,c.code.output,l.id+': '+c.title);count++}
+ for(const l of daProgrammingLessons)for(const c of l.chapters){const r=runPython(c.code.source,{encoding:'utf8',timeout:3000});assert.equal(normalizeLF(r),normalizeLF(c.code.output),l.id+': '+c.title);count++}
  assert.equal(count,28);
 });
 test('control graph has actual labelled true and false paths and reference arrows',()=>{

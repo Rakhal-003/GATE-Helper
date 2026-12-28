@@ -2,7 +2,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {execFileSync} from 'node:child_process'
+import {runPython} from './platform.mjs'
 globalThis.window=globalThis
 globalThis.fetch=async u=>new Response(readFileSync(new URL(u)))
 globalThis.self={}
@@ -52,7 +52,7 @@ test('Every new worked program matches its stated output using the existing C wo
    await self.onmessage({data:{code:source,input:''}})
    assert.equal(result.error,'',label);assert.equal(result.output,output,label);cCount++
   }else{
-   const result=JSON.parse(execFileSync(process.env.PYTHON||'python',['-c',script],{input:JSON.stringify([source,'']),encoding:'utf8',timeout:10000,maxBuffer:8388608}))
+   const result=JSON.parse(runPython(script,{input:JSON.stringify([source,'']),encoding:'utf8',timeout:10000,maxBuffer:8388608}))
    assert.equal(result.error,'',label);assert.equal(result.output,output,label);pyCount++
   }
  }

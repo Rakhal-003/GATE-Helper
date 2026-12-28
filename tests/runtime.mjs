@@ -2,7 +2,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {execFileSync} from 'node:child_process'
+import {runPython, normalizeLF} from './platform.mjs'
 
 globalThis.fetch = async url => new Response(readFileSync(new URL(url)))
 globalThis.self = {}
@@ -21,7 +21,7 @@ const worker=readFileSync(new URL('../dist/js/python-worker.js',import.meta.url)
 const tracer=worker.match(/const tracer = String.raw`([\s\S]*?)`;/)[1]
 function py(code,input=''){
   const script='import sys,json\nuser_code,user_input=json.load(sys.stdin)\n'+tracer+'\nprint(result)'
-  return JSON.parse(execFileSync(process.env.PYTHON||'python',['-c',script],{
+  return JSON.parse(runPython(script,{
     input:JSON.stringify([code,input]),timeout:8000,maxBuffer:8388608
   }))
 }
@@ -206,3 +206,18 @@ for(const status of [0,7]){
     assert.equal(r.error.trim(),status?'Exit code '+status:'')
   })
 }
+
+test('Native Python test subprocess uses UTF-8 despite a legacy host encoding',()=>{
+  const text='హలో café'
+  const output=runPython('import sys; print(sys.stdin.read(), end="")',{
+    input:text,env:{PYTHONIOENCODING:'cp1252'},timeout:8000
+  })
+  assert.equal(output,text)
+})
+
+test('Platform line ending normalization preserves all non-CRLF content',()=>{
+  assert.equal(normalizeLF('a\r\nb\r\n'),'a\nb\n')
+  assert.equal(normalizeLF('a\n b\r'),'a\n b\r')
+  assert.notEqual(normalizeLF('a\r\nb '),'a\nb')
+  assert.notEqual(normalizeLF('a\r\nb'),'a\nb\n')
+})

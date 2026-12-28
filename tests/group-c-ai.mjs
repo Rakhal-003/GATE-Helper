@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {runPython, normalizeLF} from './platform.mjs';
 globalThis.window=globalThis;
 await import('../dist/data/da-artificial-intelligence.js');
 const lessons=Object.fromEntries(daArtificialIntelligenceLessons.map(l=>[l.id.split('/').at(-1),l]));
@@ -24,6 +24,6 @@ test('AI search, probability and inference questions independently calculated',(
 });
 test('AI Python examples match output',()=>{
  let count=0;
- for(const l of daArtificialIntelligenceLessons)for(const c of l.chapters)if(c.code){const r=execFileSync('python',['-c',c.code.source],{encoding:'utf8',timeout:3000});assert.equal(r,c.code.output,l.id+': '+c.title);count++}
+ for(const l of daArtificialIntelligenceLessons)for(const c of l.chapters)if(c.code){const r=runPython(c.code.source,{encoding:'utf8',timeout:3000});assert.equal(normalizeLF(r),normalizeLF(c.code.output),l.id+': '+c.title);count++}
  assert.equal(count,2);
 });
