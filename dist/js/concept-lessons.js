@@ -44,12 +44,16 @@
    height=225;
   }else if(d.kind==='plot'&&Array.isArray(d.points)&&d.points.length){
    const points=d.points.filter(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite));if(!points.length)return '';
-   const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),xmin=Math.min(0,...xs),xmax=Math.max(0,...xs),ymin=Math.min(0,...ys),ymax=Math.max(0,...ys);
+   const num=a=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite);
+   const marks=(Array.isArray(d.marks)?d.marks:[]).filter(m=>num(m.at)),guides=(Array.isArray(d.guides)?d.guides:[]).filter(g=>num(g.from)&&num(g.to));
+   const all=[...points,...marks.map(m=>m.at),...guides.flatMap(g=>[g.from,g.to])],xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),xmin=Math.min(0,...xs),xmax=Math.max(0,...xs),ymin=Math.min(0,...ys),ymax=Math.max(0,...ys);
    const x=v=>42+(v-xmin)/(xmax-xmin||1)*254,y=v=>166-(v-ymin)/(ymax-ymin||1)*137;
-   body=line(42,y(0),300,y(0))+line(x(0),26,x(0),166);
-   for(let i=0;i<=4;i++){const xv=xmin+(xmax-xmin)*i/4,yv=ymin+(ymax-ymin)*i/4;body+=line(x(xv),166,x(xv),170)+label(x(xv),181,round(xv),'font-size="10"')+line(38,y(yv),42,y(yv))+label(34,y(yv)+4,round(yv),'text-anchor="end" font-size="10"')}
-   body+='<polyline points="'+points.map(p=>safeNum(x(p[0]))+','+safeNum(y(p[1]))).join(' ')+'" fill="none" class="concept-curve"/>'+points.map(p=>'<circle cx="'+safeNum(x(p[0]))+'" cy="'+safeNum(y(p[1]))+'" r="3" class="concept-point"/>').join('');
-   body+=label(300,195,d.xLabel||'x','text-anchor="end"')+label(40,15,d.yLabel||'y');height=205;
+   body=line(42,y(0),300,y(0))+(d.yAxis===false?'':line(x(0),26,x(0),166));
+   for(let i=0;i<=4;i++){const xv=xmin+(xmax-xmin)*i/4,yv=ymin+(ymax-ymin)*i/4;body+=line(x(xv),166,x(xv),170)+label(x(xv),181,round(xv),'font-size="10"');if(d.yAxis!==false)body+=line(38,y(yv),42,y(yv))+label(34,y(yv)+4,round(yv),'text-anchor="end" font-size="10"')}
+   for(const g of guides)body+=line(x(g.from[0]),y(g.from[1]),x(g.to[0]),y(g.to[1]),g.solid?'concept-curve':'concept-guide');
+   if(d.connect!==false)body+='<polyline points="'+points.map(p=>safeNum(x(p[0]))+','+safeNum(y(p[1]))).join(' ')+'" fill="none" class="concept-curve"/>'+points.map(p=>'<circle cx="'+safeNum(x(p[0]))+'" cy="'+safeNum(y(p[1]))+'" r="3" class="concept-point"/>').join('');
+   for(const m of marks){const cx=x(m.at[0]),cy=y(m.at[1]);body+='<circle cx="'+safeNum(cx)+'" cy="'+safeNum(cy)+'" r="4.5" class="'+(m.hollow?'concept-shape':'concept-point')+'"/>'+(m.text?label(cx,cy+(m.below?15:-9),m.text,'class="concept-graph-label"'):'')}
+   body+=label(300,195,d.xLabel||'x','text-anchor="end"')+(d.yAxis===false?'':label(40,15,d.yLabel||'y'));height=205;
   }
   if(!body)return '';
   return '<div class="concept-illustration"><svg class="concept-figure generated-diagram" viewBox="'+(viewBox||'0 0 320 '+height)+'" role="img" aria-label="'+e(d.caption)+'" text-anchor="middle">'+body+'</svg><p class="muted">'+e(d.caption)+'</p></div>';

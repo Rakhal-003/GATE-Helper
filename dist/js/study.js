@@ -277,8 +277,16 @@
     let selected=all().find(s=>s.id===state.subject)||all().find(s=>matchesTrack(s,track))||all()[0];
     // Direct Atlas navigation should always open selected subject.
     if(selected&&!matchesTrack(selected,track))track="All";
-    container.innerHTML='<div class="study-module library-page"><div class="page-head"><div><p class="study-kicker">Revision Library</p><h1>Study with understanding</h1><p class="muted">Learn, revise, bookmark and measure your mastery, one concept at a time.</p></div></div><div class="library-layout"><aside class="library-subject-nav" aria-label="Subjects"><label class="study-label">Paper<select id="library-track">'+options([["All","All papers"],["CS","Computer Science"],["DA","Data Science & AI"],["Overlap","Shared concepts"],["GA","General Aptitude"]],track)+'</select></label><label class="study-label">Find a subject<input type="search" id="library-search" placeholder="Search subjects"></label><label class="study-label"><span><input type="checkbox" id="library-saved"> Bookmarked subjects</span></label><div id="library-subject-links"></div></aside><article class="library-document" id="library-document"></article></div></div>';
+    container.innerHTML='<div class="study-module library-page"><div class="page-head"><div><p class="study-kicker">Revision Library</p><h1>Study with understanding</h1><p class="muted">Learn, revise, bookmark and measure your mastery, one concept at a time.</p></div></div><div class="library-layout"><aside class="library-subject-nav" aria-label="Subjects"><label class="study-label">Paper<select id="library-track">'+options([["All","All papers"],["CS","Computer Science"],["DA","Data Science & AI"],["Overlap","Shared concepts"],["GA","General Aptitude"]],track)+'</select></label><label class="study-label">Find a subject<input type="search" id="library-search" placeholder="Search subjects"></label><label class="study-label"><span><input type="checkbox" id="library-saved"> Bookmarked subjects</span></label><div class="library-width-controls" role="group" aria-label="Subject panel width"><span>Panel width</span><button type="button" class="study-action" data-panel-resize="-40" aria-label="Narrow subject panel">−</button><button type="button" class="study-action" data-panel-resize="40" aria-label="Widen subject panel">+</button></div><div id="library-subject-links"></div></aside><article class="library-document" id="library-document"></article></div></div>';
     const doc=container.querySelector("#library-document");
+    const subjectNav=container.querySelector(".library-subject-nav");
+    // Native resize remains available to pointer users. These controls also
+    // allow keyboard and touch users to change width within the same bounds.
+    subjectNav.querySelectorAll('[data-panel-resize]').forEach(button=>button.addEventListener('click',()=>{
+      const maxWidth=Math.min(400,Math.floor(window.innerWidth*.4));
+      const current=subjectNav.getBoundingClientRect().width;
+      subjectNav.style.width=Math.max(200,Math.min(maxWidth,Math.round(current)+Number(button.dataset.panelResize)))+'px';
+    }));
     function listSubjects() {
       const available=all().filter(s=>matchesTrack(s,track)&&matchesQuery(s,query)&&(!bookmarksOnly||bookmarked("subject",s.id)));
       container.querySelector("#library-subject-links").innerHTML=available.length?available.map(s=>{
@@ -309,6 +317,8 @@
           if(match){items.forEach(l=>l.open=l===match);match.querySelector('summary').focus();match.scrollIntoView({block:'start'});}
         });
         window.bindProgrammingTopic?.(el);
+        addFocusToggle(el);
+        el.addEventListener('toggle',()=>{if(!el.open&&el.querySelector('[data-focus-topic][aria-pressed="true"]'))setFocus(null)});
         if(!el.querySelector('.course-reader')){
           for(const l of window.studioLinks?.(selected.id,t.title)||[]){
             const b=document.createElement('button');b.className='btn';b.textContent='Run '+l.title;b.onclick=()=>window.openLesson(l.id);el.append(b)
@@ -324,7 +334,38 @@
         el.querySelector("[data-topic-note]").addEventListener("input",e=>{state.notes["topic:"+k]=e.target.value;D().save()});
       });
     }
+    function setFocus(target){
+      const page=doc.closest('.library-page');
+      doc.querySelectorAll('.focus-hidden,.focus-heading-only').forEach(n=>n.classList.remove('focus-hidden','focus-heading-only'));
+      page.classList.toggle('library-focus',!!target);
+      // Keep the real page H1 available to every learner, including screen readers.
+      // In focus mode it identifies the active subject and topic without hiding context.
+      const head=page.querySelector('.page-head');
+      const title=target?.querySelector('.study-topic-name strong')?.textContent;
+      head.querySelector('h1').textContent=target&&title?selected.title+' — '+title:'Study with understanding';
+      head.querySelector('p.muted').classList.toggle('focus-hidden',!!target);
+      subjectNav.classList.toggle('focus-hidden',!!target);
+      doc.querySelectorAll('[data-focus-topic]').forEach(b=>{const on=!!target&&target.contains(b);b.textContent=on?'Exit focus':'Focus on this topic';b.setAttribute('aria-pressed',String(on))});
+      for(let n=target;n&&n!==doc;n=n.parentElement)for(const sibling of n.parentElement.children){
+        if(sibling===n)continue;
+        // Preserve the existing H2/H3 hierarchy for assistive technology, but
+        // remove all controls and unrelated text from the hidden context.
+        const heading=sibling.matches('.library-doc-header,.section-head')&&sibling.querySelector('h2,h3');
+        if(heading){
+          sibling.classList.add('focus-heading-only');
+          for(let h=heading;h!==sibling;h=h.parentElement)
+            for(const other of h.parentElement.children)if(other!==h)other.classList.add('focus-hidden');
+        }else sibling.classList.add('focus-hidden');
+      }
+    }
+    function addFocusToggle(el){
+      const b=document.createElement('button');
+      b.type='button';b.className='study-action library-focus-toggle';b.dataset.focusTopic='';b.textContent='Focus on this topic';b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';setFocus(on?el:null);if(on)el.open=true;el.scrollIntoView({block:'start'});});
+      el.querySelector('.study-topic-body').prepend(b);
+    }
     function renderDocument(){
+      setFocus(null);
       if(!selected){doc.innerHTML='<p class="study-empty">No subject available. Check your filters.</p>';return;}
       const notes=arr(selected.notes),traps=arr(selected.traps),source=arr(selected.sources),subKey=selected.id;
       const hasDetailed=arr(selected.topics).some(t=>window.programmingTopicLessons?.(subKey,t.id)?.length||(window.deepLessons||[]).some(l=>l.id.startsWith(subKey+'/'+t.id+'/')));

@@ -4,24 +4,24 @@ The current milestone is 12 distinct prompt templates in every subject. The long
 
 | Subject | v4 templates | Now | Variants | Items | To reach 40 |
 |---|---:|---:|---:|---:|---:|
-| cs-math | 7 | 13 | 12 | 25 | 27 |
+| cs-math | 19 | 25 | 12 | 37 | 15 |
 | cs-dl | 6 | 12 | 13 | 25 | 28 |
-| cs-coa | 6 | 12 | 12 | 24 | 28 |
+| cs-coa | 8 | 14 | 12 | 26 | 26 |
 | cs-ds | 6 | 12 | 13 | 25 | 28 |
-| cs-alg | 6 | 12 | 12 | 24 | 28 |
-| cs-toc | 7 | 13 | 12 | 25 | 27 |
-| cs-compiler | 7 | 13 | 12 | 25 | 27 |
-| cs-os | 6 | 12 | 12 | 24 | 28 |
-| cs-db | 6 | 12 | 12 | 24 | 28 |
-| cs-cn | 6 | 12 | 12 | 24 | 28 |
-| da-prob | 6 | 12 | 12 | 24 | 28 |
+| cs-alg | 8 | 14 | 12 | 26 | 26 |
+| cs-toc | 9 | 15 | 12 | 27 | 25 |
+| cs-compiler | 9 | 15 | 12 | 27 | 25 |
+| cs-os | 8 | 14 | 12 | 26 | 26 |
+| cs-db | 8 | 14 | 12 | 26 | 26 |
+| cs-cn | 8 | 14 | 12 | 26 | 26 |
+| da-prob | 12 | 18 | 12 | 30 | 22 |
 | da-la | 9 | 15 | 9 | 24 | 25 |
 | da-opt | 6 | 12 | 12 | 24 | 28 |
-| da-ds | 6 | 12 | 12 | 24 | 28 |
-| da-db | 6 | 12 | 12 | 24 | 28 |
-| da-ml | 8 | 14 | 11 | 25 | 26 |
+| da-ds | 12 | 18 | 12 | 30 | 22 |
+| da-db | 10 | 16 | 12 | 28 | 24 |
+| da-ml | 18 | 24 | 11 | 35 | 16 |
 | da-ai | 7 | 13 | 12 | 25 | 27 |
-| ga | 7 | 13 | 17 | 30 | 27 |
+| ga | 9 | 15 | 17 | 32 | 25 |
 
 ## Independent review
 
@@ -474,3 +474,57 @@ Solve without consulting the stored answer. Compare the result and any tolerance
 | ga-concept-04 | ☐ | ☐ | ☐ | Pending |
 | ga-concept-05 | ☐ | ☐ | ☐ | Pending |
 | ga-concept-06 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-01 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-02 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-03 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-04 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-05 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-06 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-07 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-08 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-09 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-10 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-11 | ☐ | ☐ | ☐ | Pending |
+| cs-math-gap-12 | ☐ | ☐ | ☐ | Pending |
+| cs-coa-gap-01 | ☐ | ☐ | ☐ | Pending |
+| cs-coa-gap-02 | ☐ | ☐ | ☐ | Pending |
+| cs-alg-gap-01 | ☐ | ☐ | ☐ | Pending |
+| cs-alg-gap-02 | ☐ | ☐ | ☐ | Pending |
+| cs-toc-gap-01 | ☐ | ☐ | ☐ | Pending |
+| cs-toc-gap-02 | ☐ | ☐ | ☐ | Pending |
+| cs-compiler-gap-01 | ☐ | ☐ | ☐ | Pending |
+| cs-compiler-gap-02 | ☐ | ☐ | ☐ | Pending |
+| cs-os-gap-01 | ☐ | ☐ | ☐ | Pending |
+| cs-os-gap-02 | ☐ | ☐ | ☐ | Pending |
+| cs-db-gap-01 | ☐ | ☐ | ☐ | Pending |
+| cs-db-gap-02 | ☐ | ☐ | ☐ | Pending |
+| cs-cn-gap-01 | ☐ | ☐ | ☐ | Pending |
+| cs-cn-gap-02 | ☐ | ☐ | ☐ | Pending |
+| da-prob-gap-01 | ☐ | ☐ | ☐ | Pending |
+| da-prob-gap-02 | ☐ | ☐ | ☐ | Pending |
+| da-prob-gap-03 | ☐ | ☐ | ☐ | Pending |
+| da-prob-gap-04 | ☐ | ☐ | ☐ | Pending |
+| da-prob-gap-05 | ☐ | ☐ | ☐ | Pending |
+| da-prob-gap-06 | ☐ | ☐ | ☐ | Pending |
+| da-ds-gap-01 | ☐ | ☐ | ☐ | Pending |
+| da-ds-gap-02 | ☐ | ☐ | ☐ | Pending |
+| da-ds-gap-03 | ☐ | ☐ | ☐ | Pending |
+| da-ds-gap-04 | ☐ | ☐ | ☐ | Pending |
+| da-ds-gap-05 | ☐ | ☐ | ☐ | Pending |
+| da-ds-gap-06 | ☐ | ☐ | ☐ | Pending |
+| da-db-gap-01 | ☐ | ☐ | ☐ | Pending |
+| da-db-gap-02 | ☐ | ☐ | ☐ | Pending |
+| da-db-gap-03 | ☐ | ☐ | ☐ | Pending |
+| da-db-gap-04 | ☐ | ☐ | ☐ | Pending |
+| da-ml-gap-01 | ☐ | ☐ | ☐ | Pending |
+| da-ml-gap-02 | ☐ | ☐ | ☐ | Pending |
+| da-ml-gap-03 | ☐ | ☐ | ☐ | Pending |
+| da-ml-gap-04 | ☐ | ☐ | ☐ | Pending |
+| da-ml-gap-05 | ☐ | ☐ | ☐ | Pending |
+| da-ml-gap-06 | ☐ | ☐ | ☐ | Pending |
+| da-ml-gap-07 | ☐ | ☐ | ☐ | Pending |
+| da-ml-gap-08 | ☐ | ☐ | ☐ | Pending |
+| da-ml-gap-09 | ☐ | ☐ | ☐ | Pending |
+| da-ml-gap-10 | ☐ | ☐ | ☐ | Pending |
+| ga-gap-01 | ☐ | ☐ | ☐ | Pending |
+| ga-gap-02 | ☐ | ☐ | ☐ | Pending |

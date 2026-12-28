@@ -1,10 +1,10 @@
 # GD-106 · Study coverage
 
-Across 18 subjects, 152 of 152 topic rows have notes, 51 have a linked diagram node, 11 have a Visual Lab activity and 125 have practice items. **27 rows have no practice questions.**
+Across 18 subjects, 152 of 152 topic rows have notes, 51 have a linked diagram node, 11 have a Visual Lab activity and 152 have practice items. **0 rows have no practice questions.**
 
 Open Study Library (#library) for the named subject and its diagram. Diagram cells identify a related node in the subject overview, not a dedicated illustration. A lab covers at least one concept in its row. For example, Graph traversal covers BFS and DFS only. A dash means no mapped resource of that kind. Practice counts include variants and do not establish quality or exam frequency.
 
-The generator matches each note by title and nonempty body, and all 445 questions by subject and topic ID. Shared topics have separate CS and DA entries. Diagram and simulator links are curated in [the generator](../../scripts/coverage.mjs). See [local issue drafts](ISSUES.md) for missing resources. No per-topic marks were supplied.
+The generator matches each note by title and nonempty body, and all 499 questions by subject and topic ID. Shared topics have separate CS and DA entries. Diagram and simulator links are curated in [the generator](../../scripts/coverage.mjs). See [local issue drafts](ISSUES.md) for missing resources. No per-topic marks were supplied.
 
 From the project root, run `node scripts/coverage.mjs` to regenerate both documents or `node scripts/coverage.mjs --check` to detect drift.
 
@@ -16,19 +16,19 @@ Subject diagram — Mathematics foundations
 | --- | --- | --- | --- | ---: | --- |
 | Propositional & predicate logic | Yes | Discrete logic | — | 1 | [Open](ISSUES.md#cs-math-logic) |
 | Sets, relations & functions | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-sets) |
-| Partial orders & lattices | Yes | — | — | 0 | [Open](ISSUES.md#cs-math-orders) |
+| Partial orders & lattices | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-orders) |
 | Monoids & groups | Yes | — | — | 1 | [Open](ISSUES.md#cs-math-groups) |
 | Connectivity, matching & colouring | Yes | Graphs/counting | — | 2 | [Open](ISSUES.md#cs-math-graph-theory) |
 | Combinatorial counting | Yes | Graphs/counting | — | 8 | [Open](ISSUES.md#cs-math-combinatorics) |
 | Recurrences & generating functions | Yes | — | — | 1 | [Open](ISSUES.md#cs-math-recurrences) |
 | Matrices, determinants & linear systems | Yes | — | — | 7 | [Open](ISSUES.md#cs-math-matrices) |
 | Eigenvalues, eigenvectors & LU decomposition | Yes | — | — | 1 | [Open](ISSUES.md#cs-math-eigen) |
-| Limits, continuity & differentiation | Yes | — | — | 0 | [Open](ISSUES.md#cs-math-limits) |
-| Maxima & minima | Yes | — | — | 0 | [Open](ISSUES.md#cs-math-extrema) |
-| Mean value theorem & integration | Yes | — | — | 0 | [Open](ISSUES.md#cs-math-mvt) |
+| Limits, continuity & differentiation | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-limits) |
+| Maxima & minima | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-extrema) |
+| Mean value theorem & integration | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-mvt) |
 | Conditional probability & Bayes theorem | Yes | Probability | Bayes theorem | 2 | — |
-| Random variables & core distributions | Yes | — | — | 0 | [Open](ISSUES.md#cs-math-rv) |
-| Mean, median, mode & standard deviation | Yes | — | — | 0 | [Open](ISSUES.md#cs-math-stats) |
+| Random variables & core distributions | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-rv) |
+| Mean, median, mode & standard deviation | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-stats) |
 
 ## Digital Logic (cs-dl)
 
@@ -50,7 +50,7 @@ Subject diagram — Five stage datapath
 | --- | --- | --- | --- | ---: | --- |
 | Instruction sets & addressing | Yes | — | — | 2 | [Open](ISSUES.md#cs-coa-isa) |
 | ALU design | Yes | — | — | 1 | [Open](ISSUES.md#cs-coa-alu) |
-| Hardwired & microprogrammed control | Yes | — | — | 0 | [Open](ISSUES.md#cs-coa-control) |
+| Hardwired & microprogrammed control | Yes | — | — | 2 | [Open](ISSUES.md#cs-coa-control) |
 | Memory interfacing, hierarchy & performance | Yes | — | — | 1 | [Open](ISSUES.md#cs-coa-memory) |
 | Cache memory mapping | Yes | — | — | 11 | [Open](ISSUES.md#cs-coa-cache) |
 | Interrupts & DMA | Yes | — | — | 1 | [Open](ISSUES.md#cs-coa-io) |
@@ -81,7 +81,7 @@ Subject diagram — Algorithm choice
 | Linear & binary search | Yes | — | — | 1 | [Open](ISSUES.md#cs-alg-search) |
 | Elementary sorting | Yes | — | Sorting | 8 | [Open](ISSUES.md#cs-alg-sort) |
 | Hash tables | Yes | — | — | 1 | [Open](ISSUES.md#cs-alg-hash) |
-| Divide-and-conquer sorting | Yes | — | — | 0 | [Open](ISSUES.md#cs-alg-dc) |
+| Divide-and-conquer sorting | Yes | — | — | 2 | [Open](ISSUES.md#cs-alg-dc) |
 | Worst-case asymptotic time & space | Yes | Complexity target | — | 9 | [Open](ISSUES.md#cs-alg-complexity) |
 | Greedy design | Yes | — | — | 1 | [Open](ISSUES.md#cs-alg-greedy) |
 | Dynamic programming | Yes | — | — | 2 | [Open](ISSUES.md#cs-alg-dp) |
@@ -97,7 +97,7 @@ Subject diagram — Machine hierarchy
 | Regular expressions & finite automata | Yes | Regex | — | 10 | [Open](ISSUES.md#cs-toc-regex) |
 | Regular languages | Yes | — | — | 10 | [Open](ISSUES.md#cs-toc-regular) |
 | Context-free grammars & pushdown automata | Yes | Pushdown automata | — | 3 | [Open](ISSUES.md#cs-toc-cfg) |
-| Regular/CFL pumping lemmas | Yes | — | — | 0 | [Open](ISSUES.md#cs-toc-pumping) |
+| Regular/CFL pumping lemmas | Yes | — | — | 2 | [Open](ISSUES.md#cs-toc-pumping) |
 | Context-free language properties | Yes | — | — | 1 | [Open](ISSUES.md#cs-toc-cfl) |
 | Turing machines & undecidability | Yes | Turing machine | — | 1 | [Open](ISSUES.md#cs-toc-tm) |
 
@@ -109,7 +109,7 @@ Subject diagram — Compiler flow
 | --- | --- | --- | --- | ---: | --- |
 | Lexical analysis | Yes | Lexical tokens | — | 2 | [Open](ISSUES.md#cs-compiler-lex) |
 | Parsing | Yes | Parse tree | — | 11 | [Open](ISSUES.md#cs-compiler-parse) |
-| Syntax-directed translation | Yes | Semantic attributes | — | 0 | [Open](ISSUES.md#cs-compiler-sdt) |
+| Syntax-directed translation | Yes | Semantic attributes | — | 2 | [Open](ISSUES.md#cs-compiler-sdt) |
 | Runtime environments | Yes | — | — | 1 | [Open](ISSUES.md#cs-compiler-runtime) |
 | Intermediate code generation | Yes | IR | — | 8 | [Open](ISSUES.md#cs-compiler-icg) |
 | Local optimization | Yes | Optimized IR | — | 2 | [Open](ISSUES.md#cs-compiler-localopt) |
@@ -121,7 +121,7 @@ Subject diagram — Virtual translation
 
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
-| System calls | Yes | — | — | 0 | [Open](ISSUES.md#cs-os-syscall) |
+| System calls | Yes | — | — | 2 | [Open](ISSUES.md#cs-os-syscall) |
 | Processes, threads & IPC | Yes | — | — | 2 | [Open](ISSUES.md#cs-os-process) |
 | Concurrency & synchronization | Yes | — | — | 1 | [Open](ISSUES.md#cs-os-sync) |
 | Deadlock | Yes | — | — | 1 | [Open](ISSUES.md#cs-os-deadlock) |
@@ -136,7 +136,7 @@ Subject diagram — Relational query path
 
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
-| Entity–relationship modelling | Yes | ER model | — | 0 | [Open](ISSUES.md#cs-db-er) |
+| Entity–relationship modelling | Yes | ER model | — | 2 | [Open](ISSUES.md#cs-db-er) |
 | Relational algebra & tuple calculus | Yes | Relations | — | 10 | [Open](ISSUES.md#cs-db-rel) |
 | SQL & integrity constraints | Yes | SQL query | — | 2 | [Open](ISSUES.md#cs-db-sql) |
 | Normal forms | Yes | — | — | 2 | [Open](ISSUES.md#cs-db-normal) |
@@ -153,7 +153,7 @@ Subject diagram — Protocol stack
 | Layering principles | Yes | Physical medium | — | 1 | [Open](ISSUES.md#cs-cn-layering) |
 | Circuit, packet & virtual-circuit switching; performance | Yes | — | — | 9 | [Open](ISSUES.md#cs-cn-switching) |
 | Error detection | Yes | — | — | 2 | [Open](ISSUES.md#cs-cn-errors) |
-| Media Access Control & Ethernet | Yes | Link: Ethernet | — | 0 | [Open](ISSUES.md#cs-cn-mac) |
+| Media Access Control & Ethernet | Yes | Link: Ethernet | — | 2 | [Open](ISSUES.md#cs-cn-mac) |
 | Distance vector & link state | Yes | — | — | 2 | [Open](ISSUES.md#cs-cn-routing) |
 | IPv4 fragmentation, CIDR & NAT | Yes | Network: IPv4 | IPv4 subnetting | 7 | — |
 | TCP flow/congestion control & socket API | Yes | Transport: TCP | — | 2 | [Open](ISSUES.md#cs-cn-tcp) |
@@ -168,13 +168,13 @@ Subject diagram — Inference chain
 | Counting, axioms, sample spaces & events | Yes | — | — | 1 | [Open](ISSUES.md#da-prob-count) |
 | Conditional probability & Bayes theorem | Yes | — | Bayes theorem | 2 | [Open](ISSUES.md#da-prob-prob) |
 | Joint, marginal & conditional distributions | Yes | — | — | 1 | [Open](ISSUES.md#da-prob-joint) |
-| Conditional expectation & variance | Yes | — | — | 0 | [Open](ISSUES.md#da-prob-condmom) |
+| Conditional expectation & variance | Yes | — | — | 2 | [Open](ISSUES.md#da-prob-condmom) |
 | Mean, median, mode & standard deviation | Yes | — | — | 8 | [Open](ISSUES.md#da-prob-stats) |
 | Random variables & core distributions | Yes | — | — | 10 | [Open](ISSUES.md#da-prob-rv) |
 | PMF, PDF & CDF | Yes | — | — | 1 | [Open](ISSUES.md#da-prob-pmf-pdf) |
-| Bernoulli, t, chi-square distributions | Yes | — | — | 0 | [Open](ISSUES.md#da-prob-extra-dist) |
+| Bernoulli, t, chi-square distributions | Yes | — | — | 2 | [Open](ISSUES.md#da-prob-extra-dist) |
 | Central limit theorem & confidence intervals | Yes | Confidence interval/test | — | 1 | [Open](ISSUES.md#da-prob-clt) |
-| z, t & chi-square hypothesis tests | Yes | Confidence interval/test | — | 0 | [Open](ISSUES.md#da-prob-tests) |
+| z, t & chi-square hypothesis tests | Yes | Confidence interval/test | — | 2 | [Open](ISSUES.md#da-prob-tests) |
 
 ## Linear Algebra (da-la)
 
@@ -211,13 +211,13 @@ Subject diagram — Algorithm toolkit
 | --- | --- | --- | --- | ---: | --- |
 | Python programming | Yes | Python | — | 11 | [Open](ISSUES.md#da-ds-python) |
 | Stacks & queues | Yes | — | — | 1 | [Open](ISSUES.md#da-ds-stacks) |
-| Linked lists | Yes | — | — | 0 | [Open](ISSUES.md#da-ds-linked) |
+| Linked lists | Yes | — | — | 2 | [Open](ISSUES.md#da-ds-linked) |
 | Tree fundamentals | Yes | — | — | 1 | [Open](ISSUES.md#da-ds-trees) |
 | Hash tables | Yes | — | — | 2 | [Open](ISSUES.md#da-ds-hash) |
 | Linear & binary search | Yes | Search | — | 7 | [Open](ISSUES.md#da-ds-search) |
 | Elementary sorting | Yes | Sort | Sorting | 1 | — |
-| Divide-and-conquer sorting | Yes | Sort | — | 0 | [Open](ISSUES.md#da-ds-dc) |
-| Introduction to graph theory | Yes | — | — | 0 | [Open](ISSUES.md#da-ds-graph-basic) |
+| Divide-and-conquer sorting | Yes | Sort | — | 2 | [Open](ISSUES.md#da-ds-dc) |
+| Introduction to graph theory | Yes | — | — | 2 | [Open](ISSUES.md#da-ds-graph-basic) |
 | Graph traversal & shortest paths | Yes | Graph traversal | Graph traversal | 1 | — |
 
 ## Database Management & Warehousing (da-db)
@@ -226,11 +226,11 @@ Subject diagram — Warehouse flow
 
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
-| Entity–relationship modelling | Yes | — | — | 0 | [Open](ISSUES.md#da-db-er) |
+| Entity–relationship modelling | Yes | — | — | 2 | [Open](ISSUES.md#da-db-er) |
 | Relational algebra & tuple calculus | Yes | — | — | 1 | [Open](ISSUES.md#da-db-rel) |
 | SQL & integrity constraints | Yes | — | — | 2 | [Open](ISSUES.md#da-db-sql) |
 | Normal forms | Yes | — | — | 2 | [Open](ISSUES.md#da-db-normal) |
-| File organization & indexing | Yes | — | — | 0 | [Open](ISSUES.md#da-db-storage) |
+| File organization & indexing | Yes | — | — | 2 | [Open](ISSUES.md#da-db-storage) |
 | Data types & data transformation | Yes | — | — | 10 | [Open](ISSUES.md#da-db-types) |
 | Warehouse schemas & multidimensional modelling | Yes | Fact table | — | 8 | [Open](ISSUES.md#da-db-warehouse) |
 | Concept hierarchies, measures & computations | Yes | OLAP rollup | — | 1 | [Open](ISSUES.md#da-db-hierarchies) |
@@ -244,15 +244,15 @@ Subject diagram — ML workflow
 | Regression & classification | Yes | — | — | 1 | [Open](ISSUES.md#da-ml-supervised) |
 | Simple, multiple linear & ridge regression | Yes | — | Gradient descent | 9 | [Open](ISSUES.md#da-ml-linear) |
 | Logistic regression | Yes | — | — | 1 | [Open](ISSUES.md#da-ml-logistic) |
-| k-nearest neighbors | Yes | — | — | 0 | [Open](ISSUES.md#da-ml-knn) |
-| Naive Bayes classifier | Yes | — | — | 0 | [Open](ISSUES.md#da-ml-bayes) |
-| Linear discriminant analysis | Yes | — | — | 0 | [Open](ISSUES.md#da-ml-lda) |
-| Support vector machine | Yes | — | — | 0 | [Open](ISSUES.md#da-ml-svm) |
+| k-nearest neighbors | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-knn) |
+| Naive Bayes classifier | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-bayes) |
+| Linear discriminant analysis | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-lda) |
+| Support vector machine | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-svm) |
 | Decision trees | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-trees) |
 | Bias–variance & cross-validation | Yes | Validate | — | 8 | [Open](ISSUES.md#da-ml-validation) |
 | Multilayer perceptron & feed-forward neural network | Yes | — | — | 1 | [Open](ISSUES.md#da-ml-nets) |
 | k-means & k-medoids | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-kmeans) |
-| Hierarchical clustering | Yes | — | — | 0 | [Open](ISSUES.md#da-ml-hierarchical) |
+| Hierarchical clustering | Yes | — | — | 2 | [Open](ISSUES.md#da-ml-hierarchical) |
 | Dimensionality reduction & PCA | Yes | — | — | 1 | [Open](ISSUES.md#da-ml-pca) |
 
 ## Artificial Intelligence (da-ai)
@@ -277,7 +277,7 @@ Subject diagram — Aptitude practice
 | --- | --- | --- | --- | ---: | --- |
 | Grammar: tense, articles & parts of speech | Yes | — | — | 1 | [Open](ISSUES.md#ga-grammar) |
 | Vocabulary, idioms & phrases | Yes | — | — | 1 | [Open](ISSUES.md#ga-vocabulary) |
-| Reading comprehension & narrative sequencing | Yes | — | — | 0 | [Open](ISSUES.md#ga-reading) |
+| Reading comprehension & narrative sequencing | Yes | — | — | 2 | [Open](ISSUES.md#ga-reading) |
 | Data interpretation: charts, plots, maps & tables | Yes | — | — | 1 | [Open](ISSUES.md#ga-interpret) |
 | Ratios, percentages, exponents, logarithms & series | Yes | — | — | 15 | [Open](ISSUES.md#ga-numbers) |
 | Permutations & combinations | Yes | — | — | 1 | [Open](ISSUES.md#ga-counting) |
