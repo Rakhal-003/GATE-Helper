@@ -1,0 +1,67 @@
+"""Visual workspace browser checks, after starting the project on port 8181."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+URL='http://127.0.0.1:8181/'
+AXE=Path(os.environ.get('GATE_AXE_PATH','node_modules/axe-core/axe.min.js'))
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=os.environ.get('GATE_CHROME_EXECUTABLE') or None)
+    context=browser.new_context(viewport={'width':1440,'height':1000})
+    page=context.new_page()
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(URL+'#visuals')
+    page.wait_for_function('!!navigator.serviceWorker.controller')
+    context.set_offline(True)
+    page.reload()
+    expect(page.locator('[data-vl-count]')).to_contain_text('experiments')
+    page.locator('[data-sim=graph]').click()
+    page.locator('[data-vl=next]').click()
+    before=page.locator('#vl-counter').inner_text()
+    page.locator('[data-vl-catalog-toggle]').click()
+    expect(page.locator('.vl-catalog')).to_be_hidden()
+    expect(page.locator('#vl-counter')).to_have_text(before)
+    page.locator('[data-vl-catalog-toggle]').click()
+    expect(page.locator('.vl-catalog')).to_be_visible()
+    expect(page.locator('[data-sim=graph]')).to_have_attribute('aria-pressed','true')
+    page.locator('[data-vl-kind=topics]').click()
+    expect(page.locator('.vl-list-scroll')).to_be_hidden()
+    expect(page.locator('.vl-topic-scroll')).to_be_visible()
+    assert page.locator('[data-vl-topic]').count()==page.evaluate('SYLLABUS.flatMap(s=>s.topics).length')
+    page.locator('[data-vl-filter]').select_option('GA')
+    expect(page.locator('[data-vl-count]')).to_have_text('10 topics')
+    page.locator('[data-vl-search]').fill('geometry')
+    expect(page.locator('[data-vl-count]')).to_have_text('1 topic')
+    page.locator('[data-vl-subject=ga][data-vl-topic=geometry]').click()
+    page.wait_for_function("GD.page==='library' && GD.state.subject==='ga'")
+    expect(page.locator('[data-topic=geometry]')).to_have_attribute('open','')
+    print('PASS all syllabus rows, paper/search filtering and exact GA route offline')
+    page.goto(URL+'#visuals')
+    page.locator('[data-sim=ga-bars]').click()
+    expect(page.locator('[data-vl-context]')).to_be_visible()
+    page.locator('[data-vl=next]').click()
+    step=page.locator('#vl-counter').inner_text()
+    page.locator('[data-vl-context]').select_option(label='General Aptitude · Elementary statistics & probability')
+    expect(page.locator('#vl-teaching')).to_contain_text('Arithmetic mean')
+    expect(page.locator('#vl-counter')).to_have_text(step)
+    page.get_by_role('button',name='Study this GA topic').click()
+    page.wait_for_function("GD.page==='library' && GD.state.subject==='ga'")
+    expect(page.locator('[data-topic=statistics]')).to_have_attribute('open','')
+    page.goto(URL+'#visuals')
+    page.locator('[data-sim=graph]').click()
+    page.locator('[data-vl-jump=teaching]').click()
+    expect(page.locator('#vl-teaching h3')).to_be_focused()
+    page.add_script_tag(path=str(AXE))
+    for theme in ['light','dark']:
+        page.evaluate('(theme)=>document.documentElement.dataset.theme=theme',theme)
+        for width in [320,390,768,1440]:
+            page.set_viewport_size({'width':width,'height':900})
+            for kind in ['topics','labs']:
+                page.locator('[data-vl-kind='+kind+']').click()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(theme,width,kind)
+                bad=page.evaluate("""async()=> (await axe.run(document,{resultTypes:['violations']})).violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
+                assert not bad,(theme,width,kind,bad)
+    print('PASS new catalogue and workspace in both themes at four emulated widths')
+    assert not errors,errors
+    browser.close()

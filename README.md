@@ -57,7 +57,7 @@ Open **Learning Tools** for the daily revision queue, topic-wise weak-area repor
 
 ## Visual Lab
 
-The Visual Lab includes 25 local experiments and 34 draft teaching records, mapped to 30 of 152 paper-specific syllabus topic rows. Search or filter by paper and subject; use step controls, predictions, worked examples, formulas and exact Study Library links. Existing Studio examples are linked where they match. Gradient descent and matrix transformations offer optional software-projected 3D without a graphics library. See [expansion scope and limitations](docs/VISUAL_LAB_EXPANSION.md), [historical pilot](docs/VISUAL_LAB_PILOT.md) and [coverage tracker](docs/VISUAL_LAB_TRACKER.csv).
+The Visual Lab has 71 local experiments and 91 draft teaching records, mapped to 87 of 152 paper-specific syllabus topic rows. A searchable catalogue also opens every syllabus topic directly in the Study Library. Step controls, predictions, worked examples, formulas, and optional 3D views help explain the models; real C/Python execution remains in Studio. See [the full-coverage checkpoint](docs/VISUAL_LAB_COMPLETION.md), [topic tracker](docs/VISUAL_LAB_TRACKER.csv), and [subtopic tracker](docs/VISUAL_LAB_SUBTOPIC_TRACKER.csv). The remaining 65 topic rows have no mapped interactive lab; entire subtopic and independent educator review are pending.
 
 ## Exam learning phases
 

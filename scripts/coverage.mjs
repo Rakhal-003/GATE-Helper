@@ -35,7 +35,7 @@ const diagramNodes = {
   'da-ai':{independence:'Wet grass'}
 }
 // Use the runtime catalogue, whose exact paper/subject/topic mappings are regression tested.
-for(const name of ['visual-pilot','visual-legacy-content','visual-cs','visual-da','visual-extra','visual-surface','visuals']){
+for(const name of ['visual-pilot','visual-legacy-content','visual-cs','visual-da','visual-extra','visual-surface','visual-cs-foundations','visual-cs-algorithms','visual-da-foundations','visual-ga','visual-cs-hardware','visual-da-intelligence','visual-cs-systems','visuals']){
   runInNewContext(text('dist/js/'+name+'.js'),{window})
 }
 const {records,simulations}=window.GD_VISUAL

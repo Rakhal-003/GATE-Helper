@@ -4,6 +4,10 @@
 
 Use a static illustration for structure, a table for precise values and a stepper when the sequence matters. Use animation only when timing adds information. A subject overview diagram cannot replace a worked trace.
 
+## Live catalogue checkpoint
+
+See [VISUAL_LAB_COMPLETION.md](VISUAL_LAB_COMPLETION.md) and [the exact runtime mappings](VISUAL_LAB_TRACKER.csv). As of this checkpoint, 71 experiments cover 87 of 152 syllabus rows; all 152 rows are discoverable via the Syllabus view, and the remaining 65 rows lack a mapped interactive lab. The table below is historical planning/reuse inventory, not the complete live catalogue.
+
 ## Reuse inventory and proposed pairings
 
 “Studio” names an existing lesson. “Lab” identifies a simulation to inspect for reuse. “Proposed” describes a design task. Pairings do not assert an existing Library link.

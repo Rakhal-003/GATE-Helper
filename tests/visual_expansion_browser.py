@@ -37,7 +37,7 @@ with sync_playwright() as pw:
             page.locator('[data-vl-view]').select_option('2d')
             assert page.locator('#vl-counter').inner_text()==step
         # Every displayed prediction answer must pass the same checker used by the UI.
-        wrong=page.evaluate("""id=>{const sim=GD_VISUAL.simulations.find(s=>s.id===id),fields=[...document.querySelectorAll('#vl-inputs input,#vl-inputs select')],values=Object.fromEntries(fields.map(e=>[e.id,e.value])),steps=sim.build(k=>values[k]),p=id==='graph'?GD_VISUAL_PILOT:[GD_VISUAL_PILOT,GD_VISUAL_LEGACY,GD_VISUAL_CS,GD_VISUAL_DA,GD_VISUAL_EXTRA].find(m=>m.records.some(r=>r.lab===id));return steps.flatMap((s,i)=>{const q=p.prediction(id,s,steps[i+1],values);return q&&!GD_VISUAL_PILOT.check(q,q.answer)?[q]:[]})}""",lab['id'])
+        wrong=page.evaluate("""id=>{const sim=GD_VISUAL.simulations.find(s=>s.id===id),fields=[...document.querySelectorAll('#vl-inputs input,#vl-inputs select')],values=Object.fromEntries(fields.map(e=>[e.id,e.value])),steps=sim.build(k=>values[k]),p=id==='graph'?GD_VISUAL_PILOT:[GD_VISUAL_PILOT,GD_VISUAL_LEGACY,GD_VISUAL_CS,GD_VISUAL_DA,GD_VISUAL_EXTRA,GD_VISUAL_CS_FOUNDATIONS,GD_VISUAL_CS_ALGORITHMS,GD_VISUAL_DA_FOUNDATIONS,GD_VISUAL_GA,GD_VISUAL_CS_HARDWARE,GD_VISUAL_DA_INTELLIGENCE,GD_VISUAL_CS_SYSTEMS].find(m=>m.records.some(r=>r.lab===id));return steps.flatMap((s,i)=>{const q=p.prediction(id,s,steps[i+1],values);return q&&!GD_VISUAL_PILOT.check(q,q.answer)?[q]:[]})}""",lab['id'])
         assert not wrong,(lab['id'],wrong)
         print('PASS offline experiment',lab['id'])
     # Filter and explicit second lab on a topic.

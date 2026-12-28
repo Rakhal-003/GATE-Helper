@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 const window={}
 const read=p=>readFileSync(new URL('../dist/'+p,import.meta.url),'utf8')
-const modules=['visual-pilot','visual-legacy-content','visual-cs','visual-da','visual-extra','visual-surface','visuals']
+const modules=['visual-pilot','visual-legacy-content','visual-cs','visual-da','visual-extra','visual-surface','visual-cs-foundations','visual-cs-algorithms','visual-da-foundations','visual-ga','visual-cs-hardware','visual-da-intelligence','visual-cs-systems','visuals']
 for(const p of ['data/syllabus.js','data/lessons.js','data/extra-lessons.js',...modules.map(m=>'js/'+m+'.js')])runInNewContext(read(p),{window})
 const {simulations,records,forTopic}=window.GD_VISUAL
 test('expanded catalogue has no duplicate simulator or content identities, all topic and code refs resolve',()=>{
@@ -40,5 +40,29 @@ test('tracker contains every paper-specific topic and exactly the registered sim
   const got=rows.filter(r=>r[0]===s.track&&r[1]===s.id&&r[2]===t.id).map(r=>r[4]).sort()
   const expected=forTopic(s.id,t.id).map(r=>r.lab).sort()
   assert.deepEqual(got,expected.length?Array.from(expected):[''],s.id+'/'+t.id)
+ }
+})
+// CONTENT_TRACKER contains both quoted and unquoted fields and CRLF; parse without a runtime dependency.
+function csvRows(raw){
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<raw.length;i++){
+  const c=raw[i];if(quoted){if(c==='"'&&raw[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=false;else field+=c}
+  else if(c==='"'&&!field)quoted=true;else if(c===','){row.push(field);field=''}else if(c==='\n'){row.push(field.replace(/\r$/,''));rows.push(row);row=[];field=''}else field+=c
+ }
+ assert.equal(quoted,false);if(row.length||field){row.push(field);rows.push(row)}
+ const head=rows.shift().map(x=>x.replace(/^\uFEFF/,''));return rows.filter(x=>x.length>1).map(r=>{assert.equal(r.length,head.length);return Object.fromEntries(head.map((x,i)=>[x,r[i]]))})
+}
+test('subtopic crosswalk reconciles every existing concept identity without inflating interactive coverage',()=>{
+ const content=csvRows(readFileSync(new URL('../docs/CONTENT_TRACKER.csv',import.meta.url),'utf8'))
+ const subtopics=csvRows(readFileSync(new URL('../docs/VISUAL_LAB_SUBTOPIC_TRACKER.csv',import.meta.url),'utf8'))
+ assert.equal(new Set(subtopics.map(r=>r.subtopic_id)).size,subtopics.length)
+ assert.deepEqual(subtopics.map(r=>r.subtopic_id).sort(),content.map(r=>r['Concept ID']).sort())
+ for(const row of subtopics){
+  const s=window.SYLLABUS.find(s=>s.id===row.subject_id);assert.ok(s?.topics.some(t=>t.id===row.topic_id));assert.equal(s.track,row.paper)
+  assert.equal(row.official_syllabus_year,'2027')
+  assert.ok(row.official_reference.endsWith('/'+row.paper+'_GATE2027_Syllabus.pdf'))
+  assert.deepEqual(row.parent_simulators.split(';').filter(Boolean).sort(),Array.from(forTopic(row.subject_id,row.topic_id),r=>r.lab).sort())
+  assert.notEqual(row.teaching_review,'expert_reviewed','No independent sign-off is recorded')
+  assert.ok(row.implementation_status!=='verified'||row.verified_example.length>0)
  }
 })
