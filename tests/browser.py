@@ -140,7 +140,7 @@ def check_concepts(page):
 def check_all_math_lessons(page):
     visit(page, 'library')
     initial_theme = page.locator('html').get_attribute('data-theme')
-    cases = [('CS','cs-math',27),('DA','da-prob',18),('DA','da-la',15),('DA','da-opt',5)]
+    cases = [('CS','cs-math',36),('DA','da-prob',24),('DA','da-la',16),('DA','da-opt',5)]
     page.set_viewport_size(dict(width=320,height=820))
     for theme in ('light','dark'):
         if page.locator('html').get_attribute('data-theme') != theme:

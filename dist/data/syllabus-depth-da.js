@@ -104,7 +104,8 @@ lesson(1,'da-prob/tests/t-test-worked','Student t-test: unknown population sprea
 'Compute sample SE, t, df and compare with the specified critical value. State assumptions and direction.',
 ['Compare mean changes with the same n and s.',
 ['Smaller shift','n=9, x̄=11, μ₀=10, s=3; two-sided cutoff 2.306.',['SE=1; t=1.','1<2.306.'],'Fail to reject'],
-['Larger shift','n=9, x̄=13, μ₀=10, s=3; same cutoff.',['SE=1; t=3.','3>2.306.'],'Reject']]),
+['Larger shift','n=9, x̄=13, μ₀=10, s=3; same cutoff.',['SE=1; t=3.','3>2.306.'],'Reject']],
+{"kind": "bars", "caption": "Observed |t| against the 5% critical value (df=3)", "labels": ["|t| observed", "Critical"], "values": [1.549, 3.182]}),
 lesson(1,'da-prob/tests/chi-square-worked','Pearson chi-squared test: expected counts and independence',
 'Construct expected categorical counts, compute Pearson χ² and determine degrees of freedom.',
 'If two categories have different sample sizes, is a raw difference of ten counts equally surprising in both?',
@@ -122,7 +123,8 @@ lesson(1,'da-prob/tests/chi-square-worked','Pearson chi-squared test: expected c
 'Calculate expected counts, sum standardized squared deviations and use the right df.',
 ['Change observed association while keeping margins fixed.',
 ['Small departure','50 totals in each row and column; rows [27,23], [23,27].',['E=25 in all cells.','χ²=4×(2²/25)=0.64.'],'0.64'],
-['Strong departure','Same margins; rows [40,10], [10,40].',['E=25.','χ²=4×(15²/25)=36.'],'36']]),
+['Strong departure','Same margins; rows [40,10], [10,40].',['E=25.','χ²=4×(15²/25)=36.'],'36']],
+{"kind": "bars", "caption": "χ² statistic against the 5% critical value (df=1)", "labels": ["Observed χ²", "Critical"], "values": [16, 3.841]}),
 lesson(2,'da-la/eigen/determinant-calculation','Determinants: calculate, interpret and track row operations',
 'Calculate a 3×3 determinant, detect singularity and interpret changes under elementary row operations.',
 'Does adding one row of a matrix to another change its determinant, even when the individual entries change?',
@@ -140,7 +142,8 @@ lesson(2,'da-la/eigen/determinant-calculation','Determinants: calculate, interpr
 'Choose sparse expansion or triangular elimination; track every swap/scale and multiply the final diagonal.',
 ['Change a matrix parameter and test for invertibility.',
 ['Independent rows','A=[[1,2],[2,5]]; compute determinant.',['ad−bc=1×5−2×2.','Nonzero result.'],'1; invertible'],
-['Dependent rows','A=[[1,2],[2,4]]; compute determinant.',['ad−bc=4−4.','Second row is twice first.'],'0; singular']]),
+['Dependent rows','A=[[1,2],[2,4]]; compute determinant.',['ad−bc=4−4.','Second row is twice first.'],'0; singular']],
+{"kind": "flow", "caption": "Row additions keep the determinant unchanged", "labels": ["R2 ← R2 − 2R1 = [0,1,1]", "R3 ← R3 − new R2 = [0,0,2]", "Triangular matrix", "det = 1×1×2 = 2"]}),
 lesson(6,'da-ml/linear/multiple-regression-nonzero-residual','Multiple linear regression: fitting noisy data',
 'Solve a two-feature least-squares problem whose residuals are not all zero.',
 'With four training rows and three coefficients, can an affine model always pass exactly through every observed target?',
@@ -158,7 +161,8 @@ lesson(6,'da-ml/linear/multiple-regression-nonzero-residual','Multiple linear re
 'Build the design matrix, solve normal equations, verify residual orthogonality, then predict.',
 ['Compare two targets under the same balanced feature design.',
 ['Noisy targets','X as above and y=[2,4,2,8].',['Xᵀy=[16,4,8]; β=[4,1,2].','Residuals [1,−1,−1,1], SSE=4.'],'β=(4,1,2), SSE=4'],
-['Perfect plane','Same X, y=[1,5,3,7].',['Xᵀy remains [16,4,8] because the removed residual was orthogonal to every column.','Predictions exactly match labels.'],'β=(4,1,2), SSE=0']]),
+['Perfect plane','Same X, y=[1,5,3,7].',['Xᵀy remains [16,4,8] because the removed residual was orthogonal to every column.','Predictions exactly match labels.'],'β=(4,1,2), SSE=0']],
+{"kind": "bars", "caption": "Predictions from β = [4,1,2] for the four rows", "labels": ["Row 1", "Row 2", "Row 3", "Row 4"], "values": [1, 5, 3, 7]}),
 lesson(6,'da-ml/validation/leave-one-out-worked','Leave-one-out validation and fold aggregation',
 'Compute leave-one-out score manually and distinguish equal-fold from equal-observation weighting.',
 'If every validation fold contains one observation, should the model be trained on the entire dataset once and reused for all validation predictions?',
@@ -176,6 +180,7 @@ lesson(6,'da-ml/validation/leave-one-out-worked','Leave-one-out validation and f
 'Train only on allowed rows, predict held-out rows, and combine losses with the requested weighting.',
 ['Change one target and compare validation loss.',
 ['Equal targets','Data labels [4,4,4]. LOO using mean-only predictor.',['Every training fold mean is 4.','Every squared error is zero.'],'0'],
-['Spread targets','Data labels [0,3,6]. Same LOO model.',['Predictions are 4.5,3,1.5.','Squared errors are 20.25,0,20.25; average=13.5.'],'13.5']])
+['Spread targets','Data labels [0,3,6]. Same LOO model.',['Predictions are 4.5,3,1.5.','Squared errors are 20.25,0,20.25; average=13.5.'],'13.5']],
+{"kind": "bars", "caption": "Squared loss per fold; mean 19.5", "labels": ["Hold out 2", "Hold out 4", "Hold out 9"], "values": [20.25, 2.25, 36]})
 ];
 })();

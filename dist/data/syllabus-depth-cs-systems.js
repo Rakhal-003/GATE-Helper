@@ -8,6 +8,7 @@
   const lesson=(section,id,title,data)=>({id,title,source:'Official GATE 2027 CS syllabus, §'+section+'; original explanation and original problems',...data});
   window.csSystemDepthLessons=[
   lesson(4,'cs-ds/c/bitwise-mask-reasoning','C bitwise operators, masks and unsigned shifts',{
+ diagram:{"kind": "flow", "caption": "Toggle bit 4 of 178, then test bit 5", "labels": ["10110010 (178)", "XOR 00010000", "10100010 (162)", "AND 00100000 = 32, bit 5 set"]},
     goal:'Compute bit operations by positional reasoning and distinguish them from Boolean conditions.',
     predict:'If an 8-bit register contains 10110010, can you turn on bit 0 without changing any other bit?',
     idea:'Bits are independent switches. A mask contains 1s exactly where an operation should act. C logical operators inspect whether a whole scalar is zero; bitwise operators act on corresponding binary positions. Use unsigned types for intentional bit manipulation and remember that C promotes narrow operands before arithmetic.',
@@ -47,6 +48,7 @@
     revision:'Draw both directions, save old links before overwriting, and explicitly handle empty, singleton and endpoint cases.'
   }),
   lesson(5,'cs-alg/complexity/peak-live-space','Worst-case auxiliary space and live memory',{
+ diagram:{"kind": "bars", "caption": "Buffers alive together at the deepest call: 31 elements", "labels": ["n=16", "n=8", "n=4", "n=2", "n=1"], "values": [16, 8, 4, 2, 1]},
     goal:'Distinguish total allocation or call count from maximum simultaneously live auxiliary memory.',
     predict:'A recursive function calls itself twice on n/2 sequentially. It makes Θ(n) calls overall. Does it need Θ(n) stack frames at once?',
     idea:'Space is the maximum amount of memory occupied at any instant, not the total number of allocations across a run. Think of a pile of trays: if each tray is emptied and reused before the next one arrives, many trays can be processed with small storage.',
@@ -66,6 +68,7 @@
     revision:'Track lifetimes, write a space recurrence for one active branch when calls are sequential, and separate it from time.'
   }),
   lesson(6,'cs-toc/regex/regular-expression-automaton-conversion','Converting finite automata to regular expressions',{
+ diagram:{"kind": "flow", "caption": "Eliminating state k gives d | ab*c", "labels": ["Direct edge s → f: d", "Path via k: a, then b*, then c", "Union of both paths", "d | ab*c"]},
     goal:'Explain the path meaning of regular expressions and eliminate an intermediate state correctly.',
     predict:'A path must read a, may loop on b any number of times, and then must read c. What expression describes it?',
     idea:'A regular expression is a compact description of possible strings on accepted paths. We can replace a group of edges by one edge labeled with the expression for every path that it represents. State elimination repeatedly applies this idea until only the start and final endpoints remain.',
@@ -85,6 +88,7 @@
     revision:'Preserve direct paths, replace all detours through the removed node using the loop star, and distinguish ∅ from ε.'
   }),
   lesson(7,'cs-compiler/parse/lr-reduction-conflicts','LR item sets, reduction conflicts and grammar choice',{
+ diagram:{"kind": "flow", "caption": "Lookahead d chooses the reduction on prefix bc", "labels": ["Stack prefix b c, next d", "d follows B in S→bBd", "Reduce c to B", "Shift d, complete S→bBd"]},
     goal:'Identify when an LR parse table has incompatible actions and decide whether SLR lookahead removes an LR(0) conflict.',
     predict:'A state permits B→x· and C→x·. Can LR(0) immediately know which production to reduce?',
     idea:'Shift means we recognize another input symbol. Reduce means the stack suffix is already a complete handle. A completed item tells us a possible reduction, but sometimes it does not tell us when to take it. Lookahead can distinguish endings that would otherwise look identical.',
@@ -124,6 +128,7 @@
     revision:'Derive offset bits from page size, index bits from entries per table, and count only allocated tables and actual memory reads.'
   }),
   lesson(9,'cs-db/normal/multivalued-dependencies-fourth-normal-form','Multivalued dependencies and fourth normal form',{
+ diagram:{"kind": "bars", "caption": "Rows stored for 3 hobbies and 4 languages", "labels": ["Combined relation", "Two relations"], "values": [12, 7]},
     goal:'Identify independent multiple-valued facts and explain lossless decomposition beyond functional dependency normalization.',
     predict:'A student has two hobbies and three spoken languages. If those facts are independent, how many rows represent the combined table?',
     idea:'A functional dependency says a determinant fixes one value. A multivalued dependency can instead mean a determinant determines an entire independent set of values. Combining two independent sets into one relation repeats every combination; this redundancy can exist even in BCNF.',
@@ -143,6 +148,7 @@
     revision:'Test the swap property of independent sets, then test whether the determinant is a superkey before decomposing.'
   }),
   lesson(9,'cs-db/btrees/bplus-underflow','B+ tree deletion, redistribution and merging',{
+ diagram:{"kind": "flow", "caption": "Deleting 10 forces a merge", "labels": ["Leaves [10,20] and [30,40]", "Delete 10: [20] underflows", "Sibling cannot lend", "Merge to [20,30,40], shrink root"]},
     goal:'Repair leaf underflow and maintain parent separators through deletion.',
     predict:'A leaf must keep at least two entries. It contains [10,20] and its right sibling contains [30,40,50]. If 10 is removed, should the leaves always merge?',
     idea:'Balanced search trees keep nodes sufficiently occupied so lookups remain shallow. Deleting from a nearly empty page can violate its minimum occupancy. Borrow from an adjacent sibling if possible; otherwise merge pages and remove the redundant parent separator.',
@@ -162,6 +168,7 @@
     revision:'Check occupancy, try a legal adjacent redistribution, otherwise merge and propagate upward while preserving separator semantics.'
   }),
   lesson(10,'cs-cn/errors/ones-complement-checksum','One’s-complement checksum with end-around carry',{
+ diagram:{"kind": "flow", "caption": "Four-bit one’s-complement checksum", "labels": ["1001 + 1010 = 10011", "Wrap carry: 0011 + 1 = 0100", "Complement: 1011", "Receiver: 0100 + 1011 = 1111"]},
     goal:'Encode and verify a checksum and recognize why some bit errors can escape.',
     predict:'Adding two four-bit words gives decimal 18. With end-around carry, what four-bit sum is kept?',
     idea:'A checksum uses a small arithmetic summary of a block of data. The sender adds fixed-width words with overflow carried back into the low bits, then inverts the final sum. The receiver repeats the addition including the sent checksum.',
