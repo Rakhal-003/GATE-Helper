@@ -322,6 +322,7 @@
           const match=items.find(l=>l.dataset.conceptId===chooser.value);
           if(match){items.forEach(l=>l.open=l===match);match.querySelector('summary').focus();match.scrollIntoView({block:'start'});}
         });
+        window.GD_DEPTH?.bindExercises(el);
         window.bindProgrammingTopic?.(el);
         window.GD_LEARNING?.bindExplain(el);
         window.GD_PREREQUISITES?.bind(el);

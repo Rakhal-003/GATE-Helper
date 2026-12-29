@@ -354,3 +354,16 @@
 @media screen{
  .library-page .focus-heading-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;padding:0!important;margin:-1px!important;border:0!important}
 }
+
+/* Guided reasoning controls use the same component in both lesson readers. */
+.depth-exercise{margin:1.1rem 0;padding:clamp(.7rem,2vw,1rem);border:1px solid var(--border);border-radius:12px;background:var(--surface2);overflow-wrap:anywhere}
+.depth-exercise h5{font-size:1.1rem;margin:0 0 .35rem}
+.depth-exercise .depth-question{background:var(--surface);padding:.8rem;border:1px solid var(--border);border-radius:8px;margin:.65rem 0;line-height:1.6;color:var(--text)}
+.depth-exercise-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.depth-exercise-actions .study-action{min-height:44px}
+.depth-exercise .depth-next:not(:disabled){background:var(--orange-soft);border-color:var(--orange-ink);color:var(--orange-ink);font-weight:700}
+.depth-exercise .depth-step-count{color:var(--muted);font-size:.85rem;margin:.6rem 0}
+.depth-exercise .depth-steps{padding-left:1.5rem}
+.depth-exercise .depth-steps:empty{display:none}
+.depth-exercise .depth-steps li[aria-current="step"]{border-left:3px solid var(--orange-ink);padding-left:.65rem;background:var(--surface)}
+.depth-exercise [data-depth-answer]:not([hidden]){border:1px solid var(--green-ink);padding:.6rem;border-radius:8px;color:var(--text);font-weight:600}

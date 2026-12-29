@@ -57,7 +57,9 @@ Open **Learning Tools** for the daily revision queue, topic-wise weak-area repor
 
 ## Visual Lab
 
-The Visual Lab has 71 local experiments and 91 draft teaching records, mapped to 87 of 152 paper-specific syllabus topic rows. A searchable catalogue also opens every syllabus topic directly in the Study Library. Step controls, predictions, worked examples, formulas, and optional 3D views help explain the models; real C/Python execution remains in Studio. See [the full-coverage checkpoint](docs/VISUAL_LAB_COMPLETION.md), [topic tracker](docs/VISUAL_LAB_TRACKER.csv), and [subtopic tracker](docs/VISUAL_LAB_SUBTOPIC_TRACKER.csv). The remaining 65 topic rows have no mapped interactive lab; entire subtopic and independent educator review are pending.
+The Visual Lab contains 75 local experiments and 105 simulation teaching records (98 of 152 parent topic rows have mapped parameterized simulators). The **Subtopics** catalogue maps 668 explicit learning objectives to 357 lesson or chapter destinations, covering all 152 existing parent topics. It opens the matching detailed reader directly within the Lab; a chapter trace, interactive worked-example steps or a relevant parameterized experiment can be explored without leaving it. The 31 new detailed lessons include 62 alternate cases. CS and DA keep separate objective contexts even when a model is reusable. Four rotatable 3D models (regression loss, matrix transform, orthogonal plane projection and quadratic forms) preserve the same numerical state and provide 2D alternatives.
+
+See [the syllabus-depth and 3D report](docs/VISUAL_LAB_DEPTH_3D.md), [combined objective tracker](docs/SYLLABUS_DEPTH_COMBINED.csv), [simulator tracker](docs/VISUAL_LAB_TRACKER.csv), and [previous checkpoint](docs/VISUAL_LAB_COMPLETION.md). A mapped learning objective is not a guarantee of independently reviewed instructional completeness or a dedicated simulator. 54 parent topics still lack a parameterized experiment. Regenerate the static objective catalogue after editing its source CSVs with `node scripts/syllabus-depth.mjs`.
 
 ## Exam learning phases
 

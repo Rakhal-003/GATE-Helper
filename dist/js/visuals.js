@@ -193,12 +193,13 @@ function renderVisualLab(container,example){
  container.replaceChildren(root);
  const syllabus=window.SYLLABUS||[],catalogId='vl-catalog-'+uid;
  const topicRows=syllabus.flatMap(subject=>subject.topics.map(topic=>({subject,topic})));
+ const objectives=window.GD_DEPTH?.entries()||[];
  root.innerHTML='<div class="vl-heading"><div><p class="vl-kicker">Simulated · Independent of program output</p>'+(embedded?'<h3>Visual Lab</h3>':'<h1>Visual Lab</h1>')+'<p>Explore concepts through diagrams, step-by-step experiments and worked problems.</p></div><div class="vl-heading-actions"><button type="button" class="vl-btn" data-vl-catalog-toggle aria-controls="'+catalogId+'" aria-expanded="true">Hide catalogue</button><button type="button" class="vl-btn" data-vl-focus aria-pressed="false">Focus view</button></div></div>'+
- '<div class="vl-layout"><aside class="vl-catalog" id="'+catalogId+'" aria-label="Learning catalogue"><div class="vl-catalog-head"><h2>Explore</h2><p data-vl-count role="status" aria-live="polite"></p></div><div class="vl-catalog-mode" role="group" aria-label="Catalogue view"><button type="button" class="vl-btn" data-vl-kind="labs" aria-pressed="true">Experiments</button><button type="button" class="vl-btn" data-vl-kind="topics" aria-pressed="false">Syllabus</button></div><div class="vl-catalog-filter"><label class="vl-search-label">Search concepts<input type="search" placeholder="e.g. binary search" data-vl-search></label><label class="vl-filter-label">Paper / subject<select data-vl-filter><option value="">All papers</option><option value="CS">Computer Science</option><option value="DA">Data Science &amp; AI</option><option value="GA">General Aptitude</option>'+syllabus.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.track+' · '+s.title)+'</option>').join('')+'</select></label></div>'+
- '<div class="vl-list-scroll" role="region" aria-label="Available experiments" tabindex="0"><div class="vl-tabs" role="group" aria-label="Choose an experiment">'+simulations.map(s=>'<button type="button" class="vl-tab" data-sim="'+esc(s.id)+'" aria-pressed="false" style="--vl-accent:var(--'+esc(s.accent)+')"><span class="vl-icon" aria-hidden="true">'+esc(s.icon)+'</span><span><strong>'+esc(s.title)+'</strong><small>'+esc(s.track+' · '+s.descr)+'</small></span></button>').join('')+'</div></div>'+
- '<div class="vl-topic-scroll" role="region" aria-label="Syllabus topics" tabindex="0" hidden><div class="vl-topic-list">'+topicRows.map(({subject,topic})=>{const n=forTopic(subject.id,topic.id).length;return '<button type="button" class="vl-topic-button" data-vl-topic="'+esc(topic.id)+'" data-vl-subject="'+esc(subject.id)+'"><strong>'+esc(topic.title)+'</strong><span>'+esc(subject.track+' · '+subject.title)+'</span><small>'+ (n?n+' experiment'+(n===1?'':'s')+' linked':'Study notes · no experiment yet')+'</small></button>'}).join('')+'</div></div><p data-vl-no-results hidden>No matching results.</p><p class="vl-catalog-note">Experiments are simulations, not live program traces. Syllabus links open the corresponding study topic.</p></aside><div class="vl-workspace"></div></div>';
+ '<div class="vl-layout"><aside class="vl-catalog" id="'+catalogId+'" aria-label="Learning catalogue"><div class="vl-catalog-head"><h2>Explore</h2><p data-vl-count role="status" aria-live="polite"></p></div><div class="vl-catalog-mode" role="group" aria-label="Catalogue view"><button type="button" class="vl-btn" data-vl-kind="labs" aria-pressed="true">Experiments</button><button type="button" class="vl-btn" data-vl-kind="topics" aria-pressed="false">Syllabus</button>'+(objectives.length?'<button type="button" class="vl-btn" data-vl-kind="depth" aria-pressed="false">Subtopics</button>':'')+'</div><div class="vl-catalog-filter"><label class="vl-search-label">Search concepts<input type="search" placeholder="e.g. binary search" data-vl-search></label><label class="vl-filter-label">Paper / subject<select data-vl-filter><option value="">All papers</option><option value="CS">Computer Science</option><option value="DA">Data Science &amp; AI</option><option value="GA">General Aptitude</option>'+syllabus.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.track+' · '+s.title)+'</option>').join('')+'</select></label></div>'+
+ '<div class="vl-list-scroll" role="region" aria-label="Available experiments" tabindex="0"><div class="vl-tabs" role="group" aria-label="Choose an experiment">'+simulations.map(s=>'<button type="button" class="vl-tab" data-sim="'+esc(s.id)+'" aria-pressed="false" style="--vl-accent:var(--'+esc(s.accent)+')"><span class="vl-icon" aria-hidden="true">'+esc(s.icon)+'</span><span><strong>'+esc(s.title)+'</strong><small>'+esc(s.track+' · '+s.descr+(s.draw3d?' · 3D':''))+'</small></span></button>').join('')+'</div></div>'+
+ '<div class="vl-topic-scroll" role="region" aria-label="Syllabus topics" tabindex="0" hidden><div class="vl-topic-list">'+topicRows.map(({subject,topic})=>{const n=forTopic(subject.id,topic.id).length;return '<button type="button" class="vl-topic-button" data-vl-topic="'+esc(topic.id)+'" data-vl-subject="'+esc(subject.id)+'"><strong>'+esc(topic.title)+'</strong><span>'+esc(subject.track+' · '+subject.title)+'</span><small>'+ (n?n+' experiment'+(n===1?'':'s')+' linked':'Study notes · no experiment yet')+'</small></button>'}).join('')+'</div></div><div class="vl-depth-scroll" role="region" aria-label="Official syllabus learning objectives" tabindex="0" hidden><div class="vl-depth-list">'+objectives.map((r,i)=>'<button type="button" class="vl-topic-button" data-vl-objective="'+i+'" aria-pressed="false"><strong>'+esc(r.objective)+'</strong><span>'+esc(r.paper+' · '+(syllabus.find(x=>x.id===r.subject)?.title||r.subject))+'</span></button>').join('')+'</div></div><p data-vl-no-results hidden>No matching results.</p><p class="vl-catalog-note">Subtopics open a detailed lesson here. Experiments are simulations, not live program traces.</p></aside><div class="vl-workspace"></div><div class="vl-learn-workspace" hidden></div></div>';
 
- const workspace=root.querySelector('.vl-workspace');
+ const workspace=root.querySelector('.vl-workspace'),learnWorkspace=root.querySelector('.vl-learn-workspace');
  // Keep familiar IDs on the standalone lab; additional simultaneous mounts get unique IDs.
  const scopeIds=()=>workspace.querySelectorAll('[id]').forEach(el=>{const id=el.id;el.dataset.vlId=id;const existing=document.getElementById(id);if(existing&&existing!==el||Array.from(document.querySelectorAll('[id]')).some(other=>other!==el&&other.id===id))el.id=id+'-'+uid});
  const q=id=>workspace.querySelector('[data-vl-id="'+id+'"]');
@@ -211,9 +212,15 @@ function renderVisualLab(container,example){
   const b=workspace.querySelector('[data-vl="play"]');if(b){b.textContent='Play';b.setAttribute('aria-pressed','false')}
   const status=q('vl-explain');if(status)status.setAttribute('aria-live','polite')
  }
- function destroy(){if(destroyed)return;stop();destroyed=true;abort.abort();mounts.delete(container)}
+ function destroy(){if(destroyed)return;stop();cancelDrag();destroyed=true;abort.abort();mounts.delete(container)}
  const handle=()=>stop();handle.destroy=destroy;mounts.set(container,{destroy,stop});
  let catalogOpen=true,catalogKind='labs';
+ let cameraFrame=0,drag=null;
+ const syncCamera=()=>{workspace.querySelectorAll('[data-camera]').forEach(el=>el.value=camera[el.dataset.camera]);workspace.querySelectorAll('[data-camera-value]').forEach(el=>{const k=el.dataset.cameraValue;el.textContent=k==='zoom'?Math.round(camera[k]*100)+'%':Math.round(camera[k])+'°'})};
+ function updateCamera(next){camera={...camera,...next};syncCamera();if(view==='3d')renderDiagram()}
+ function cancelDrag(){drag=null;if(cameraFrame){window.cancelAnimationFrame?.(cameraFrame);cameraFrame=0}}
+ function showExperiment(){learnWorkspace.hidden=true;workspace.hidden=false;root.querySelectorAll('[data-vl-objective]').forEach(b=>b.setAttribute('aria-pressed','false'));}
+ function showObjective(row,button){stop();cancelDrag();workspace.hidden=true;learnWorkspace.hidden=false;root.querySelectorAll('[data-vl-objective]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));window.GD_DEPTH.mount(learnWorkspace,row,{onBack:()=>{showExperiment();workspace.querySelector('.vl-stage-header h2,.vl-stage-header h4')?.scrollIntoView({block:'start'})},onExperiment:(subject,topic,lab)=>{selection=forTopic(subject,topic).find(r=>r.lab===lab)||null;if(selection)paper=selection.paper;example=null;load(lab)}})}
  const catalog=root.querySelector('.vl-catalog'),catalogToggle=root.querySelector('[data-vl-catalog-toggle]');
  function showCatalog(){const active=catalogOpen&&!root.classList.contains('vl-focus');catalog.hidden=!active;root.classList.toggle('vl-catalog-closed',!active);catalogToggle.setAttribute('aria-expanded',String(active));catalogToggle.textContent=active?'Hide catalogue':'Show catalogue';catalogToggle.disabled=root.classList.contains('vl-focus')}
  function focusMode(active){root.classList.toggle('vl-focus',active);const b=root.querySelector('[data-vl-focus]');b.setAttribute('aria-pressed',String(active));b.textContent=active?'Exit focus view':'Focus view';showCatalog()}
@@ -222,14 +229,15 @@ function renderVisualLab(container,example){
  on(catalogToggle,'click',()=>{catalogOpen=!catalogOpen;showCatalog()});
  function filterCatalog(){
   let found=0;const term=root.querySelector('[data-vl-search]').value.trim().toLowerCase(),filter=root.querySelector('[data-vl-filter]').value;
-  root.querySelector('.vl-list-scroll').hidden=catalogKind!=='labs';root.querySelector('.vl-topic-scroll').hidden=catalogKind!=='topics';
+  root.querySelector('.vl-list-scroll').hidden=catalogKind!=='labs';root.querySelector('.vl-topic-scroll').hidden=catalogKind!=='topics';root.querySelector('.vl-depth-scroll').hidden=catalogKind!=='depth';
   root.querySelectorAll('[data-sim]').forEach(b=>{const rs=records.filter(r=>r.lab===b.dataset.sim),meta=rs.map(r=>r.title+' '+(syllabus.find(s=>s.id===r.subject)?.title||'')).join(' ');b.hidden=!(b.textContent+' '+meta).toLowerCase().includes(term)||!!filter&&!rs.some(r=>r.paper===filter||r.subject===filter);if(!b.hidden&&catalogKind==='labs')found++});
   root.querySelectorAll('[data-vl-topic]').forEach(b=>{const row=topicRows.find(x=>x.subject.id===b.dataset.vlSubject&&x.topic.id===b.dataset.vlTopic);b.hidden=!row||!(b.textContent+' '+row.topic.summary).toLowerCase().includes(term)||!!filter&&(row.subject.track!==filter&&row.subject.id!==filter);if(!b.hidden&&catalogKind==='topics')found++});
-  root.querySelector('[data-vl-no-results]').hidden=found>0;root.querySelector('[data-vl-count]').textContent=found+' '+(catalogKind==='labs'?'experiment':'topic')+(found===1?'':'s');
+  root.querySelectorAll('[data-vl-objective]').forEach(b=>{const row=objectives[Number(b.dataset.vlObjective)];b.hidden=!row||!(b.textContent+' '+row.phrase+' '+row.chapter).toLowerCase().includes(term)||!!filter&&(row.paper!==filter&&row.subject!==filter);if(!b.hidden&&catalogKind==='depth')found++});
+  root.querySelector('[data-vl-no-results]').hidden=found>0;root.querySelector('[data-vl-count]').textContent=found+' '+(catalogKind==='labs'?'experiment':catalogKind==='depth'?'subtopic':'topic')+(found===1?'':'s');
  }
  on(root.querySelector('[data-vl-search]'),'input',filterCatalog);
  on(root.querySelector('[data-vl-filter]'),'change',filterCatalog);
- on(root,'click',e=>{const kind=e.target.closest('[data-vl-kind]');if(kind){catalogKind=kind.dataset.vlKind;root.querySelectorAll('[data-vl-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b===kind)));filterCatalog();return}const topic=e.target.closest('[data-vl-topic]');if(topic)window.GD_PREREQUISITES?.go({subject:topic.dataset.vlSubject,topic:topic.dataset.vlTopic})});
+ on(root,'click',e=>{const kind=e.target.closest('[data-vl-kind]');if(kind){catalogKind=kind.dataset.vlKind;root.querySelectorAll('[data-vl-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b===kind)));filterCatalog();return}const objective=e.target.closest('[data-vl-objective]');if(objective){showObjective(objectives[Number(objective.dataset.vlObjective)],objective);return}const topic=e.target.closest('[data-vl-topic]');if(topic)window.GD_PREREQUISITES?.go({subject:topic.dataset.vlSubject,topic:topic.dataset.vlTopic})});
  on(document,'visibilitychange',()=>{if(document.hidden)stop()});
  filterCatalog();
  function recordChoices(){
@@ -263,6 +271,7 @@ function renderVisualLab(container,example){
   codeArea.innerHTML=ids.map(id=>['C','Python'].map(lang=>'<button type="button" class="vl-btn" data-vl-code="'+lang+'" data-vl-lesson="'+esc(id)+'">'+(ids.length===1?'Open matching':esc(window.lessons.find(l=>l.id===id).title))+' '+lang+' code</button>').join('')).join('')+(ids.length?'<small>Existing Studio examples use their own input; no draft is replaced.</small>':'');
  }
  function load(id){
+  showExperiment();cancelDrag();workspace.removeAttribute('data-vl-3d-active');
   stop();current=simulations.find(s=>s.id===id)||simulations[0];steps=[];applied={};index=0;dirty=false;view='2d';camera={yaw:35,pitch:32,zoom:1};const papers=[...new Set(records.filter(r=>r.lab===current.id).map(r=>r.paper))];if(papers.length&&!papers.includes(paper))paper=papers[0];
   root.querySelectorAll('[data-sim]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sim===current.id)));
   const r=pilotRecord();
@@ -270,7 +279,7 @@ function renderVisualLab(container,example){
   scopeIds();const toolbar=document.createElement('div');toolbar.className='vl-toolbar';toolbar.append(q('vl-draft-status'),workspace.querySelector('.vl-player-row'),workspace.querySelector('.vl-progress-row'));q('vl-diagram').before(toolbar);
   if(current.draw3d||current.drawMap){
    const views=document.createElement('div');views.className='vl-views';
-   views.innerHTML='<label>View<select data-vl-view><option value="2d">2D diagram</option>'+(current.drawMap?'<option value="map">2D loss map</option>':'')+(current.draw3d?'<option value="3d">3D projection</option>':'')+'</select></label><div data-vl-camera hidden><label>Rotation <input type="range" data-camera="yaw" min="-180" max="180" value="35"></label><label>Elevation <input type="range" data-camera="pitch" min="15" max="75" value="32"></label><label>Zoom <input type="range" data-camera="zoom" min=".65" max="1.5" step=".05" value="1"></label><button type="button" class="vl-btn" data-vl-camera-reset>Reset view</button></div><p data-vl-view-status role="status"></p>';
+   views.innerHTML='<label>View<select data-vl-view><option value="2d">2D diagram</option>'+(current.drawMap?'<option value="map">2D loss map</option>':'')+(current.draw3d?'<option value="3d">3D projection</option>':'')+'</select></label><div data-vl-camera hidden><div class="vl-camera-presets" role="group" aria-label="Camera angles"><button type="button" class="vl-btn" data-vl-camera-preset="35,32">Default angle</button><button type="button" class="vl-btn" data-vl-camera-preset="0,15">Low view</button><button type="button" class="vl-btn" data-vl-camera-preset="0,75">High view</button><button type="button" class="vl-btn" data-vl-camera-reset>Reset view</button></div><label><span>Rotation <output data-camera-value="yaw">35°</output></span><input type="range" data-camera="yaw" min="-180" max="180" value="35"></label><label><span>Elevation <output data-camera-value="pitch">32°</output></span><input type="range" data-camera="pitch" min="15" max="75" value="32"></label><label><span>Zoom <output data-camera-value="zoom">100%</output></span><input type="range" data-camera="zoom" min=".65" max="1.5" step=".05" value="1"></label><p class="vl-camera-hint">Drag the diagram to orbit. Sliders offer the same controls with a keyboard.</p></div><p data-vl-view-status role="status"></p>';
    q('vl-diagram').before(views)
   }
   if(q('vl-paper'))q('vl-paper').value=paper;
@@ -301,6 +310,7 @@ function renderVisualLab(container,example){
    view='2d';workspace.querySelector('[data-vl-view]').value='2d';workspace.querySelector('[data-vl-camera]').hidden=true;workspace.querySelector('[data-vl-view-status]').textContent='Optional view unavailable. Showing the same state in 2D.';
    out=current.draw(s,get)
   }
+  diagram.toggleAttribute('data-vl-three',view==='3d');workspace.toggleAttribute('data-vl-3d-active',view==='3d');
   diagram.innerHTML=out.html;
   for(const wrap of diagram.querySelectorAll('.vl-table-wrap')){wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',current.title+' table')}
   for(const svg of diagram.querySelectorAll('svg'))if(!svg.getAttribute('aria-label')||svg.getAttribute('aria-label')==='Simulation diagram')svg.setAttribute('aria-label',current.title+' diagram, step '+(index+1));
@@ -341,18 +351,29 @@ function renderVisualLab(container,example){
   playing=true;const b=workspace.querySelector('[data-vl="play"]');b.textContent='Pause';b.setAttribute('aria-pressed','true');q('vl-explain').setAttribute('aria-live','off');record();
   timer=setInterval(()=>{if(!root.isConnected||destroyed){destroy();return}if(index<steps.length-1){index++;show()}if(index>=steps.length-1)stop()},Number(q('vl-speed').value)||700)
  }
+ on(root,'pointerdown',e=>{
+  const canvas=q('vl-diagram');if(view!=='3d'||e.button!==0||!e.isPrimary||!e.target.closest?.('svg')||!canvas?.contains(e.target))return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:camera.yaw,pitch:camera.pitch};
+  canvas.setPointerCapture?.(e.pointerId);e.preventDefault();
+ });
+ on(root,'pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id||view!=='3d')return;
+  const yaw=((drag.yaw+(e.clientX-drag.x)*.65+180)%360+360)%360-180,pitch=Math.max(15,Math.min(75,drag.pitch-(e.clientY-drag.y)*.4));
+  camera={...camera,yaw,pitch};syncCamera();if(!cameraFrame)cameraFrame=window.requestAnimationFrame(()=>{cameraFrame=0;if(view==='3d'&&!destroyed)renderDiagram()});
+ });
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])on(root,ev,e=>{if(drag?.id===e.pointerId){drag=null;if(cameraFrame){window.cancelAnimationFrame(cameraFrame);cameraFrame=0;if(view==='3d')renderDiagram()}}});
  on(root,'submit',e=>{
   if(e.target===q('vl-inputs')){e.preventDefault();rebuild(true)}
   else if(e.target.matches('[data-vl-pred-form]')){e.preventDefault();stop();if(dirty)return;const pred=prediction();if(!pred)return;const ok=P.check(pred,e.target.elements.prediction.value);q('vl-predict').querySelector('[data-vl-feedback]').textContent=(ok?'Correct. ':'Not quite. ')+'Answer: '+pred.answer+'. '+pred.why}
  });
  on(root,'input',e=>{
-  if(e.target.matches('[data-camera]')){camera[e.target.dataset.camera]=Number(e.target.value);renderDiagram();return}
+  if(e.target.matches('[data-camera]')){updateCamera({[e.target.dataset.camera]:Number(e.target.value)});return}
   if(e.target.closest('form[data-vl-pred-form]')){stop();return}
   if(e.target===q('vl-progress')){stop();if(!dirty){index=Number(e.target.value);show()}return}
   if(e.target.closest('[data-vl-id="vl-inputs"]')){stop();clearError();dirty=!draftEquals();status()}
  });
  on(root,'change',e=>{
-  if(e.target.matches('[data-vl-view]')){view=e.target.value;workspace.querySelector('[data-vl-camera]').hidden=view!=='3d';workspace.querySelector('[data-vl-view-status]').textContent='';renderDiagram();return}
+  if(e.target.matches('[data-vl-view]')){cancelDrag();view=e.target.value;workspace.querySelector('[data-vl-camera]').hidden=view!=='3d';workspace.querySelector('[data-vl-view-status]').textContent='';renderDiagram();return}
   if(e.target===q('vl-speed')&&playing)play();
   if(e.target===q('vl-paper')){paper=e.target.value;selection=null;teaching();status()}
   if(e.target.matches('[data-vl-context]')){selection=recordChoices().find(r=>r.id===e.target.value)||null;teaching();status()}
@@ -361,7 +382,8 @@ function renderVisualLab(container,example){
   const jump=e.target.closest('[data-vl-jump]');if(jump){const section=jump.dataset.vlJump==='teaching'?q('vl-teaching'):workspace.querySelector('.vl-settings');const heading=section?.querySelector('h3');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'instant'})}return}
   const tab=e.target.closest('[data-sim]');if(tab){const filter=root.querySelector('[data-vl-filter]').value;selection=records.find(r=>r.lab===tab.dataset.sim&&(r.subject===filter||r.paper===filter))||null;if(selection)paper=selection.paper;example=null;load(tab.dataset.sim);return}
   if(e.target.closest('[data-vl-revert]')){stop();for(const [id,v] of Object.entries(applied))q(id).value=v;clearError();dirty=false;status();return}
-  if(e.target.closest('[data-vl-camera-reset]')){camera={yaw:35,pitch:32,zoom:1};workspace.querySelectorAll('[data-camera]').forEach(el=>el.value=camera[el.dataset.camera]);renderDiagram();return}
+  const preset=e.target.closest('[data-vl-camera-preset]');if(preset){const [yaw,pitch]=preset.dataset.vlCameraPreset.split(',').map(Number);updateCamera({yaw,pitch});return}
+  if(e.target.closest('[data-vl-camera-reset]')){updateCamera({yaw:35,pitch:32,zoom:1});return}
   const code=e.target.closest('[data-vl-code]');if(code&&!dirty&&currentCodeIds().includes(code.dataset.vlLesson)){window.openLesson?.(code.dataset.vlLesson,code.dataset.vlCode);return}
   if(e.target.closest('[data-vl-library]')){const r=pilotRecord();if(r)window.GD_PREREQUISITES?.go({subject:r.subject,topic:r.topic});return}
   const k=e.target.closest('[data-vl]')?.dataset.vl;if(!k||dirty||!steps.length)return;

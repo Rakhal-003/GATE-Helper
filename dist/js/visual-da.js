@@ -42,15 +42,83 @@ function matrixDraw(s){
  return {html:svg(body,'XY projection of input and transformed vector; Z values are listed below')+'<p class="vl-bit-label">XY projection only. Input z = '+fmt(s.v[2])+'; current output z = '+fmt(s.partial[2])+'.</p>',metrics:metric('Input',vector(s.v))+metric('Partial image',vector(s.partial))+metric('Determinant',fmt(s.det))}
 }
 function matrix3d(s,get,camera={}){
- const yaw=(Number.isFinite(camera.yaw)?camera.yaw:35)*Math.PI/180,pitch=(Number.isFinite(camera.pitch)?camera.pitch:25)*Math.PI/180,zoom=Math.max(.7,Math.min(1.2,Number(camera.zoom)||1))
- const r=Math.max(1,...s.v.map(Math.abs),...s.terms.flat().map(Math.abs),...s.out.map(Math.abs)),sc=67*zoom/r
- // Orthographic projection: rotate about original z then camera x. Numeric model state is identical to the 2D view.
- const p=([x,y,z])=>{const u=Math.cos(yaw)*x-Math.sin(yaw)*y,w=Math.sin(yaw)*x+Math.cos(yaw)*y;return [240+sc*u,150-sc*(Math.sin(pitch)*w+Math.cos(pitch)*z)]}
- let body='';for(let i=0;i<3;i++){const a=[0,0,0],b=[0,0,0];a[i]=-r;b[i]=r;body+=line(p(a),p(b),'var(--muted)',1.5,'3 3');const tip=p(b);body+=text(tip[0]+5,tip[1]-5,['x','y','z'][i])}
- body+=arrow(p,[0,0,0],s.v,'var(--blue)')
- if(s.stage)body+=arrow(p,[0,0,0],s.partial,'var(--orange)')
- body+=text(240,290,'Orthographic 3D · blue input, orange partial image')
- return {html:svg(body,'Software projected 3D x, y, z axes, input and partial output')+'<p class="vl-bit-label">The camera only changes the projection, not the matrix or result.</p>',metrics:metric('Input',vector(s.v))+metric('Partial image',vector(s.partial))+metric('Determinant',fmt(s.det))}
+ // The camera rotates the view only: every world point is an exact vector in the model.
+ const finite=(n,f,lo,hi)=>Number.isFinite(Number(n))?Math.max(lo,Math.min(hi,Number(n))):f
+ const yaw=finite(camera.yaw,35,-180,180)*Math.PI/180,pitch=finite(camera.pitch,32,15,75)*Math.PI/180,zoom=finite(camera.zoom,1,.65,1.5)
+ const sin=Math.sin,cos=Math.cos,origin=[0,0,0],axes=[[1,0,0],[0,1,0],[0,0,1]]
+ const mul=(v,n)=>v.map(x=>x*n),add=(a,b)=>a.map((x,i)=>x+b[i]),map=v=>s.matrix.map(row=>row.reduce((sum,x,i)=>sum+x*v[i],0))
+ const cube=Array.from({length:8},(_,i)=>[i&1,(i>>1)&1,(i>>2)&1]),image=cube.map(map)
+ const faces=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]]
+ const edges=[];for(let i=0;i<8;i++)for(const bit of [1,2,4])if(!(i&bit))edges.push([i,i|bit])
+ let cursor=origin
+ const chain=s.terms.map(term=>{const before=cursor;cursor=add(before,term);return [before,cursor]})
+ // Include all potential geometry in the fit so the coordinate scale stays fixed throughout the steps.
+ const world=[origin,s.v,s.out,...chain.flat(),...cube,...image]
+ const max=Math.max(1,...world.flat().map(Math.abs)),r=Math.ceil(max)
+ const projectRaw=([x,y,z])=>{
+  const u=cos(yaw)*x-sin(yaw)*y,w=sin(yaw)*x+cos(yaw)*y
+  return [u,-(sin(pitch)*w+cos(pitch)*z),-cos(pitch)*w+sin(pitch)*z]
+ }
+ const bounds=[...world,...axes.flatMap(e=>[mul(e,r),mul(e,-r)]),...[-r,r].flatMap(x=>[-r,r].map(y=>[x,y,0]))].map(projectRaw)
+ const halfX=Math.max(1,...bounds.map(p=>Math.abs(p[0]))),halfY=Math.max(1,...bounds.map(p=>Math.abs(p[1])))
+ const W=480,H=360,scale=Math.min(199/halfX,137/halfY)*(.56+.44*(zoom-.65)/.85)
+ const p=v=>{const [u,w,d]=projectRaw(v);return [W/2+u*scale,H/2+w*scale,d]}
+ const xy=v=>p(v).slice(0,2),depth=v=>p(v)[2],average=vs=>vs.reduce((sum,v)=>sum+depth(v),0)/vs.length
+ const coords=ps=>ps.map(q=>q.map(v=>v.toFixed(2)).join(',')).join(' ')
+ const edge=(a,b,color,width=1.5,dash='',opacity=1)=>'<g opacity="'+opacity+'">'+line(xy(a),xy(b),color,width,dash)+'</g>'
+ let body='<rect x="8" y="8" width="464" height="344" rx="11" fill="var(--surface)" stroke="var(--border)"/>'
+ // Subtle floor grid, evenly spaced in world coordinates. Bounded to eight divisions.
+ const stride=Math.max(1,Math.ceil(r/4))
+ for(let k=-Math.floor(r/stride)*stride;k<=r;k+=stride)if(k!==0){
+  body+=edge([-r,k,0],[r,k,0],'var(--border)',1)+edge([k,-r,0],[k,r,0],'var(--border)',1)
+ }
+ const axisLabels=[]
+ axes.forEach((e,i)=>{
+  const neg=mul(e,-r),pos=mul(e,r)
+  body+=edge(neg,origin,'var(--muted)',1,'4 4',.8)+edge(origin,pos,'var(--muted)',1.5)
+  const q=xy(pos),o=xy(origin),dx=q[0]-o[0],dy=q[1]-o[1],len=Math.hypot(dx,dy)
+  if(len>3){const ux=dx/len,uy=dy/len;body+=line(q,[q[0]-6*ux+3*uy,q[1]-6*uy-3*ux],'var(--muted)',1.4)+line(q,[q[0]-6*ux-3*uy,q[1]-6*uy+3*ux],'var(--muted)',1.4)}
+  for(const k of [-r,r]){const a=xy(mul(e,k));const nx=len?dy/len*3:3,ny=len?-dx/len*3:0;body+=line([a[0]-nx,a[1]-ny],[a[0]+nx,a[1]+ny],'var(--muted)',1)}
+  axisLabels.push({at:q,label:['x','y','z'][i],dx:dx||1,dy:dy||1})
+ })
+ // Render the transformed unit cube after the three-column sum. Painter ordering handles rotation;
+ // degenerate faces have zero projected area and are omitted, rather than implying a volume.
+ if(s.stage===3){
+  const area=vs=>Math.abs(vs.reduce((sum,q,i)=>{const n=vs[(i+1)%vs.length];return sum+q[0]*n[1]-q[1]*n[0]},0))/2
+  const ordered=faces.map((face,i)=>{const points=face.map(j=>image[j]);return {i,points:points.map(xy),d:average(points)}}).filter(f=>area(f.points)>.05).sort((a,b)=>a.d-b.d||a.i-b.i)
+  if(s.det!==0)for(const f of ordered)body+='<polygon data-matrix-face="'+f.i+'" data-depth="'+f.d.toFixed(6)+'" points="'+coords(f.points)+'" fill="var(--orange)" fill-opacity=".16" stroke="none"/>'
+  // Back edges are faded, front edges stronger; depth is from the camera, not from z alone.
+  const sorted=edges.map(([i,j])=>({a:image[i],b:image[j],d:average([image[i],image[j]])})).sort((a,b)=>a.d-b.d)
+  const mid=average(image)
+  for(const e of sorted)if(e.a.some((x,i)=>x!==e.b[i]))body+='<g data-matrix-image-edge="">'+edge(e.a,e.b,'var(--orange)',1.5,e.d<mid?'3 3':'',e.d<mid?.52:.88)+'</g>'
+ }
+ // Ghost original cube is always a reference. It never supplies an actual prediction answer.
+ for(const [i,j] of edges)body+='<g data-matrix-original-edge="">'+edge(cube[i],cube[j],'var(--blue)',1.25,'3 3',.7)+'</g>'
+ body+=arrow(xy,origin,s.v,'var(--blue)')
+ for(let i=0;i<s.stage;i++)body+='<g data-matrix-column="'+(i+1)+'">'+arrow(xy,...chain[i],'var(--green)')+'</g>'
+ if(s.stage)body+=arrow(xy,origin,s.partial,'var(--orange)')
+ // Small collision-aware labels stay inside the frame, even at high zoom or an edge-on view.
+ const occupied=[]
+ function label(at,value,dx=1,dy=-1,color='var(--text)'){
+  const len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len,w=Math.max(13,value.length*8+6),h=19
+  const trial=[[ux*15,uy*15],[0,-17],[17,0],[0,17],[-17,0],[18,-16],[-18,-16],[18,16],[-18,16],[0,-34],[0,34],[34,0],[-34,0]]
+  let chosen
+  for(const [ox,oy] of trial){
+   const x=Math.max(17+w/2,Math.min(W-17-w/2,at[0]+ox)),y=Math.max(18+h/2,Math.min(H-18-h/2,at[1]+oy))
+   const box=[x-w/2,y-h/2,x+w/2,y+h/2]
+   if(!occupied.some(b=>box[0]<b[2]+2&&box[2]+2>b[0]&&box[1]<b[3]+2&&box[3]+2>b[1])){chosen={x,y,box};break}
+  }
+  if(!chosen)return
+  occupied.push(chosen.box)
+  body+='<text x="'+chosen.x.toFixed(2)+'" y="'+(chosen.y+4).toFixed(2)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+color+'" stroke="var(--surface)" stroke-width="3" paint-order="stroke">'+esc(value)+'</text>'
+ }
+ const o=xy(origin),v=xy(s.v),result=xy(s.partial)
+ label(v,'v',v[0]-o[0],v[1]-o[1])
+ if(s.stage)label(result,s.stage===3?'Av':'sum',result[0]-o[0],result[1]-o[1])
+ for(const a of axisLabels)label(a.at,a.label,a.dx,a.dy)
+ label(o,'0',-1,1)
+ const note=s.stage===3?(s.det===0?'The mapped cube loses volume (determinant is zero).':'The mapped unit cube has volume |det A| = '+fmt(Math.abs(s.det))+(s.det<0?'; orientation is reversed.':'; orientation is preserved.')):'Add each scaled column head-to-tail. The transformed cube appears after the last column.'
+ return {html:svg(body,'Orthographic coordinate diagram: dashed input unit cube, input vector v, '+(s.stage?'scaled-column sum and current image':'no columns added yet')+(s.stage===3?', mapped unit cube':'')+'; all axis scales are equal','0 0 '+W+' '+H)+'<p class="vl-bit-label">Blue dotted: unit cube · Blue arrow: v · Green: scaled columns · Orange: '+(s.stage===3?'Av and mapped cube':'partial sum')+'</p><p class="vl-surface-note">Axis extent: −'+fmt(r)+' to '+fmt(r)+' on each axis. '+esc(note)+' Camera movement changes only the projection.</p>',metrics:metric('Input',vector(s.v))+metric('Partial image',vector(s.partial))+metric('Determinant',fmt(s.det))}
 }
 function binomialSteps(get){
  const n=num(get,'vl-bin-n',1,12,true),p=num(get,'vl-bin-p',0,1);let total=0,choose=1,steps=[{n,p,k:-1,masses:[],cdf:0,message:'A binomial count records successes in n independent trials.'}],masses=[]

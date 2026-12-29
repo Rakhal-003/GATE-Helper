@@ -9,7 +9,7 @@ const plain=v=>JSON.parse(JSON.stringify(v));
 const eq=(a,b)=>assert.deepEqual(plain(a),b);
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,JSON.stringify([a,b]));
 test('extra teaching records map exact topics; CS and DA database records remain distinct',()=>{
- assert.equal(E.simulations.length,4);assert.equal(E.records.length,5);
+ assert.equal(E.simulations.length,4);assert.equal(E.records.length,7);
  assert.equal(new Set(E.records.map(r=>r.id)).size,E.records.length);
  for(const r of E.records){const s=window.SYLLABUS.find(s=>s.id===r.subject);assert.equal(s?.track,r.paper,r.id);assert.ok(s.topics.some(t=>t.id===r.topic),r.topic);assert.ok(E.simulations.some(s=>s.id===r.lab));assert.ok(r.question.startsWith('Original GATE-style'));for(const k of ['intro','why','example','answer','trap','algorithm','formula','source'])assert.ok(r[k].length>12,k);}
  const db=E.records.filter(r=>r.lab==='relational-join');assert.notEqual(db[0].intro,db[1].intro);assert.notEqual(db[0].question,db[1].question);

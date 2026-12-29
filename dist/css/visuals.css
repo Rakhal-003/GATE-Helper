@@ -266,3 +266,49 @@
 .vl-settings h3,.vl-teach-head h3{scroll-margin-top:calc(var(--topbar-height,72px) + 1rem)}
 @container (max-width:719px){.vl-text-action{min-height:44px}}
 .vl-context[hidden]{display:none}
+
+/* Learn directly in the lab: separate lesson and experiment workspaces. */
+.vl-catalog-mode:has([data-vl-kind="depth"]){display:flex;flex-wrap:wrap}
+.vl-catalog-mode:has([data-vl-kind="depth"]) .vl-btn{flex:1 1 62px}
+.vl-depth-scroll{max-height:230px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:.2rem}
+.vl-depth-list{display:grid;gap:.35rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vl-depth-scroll[hidden],.vl-learn-workspace[hidden],.vl-workspace[hidden]{display:none!important}
+.vl-topic-button[aria-pressed=true]{border-color:var(--orange-ink);background:var(--orange-soft);box-shadow:inset 3px 0 var(--orange-ink)}
+.vl-learn-workspace{min-width:0}
+.depth-reader{border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden;min-width:0}
+.depth-header{padding:clamp(1rem,3vw,1.8rem);border-bottom:1px solid var(--border);background:var(--surface2)}
+.depth-breadcrumb{font-size:.78rem;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+.depth-header h2{font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.22;letter-spacing:-.035em;overflow-wrap:anywhere;margin:.65rem 0}
+.depth-header h2:focus{outline:none}
+.depth-header h2:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.depth-header-actions,.depth-related-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem}
+.depth-reader-body{padding:clamp(.85rem,3vw,1.65rem);min-width:0}
+.depth-reader .concept-lesson{border:0;padding:0;margin:0}
+.depth-reader .concept-lesson>summary{font-weight:700;font-size:1.12rem}
+.depth-reader .concept-lessons>h4{margin:0 0 .65rem}
+.depth-reader .concept-lesson p,.depth-reader .concept-lesson li,.depth-reader .course-section p,.depth-reader .course-section li{font-size:1rem;line-height:1.75;max-width:76ch;color:var(--text)}
+.depth-reader .concept-figure{max-height:360px}
+.depth-reader .course-chapter{max-width:76ch;margin-inline:auto}
+.depth-related{border-top:1px solid var(--border);padding-top:1rem;margin-top:1.5rem}
+.depth-related h3{font-size:1rem;margin:0}
+@media(min-width:1050px){.vl-depth-list{grid-template-columns:minmax(0,1fr)}.vl-depth-scroll{max-height:clamp(200px,calc(100vh - 405px),650px)}}
+@media(max-width:540px){.vl-depth-list{grid-template-columns:1fr}.vl-depth-scroll{max-height:156px}.depth-reader-body{padding:.7rem}.depth-header-actions .vl-btn{min-height:44px}}
+
+/* Interactive 3D controls and large, calm diagram stage. */
+.vl-camera-presets{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.35rem}
+.vl-camera-presets .vl-btn{min-height:36px;font-size:.78rem}
+.vl-views [data-vl-camera] label>span{display:flex;justify-content:space-between;gap:.3rem;align-items:baseline;flex-wrap:wrap}
+.vl-views output{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.8rem;font-weight:500}
+.vl-camera-hint{grid-column:1/-1;font-size:.79rem;margin:0!important}
+.vl-canvas[data-vl-three]{background:radial-gradient(ellipse at 50% 48%,var(--surface),var(--surface2));border-color:var(--border)}
+.vl-canvas[data-vl-three] svg{cursor:grab;touch-action:none;user-select:none;max-height:480px}
+.vl-canvas[data-vl-three] svg:active{cursor:grabbing}
+.vl-focus .vl-canvas[data-vl-three] svg{max-height:65vh}
+@media(max-width:540px){.vl-camera-presets .vl-btn{min-height:44px;flex:1 1 80px}.vl-canvas[data-vl-three] svg{max-height:350px}}
+/* Give spatial models the full lesson width instead of compressing the plot
+   alongside the settings rail. The settings remain directly below the stage. */
+.vl-workspace[data-vl-3d-active] .vl-work-grid{grid-template-columns:minmax(0,1fr)}
+.vl-workspace[data-vl-3d-active] .vl-canvas svg{max-height:560px}
+.vl-workspace[data-vl-3d-active] .vl-settings form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.45rem .75rem}
+.vl-workspace[data-vl-3d-active] .vl-settings :is(.vl-form-actions,.vl-error){grid-column:1/-1}
+@media(max-width:540px){.vl-workspace[data-vl-3d-active] .vl-canvas svg{max-height:350px}}

@@ -40,25 +40,25 @@ Review missing diagram. Existing practice items — 1. Use the key `cs-math/recu
 
 **Engineering Mathematics · Matrices, determinants & linear systems**
 
-Review missing diagram, simulator. Existing practice items — 7. Use the key `cs-math/matrices`.
+Review missing diagram. Existing practice items — 7. Use the key `cs-math/matrices`.
 
 ## cs-math-eigen
 
 **Engineering Mathematics · Eigenvalues, eigenvectors & LU decomposition**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `cs-math/eigen`.
+Review missing diagram. Existing practice items — 1. Use the key `cs-math/eigen`.
 
 ## cs-math-limits
 
 **Engineering Mathematics · Limits, continuity & differentiation**
 
-Review missing diagram, simulator. Existing practice items — 2. Use the key `cs-math/limits`.
+Review missing diagram. Existing practice items — 2. Use the key `cs-math/limits`.
 
 ## cs-math-extrema
 
 **Engineering Mathematics · Maxima & minima**
 
-Review missing diagram, simulator. Existing practice items — 2. Use the key `cs-math/extrema`.
+Review missing diagram. Existing practice items — 2. Use the key `cs-math/extrema`.
 
 ## cs-math-mvt
 
@@ -70,13 +70,13 @@ Review missing diagram, simulator. Existing practice items — 2. Use the key `c
 
 **Engineering Mathematics · Random variables & core distributions**
 
-Review missing diagram, simulator. Existing practice items — 2. Use the key `cs-math/rv`.
+Review missing diagram. Existing practice items — 2. Use the key `cs-math/rv`.
 
 ## cs-math-stats
 
 **Engineering Mathematics · Mean, median, mode & standard deviation**
 
-Review missing diagram, simulator. Existing practice items — 2. Use the key `cs-math/stats`.
+Review missing diagram. Existing practice items — 2. Use the key `cs-math/stats`.
 
 ## cs-dl-seq
 
@@ -424,7 +424,7 @@ Review missing diagram. Existing practice items — 10. Use the key `da-prob/rv`
 
 **Probability & Statistics · PMF, PDF & CDF**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `da-prob/pmf-pdf`.
+Review missing diagram. Existing practice items — 1. Use the key `da-prob/pmf-pdf`.
 
 ## da-prob-extra-dist
 
@@ -444,12 +444,6 @@ Review missing simulator. Existing practice items — 1. Use the key `da-prob/cl
 
 Review missing simulator. Existing practice items — 2. Use the key `da-prob/tests`.
 
-## da-la-spaces
-
-**Linear Algebra · Vector spaces & subspaces**
-
-Review missing simulator. Existing practice items — 9. Use the key `da-la/spaces`.
-
 ## da-la-dependence
 
 **Linear Algebra · Linear dependence & independence**
@@ -462,17 +456,11 @@ Review missing diagram, simulator. Existing practice items — 2. Use the key `d
 
 Review missing diagram. Existing practice items — 2. Use the key `da-la/eigen`.
 
-## da-la-special
-
-**Linear Algebra · Projection, orthogonal, idempotent & partitioned matrices**
-
-Review missing simulator. Existing practice items — 1. Use the key `da-la/special`.
-
 ## da-la-quadratic
 
 **Linear Algebra · Quadratic forms**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `da-la/quadratic`.
+Review missing diagram. Existing practice items — 1. Use the key `da-la/quadratic`.
 
 ## da-la-gaussian
 
@@ -491,12 +479,6 @@ Review missing simulator. Existing practice items — 1. Use the key `da-la/svd`
 **Calculus & Optimization · Functions of a single variable**
 
 Review missing diagram, simulator. Existing practice items — 2. Use the key `da-opt/functions`.
-
-## da-opt-extrema
-
-**Calculus & Optimization · Maxima & minima**
-
-Review missing simulator. Existing practice items — 2. Use the key `da-opt/extrema`.
 
 ## da-opt-taylor
 

@@ -176,8 +176,132 @@ function svmDraw(s){
  if(s.phase>=2){const projection=[s.x-s.score*s.w1/s.norm**2,s.y-s.score*s.w2/s.norm**2];if(projection.every(v=>v>=lo&&v<=hi))b+=line(p([s.x,s.y]),p(projection),'var(--green)',2,'3 3')+dot(p(projection),'var(--green)',4)}
  return {html:svg(b,'Linear decision boundary, point, perpendicular projection when in viewport, and canonical margin lines')+'<p class="vl-bit-label">Solid blue: score 0. Dashed orange: score ±1 (final step). Boundaries outside the viewport are not drawn.</p>',metrics:metrics([['Score',s.phase>=1?fmt(s.score):'—'],['Signed distance',s.phase>=2?fmt(s.distance):'—'],['Margin width',s.phase>=3?fmt(s.margin):'—']])}
 }
+function binomialSteps(get){
+ const n=num(get,'binomial','n',1,12,true),p=num(get,'binomial','p',0,1),k=num(get,'binomial','k',0,n,true)
+ const choose=(n,k)=>{let c=1;for(let i=1;i<=k;i++)c=c*(n-i+1)/i;return c}
+ const mass=Array.from({length:n+1},(_,j)=>choose(n,j)*p**j*(1-p)**(n-j)),coefficient=choose(n,k),cdf=mass.slice(0,k+1).reduce((a,b)=>a+b,0),core={n,p,k,mass,coefficient,cdf,mean:n*p,variance:n*p*(1-p)}
+ return [
+ snapshot(core,0,'Each independent trial has success probability p. X counts successes, so X is an integer from 0 to n.',[['Trials n',n],['Success probability p',p],['Target successes k',k]]),
+ snapshot(core,1,'Choose which k trials succeed. There are C(n,k) distinct success-position patterns.',[['C(n,k)',coefficient]],numberQ('How many patterns contain exactly k successes?',coefficient)),
+ snapshot(core,2,'Each pattern has probability pᵏ(1−p)ⁿ⁻ᵏ. Multiply by the number of disjoint patterns to obtain the mass at k.',[['Pattern probability',fmt(p**k*(1-p)**(n-k))],['P(X=k)',fmt(mass[k])]],numberQ('Predict P(X=k).',mass[k])),
+ snapshot(core,3,'P(X≤k) adds all disjoint masses from 0 through k. A CDF is a cumulative sum, not the mass at k.',[['P(X≤k)',fmt(cdf)],['P(X>k)',fmt(1-cdf)]],numberQ('Predict P(X≤k).',cdf)),
+ snapshot(core,4,'The count is a sum of independent Bernoulli indicators. Expectation adds; independence makes their variances add.',[['E[X]',fmt(n*p)],['Var(X)',fmt(n*p*(1-p))]],numberQ('Predict E[X].',n*p))]
+}
+function binomialDraw(s){
+ const {p}=plot(-.5,s.n+.5,0,1);let body=line(p([-.5,0]),p([s.n+.5,0]))+line(p([-.5,0]),p([-.5,1]))+text(36,250,'0','end')+text(36,40,'1','end')+text(42,22,'Probability','start')+text(239,288,'Number of successes')
+ for(let j=0;j<=s.n;j++){
+  const a=p([j,0]),b=p([j,s.phase>=2?s.mass[j]:0]),w=Math.min(23,300/(s.n+1)),selected=s.phase===2&&j===s.k||s.phase>=3&&j<=s.k
+  body+='<rect x="'+(a[0]-w/2)+'" y="'+b[1]+'" width="'+w+'" height="'+(a[1]-b[1])+'" rx="2" fill="'+(selected?'var(--orange)':'var(--blue)')+'"/>'+text(a[0],260,j)
+ }
+ return {html:svg(body,'Binomial probability masses. Orange bars show '+(s.phase===2?'the selected count':s.phase>=3?'counts at or below k':'no selected mass yet'))+'<p class="vl-bit-label">'+(s.phase<2?'Predict before the probability bars appear.':s.phase===2?'Orange: exactly k successes.':'Orange: all counts from 0 through k; sum their masses.')+'</p>',metrics:metrics([['P(X=k)',s.phase>=2?fmt(s.mass[s.k]):'—'],['P(X≤k)',s.phase>=3?fmt(s.cdf):'—'],['E[X]',s.phase>=4?fmt(s.mean):'—'],['Var(X)',s.phase>=4?fmt(s.variance):'—']])}
+}
+function densitySteps(get){
+ const kind=get(key('density','kind')),parameter=num(get,'density','parameter',.25,5),lo=num(get,'density','lo',0,10),hi=num(get,'density','hi',lo,10)
+ if(!['uniform','exponential'].includes(kind))throw Error('Select a supported distribution.')
+ const uniform=kind==='uniform',cdf=x=>uniform?Math.min(1,Math.max(0,x/parameter)):1-Math.exp(-parameter*x),mass=cdf(hi)-cdf(lo),mean=uniform?parameter/2:1/parameter,variance=uniform?parameter**2/12:1/parameter**2,core={kind,parameter,lo,hi,mass,mean,variance,lowerCDF:cdf(lo),upperCDF:cdf(hi)}
+ return [
+ snapshot(core,0,'A continuous random variable uses density. Probability comes from area, not the density height at one point.',[['Distribution',kind],['Parameter',parameter],['Interval',lo+' to '+hi]]),
+ snapshot(core,1,uniform?'For uniform [0,L], constant density 1/L integrates to 1. Outside [0,L] it is zero.':'For exponential rate λ, density λe^(−λx) on x≥0 integrates to 1.',[['Density at zero',fmt(uniform?1/parameter:parameter)],['Total area',1]],numberQ('What is the density at x=0?',uniform?1/parameter:parameter)),
+ snapshot(core,2,'Use F(b)−F(a) for the probability of the interval. Both distributions assign zero probability to an exact point.',[['F(a)',fmt(cdf(lo))],['F(b)',fmt(cdf(hi))],['Interval probability',fmt(mass)]],numberQ('Predict P(a≤X≤b).',mass)),
+ snapshot(core,3,'Mean and variance describe the location and spread. The parameter changes both the density shape and the summary values.',[['Mean',fmt(mean)],['Variance',fmt(variance)]],numberQ('Predict the mean.',mean))]
+}
+function densityDraw(s){
+ const u=s.kind==='uniform',L=s.parameter,xmax=Math.max(s.hi+.3,u?L+.3:5/L,1),height=u?1/L:L,{p,base}=plot(0,xmax,0,height*1.15,'x','Density'),f=x=>u?(x<=L?1/L:0):L*Math.exp(-L*x)
+ let body=base
+ if(s.phase>=1){
+  const curve=u?[p([0,1/L]),p([L,1/L]),p([L,0]),p([xmax,0])]:series(p,f,0,xmax,100)
+  if(s.phase>=2){const upper=u?Math.min(s.hi,L):s.hi;if(upper>s.lo){const region=[p([s.lo,0]),...series(p,f,s.lo,upper,60),p([upper,0])];body+='<polygon points="'+region.map(v=>v.join(',')).join(' ')+'" fill="var(--orange)" fill-opacity=".45"/>'}}
+  body+=path(curve)
+ }
+ if(s.phase>=2){for(const x of [...new Set([s.lo,s.hi])])body+=line(p([x,0]),p([x,height*1.08]),'var(--orange-ink)',1.4,'4 4')}
+ return {html:svg(body,'Density curve with shaded interval probability once revealed')+'<p class="vl-bit-label">'+(s.phase<2?'Predict the probability before the area is highlighted.':'Orange area represents the interval probability.')+'</p>',metrics:metrics([['F(a)',s.phase>=2?fmt(s.lowerCDF):'—'],['F(b)',s.phase>=2?fmt(s.upperCDF):'—'],['Probability',s.phase>=2?fmt(s.mass):'—'],['Mean',s.phase>=3?fmt(s.mean):'—'],['Variance',s.phase>=3?fmt(s.variance):'—']])}
+}
+// Orthographic camera keeps numerical states independent of the image orientation.
+const V3={
+ add:(a,b)=>a.map((v,i)=>v+b[i]),sub:(a,b)=>a.map((v,i)=>v-b[i]),scale:(a,k)=>a.map(v=>v*k),
+ dot:(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0),cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],
+ norm:a=>Math.hypot(...a)
+}
+const unit=a=>V3.scale(a,1/V3.norm(a))
+function camera3(camera={},extent=1){
+ const safe=(v,lo,hi,d)=>Number.isFinite(Number(v))?Math.min(hi,Math.max(lo,Number(v))):d
+ const yaw=safe(camera.yaw,-180,180,35)*Math.PI/180,pitch=safe(camera.pitch,15,75,32)*Math.PI/180,scale=142*safe(camera.zoom,.65,1.5,1)/Math.max(extent,.01)
+ const convert=([x,y,z])=>{const side=x*Math.cos(yaw)-y*Math.sin(yaw),dep=x*Math.sin(yaw)+y*Math.cos(yaw);return [260+scale*side,220+scale*(dep*Math.sin(pitch)-z*Math.cos(pitch)),dep*Math.cos(pitch)+z*Math.sin(pitch)]}
+ return {p:v=>convert(v).slice(0,2),depth:v=>convert(v)[2]}
+}
+const pointsAttr=ps=>ps.map(p=>p.map(n=>n.toFixed(2)).join(',')).join(' ')
+const poly3=(ps,fill,stroke='var(--border)',opacity=1)=>'<polygon points="'+pointsAttr(ps)+'" fill="'+fill+'" fill-opacity="'+opacity+'" stroke="'+stroke+'" stroke-width=".7"/>'
+const mean3=ps=>V3.scale(ps.reduce(V3.add,[0,0,0]),1/ps.length)
+const vecFmt=v=>'('+v.map(fmt).join(', ')+')'
+function projectionSteps(get){
+ const v=['x','y','z'].map(k=>num(get,'plane',k,-4,4)),n=['nx','ny','nz'].map(k=>num(get,'plane',k,-3,3))
+ const nn=V3.dot(n,n);if(nn<.0001)throw Error('The plane normal must be nonzero.')
+ const vn=V3.dot(v,n),q=V3.sub(v,V3.scale(n,vn/nn)),r=V3.sub(v,q),dist=vn/Math.sqrt(nn)
+ const core={v,n,q,r,nn,vn,dist}
+ return [
+ snapshot(core,0,'A plane through the origin consists of every vector perpendicular to its nonzero normal n.',[['Point v',vecFmt(v)],['Plane normal n',vecFmt(n)]]),
+ snapshot(core,1,'The dot product measures how much of v points in the normal direction. Divide by ‖n‖² to get the scalar multiple of n.',[['v·n',fmt(vn)],['n·n',fmt(nn)],['Coefficient',fmt(vn/nn)]],numberQ('Predict v·n.',vn)),
+ snapshot(core,2,'Subtract the normal component from v to obtain the closest point q in the plane. Now n·q=0.',[['Normal component',vecFmt(r)],['Projection q',vecFmt(q)],['n·q',fmt(V3.dot(n,q))]],numberQ('Predict the z-coordinate of the projected point.',q[2])),
+ snapshot(core,3,'The residual v−q is orthogonal to the plane, so its length is the shortest distance to the plane. Projecting q again leaves q unchanged.',[['Signed distance',fmt(dist)],['Distance',fmt(Math.abs(dist))],['Projection length',fmt(V3.norm(q))]],numberQ('Predict the distance from v to the plane.',Math.abs(dist)))]
+}
+function projectionMetrics(s){return metrics([['v',vecFmt(s.v)],['v·n',s.phase>=1?fmt(s.vn):'—'],['Projected point',s.phase>=2?vecFmt(s.q):'—'],['Distance',s.phase>=3?fmt(Math.abs(s.dist)):'—']])}
+function projection2d(s){
+ const q=V3.norm(s.q),d=s.dist,span=Math.max(1,Math.hypot(q,d)),scale=90/span,O=[112,150],xy=(x,y)=>[O[0]+x*scale,O[1]-y*scale],point=xy(q,d),foot=xy(q,0)
+ let body=line([30,150],[440,150],'var(--muted)',2)+line([112,30],[112,270],'var(--border)',1)+text(420,170,'plane')+text(112,23,'normal')+dot(point,'var(--orange)')+text(point[0]+12,point[1]-10,'v','start')
+ if(s.phase>=2){body+=line(O,foot,'var(--blue)',3)+line(foot,point,'var(--green)',2,'5 4')+dot(foot,'var(--blue)')+text(foot[0]+12,foot[1]+22,'q','start');if(q>.01&&Math.abs(d)>.01)body+=path([xy(q-.12*span,0),xy(q-.12*span,Math.sign(d)*.12*span),xy(q,Math.sign(d)*.12*span)],'var(--text)')}
+ return {html:svg(body,'Orthogonal cross-section through the point and normal; projection foot appears at step three')+'<p class="vl-surface-note">2D cross-section: horizontal length is the length of the in-plane projection, not a Cartesian x-coordinate.</p>',metrics:projectionMetrics(s)}
+}
+function projection3d(s,get,camera){
+ const n=unit(s.n),seed=Math.abs(n[2])<.8?[0,0,1]:[1,0,0],u=unit(V3.cross(n,seed)),w=V3.cross(n,u),extent=Math.max(1.8,V3.norm(s.v)*1.13)
+ const plane=(a,b)=>V3.add(V3.scale(u,a*extent),V3.scale(w,b*extent))
+ const {p,depth}=camera3(camera,extent*Math.SQRT2)
+ const corners=[plane(-1,-1),plane(1,-1),plane(1,1),plane(-1,1)]
+ let body=poly3(corners.map(p),'var(--blue)', 'var(--blue-ink)',.14)
+ for(let i=-4;i<=4;i++){const t=i/4;body+=line(p(plane(-1,t)),p(plane(1,t)),'var(--blue-ink)',.65)+line(p(plane(t,-1)),p(plane(t,1)),'var(--blue-ink)',.65)}
+ const O=[0,0,0];for(const [i,label] of [[0,'x'],[1,'y'],[2,'z']]){const a=[0,0,0];a[i]=extent;body+=line(p(O),p(a),'var(--muted)',1.2,'3 3')+text(p(a)[0],p(a)[1]+12,label)}
+ const normal=V3.scale(n,extent*.85);body+=line(p(O),p(normal),'var(--muted)',2,'5 3')+text(p(normal)[0],p(normal)[1]-12,'n')
+ body+=line(p(O),p(s.v),'var(--orange-ink)',3)+dot(p(s.v),'var(--orange)')+text(p(s.v)[0]+13,p(s.v)[1]-9,'v','start')
+ if(s.phase>=2){body+=line(p(O),p(s.q),'var(--blue-ink)',3)+line(p(s.q),p(s.v),'var(--green-ink)',2,'5 3')+dot(p(s.q),'var(--blue)')+text(p(s.q)[0]-9,p(s.q)[1]+16,'q','end')}
+ if(s.phase===3&&Math.abs(s.dist)<1e-10)body+=text(260,410,'v already lies in the plane')
+ return {html:svg(body,'Rotatable three-dimensional plane, normal vector, input point and orthogonal projection','0 0 520 440')+'<p class="vl-surface-note">Blue grid: n·x=0. Orange: input vector v. Blue: projection q. Dashed green: shortest residual (after step 3). Angles in the projected screen view are not exact.</p>',metrics:projectionMetrics(s)}
+}
+function quadSteps(get){
+ const [a,b,c]=['a','b','c'].map(k=>num(get,'quad',k,-3,3,true)),[x,y]=['x','y'].map(k=>num(get,'quad',k,-2,2))
+ const det=a*c-b*b,trace=a+c,disc=Math.hypot(a-c,2*b),eigen=[(trace+disc)/2,(trace-disc)/2]
+ const kind=det<0?'indefinite':det>0?(a>0?'positive definite':'negative definite'):trace>0?'positive semidefinite':trace<0?'negative semidefinite':'zero form'
+ const q=a*x*x+2*b*x*y+c*y*y,core={a,b,c,x,y,det,trace,eigen,kind,q}
+ return [
+ snapshot(core,0,'A symmetric 2×2 matrix defines a quadratic form q(x,y)=ax²+2bxy+cy². Evaluate it at a chosen vector.',[['A','['+a+', '+b+'; '+b+', '+c+']'],['Vector',vecFmt([x,y])]]),
+ snapshot(core,1,'Compute the three terms and add them. The height above or below zero represents the sign of q.',[['ax²',fmt(a*x*x)],['2bxy',fmt(2*b*x*y)],['cy²',fmt(c*y*y)],['q',fmt(q)]],numberQ('Predict q at the chosen vector.',q)),
+ snapshot(core,2,'Find the eigenvalues from the characteristic polynomial λ²−tr(A)λ+det(A)=0. Their signs determine the overall form.',[['det(A)',det],['tr(A)',trace],['Eigenvalues',vecFmt(eigen)]],numberQ('Predict det(A).',det)),
+ snapshot(core,3,'Classify every direction using eigenvalues: mixed signs mean a saddle; all positive or negative mean bowl or dome; zeros permit flat directions.',[['Classification',kind],['Eigenvalues',vecFmt(eigen)]],wordQ('Predict the classification (e.g. indefinite, positive definite, positive semidefinite, zero form).',kind))]
+}
+const quadValue=(s,x,y)=>s.a*x*x+2*s.b*x*y+s.c*y*y
+const quadRange=s=>Math.max(1,4*(Math.abs(s.a)+2*Math.abs(s.b)+Math.abs(s.c)))
+const quadMetrics=s=>metrics([['q(x,y)',s.phase>=1?fmt(s.q):'—'],['det(A)',s.phase>=2?s.det:'—'],['Eigenvalues',s.phase>=2?vecFmt(s.eigen):'—'],['Form',s.phase>=3?s.kind:'—']])
+const quadColor=z=>z<0?'var(--blue)':'var(--orange)'
+function quad2d(s){
+ const {p,base}=plot(-2,2,-2,2,'x','y',true),cells=16,range=quadRange(s);let body=base
+ if(s.phase>=1){for(let i=0;i<cells;i++)for(let j=0;j<cells;j++){const x=-2+4*i/cells,y=-2+4*j/cells,d=4/cells,Z=quadValue(s,x+d/2,y+d/2)/range,A=p([x,y+d]),B=p([x+d,y]);body+='<rect x="'+A[0]+'" y="'+A[1]+'" width="'+(B[0]-A[0])+'" height="'+(B[1]-A[1])+'" fill="'+quadColor(Z)+'" fill-opacity="'+(.06+.88*Math.abs(Z))+'"/>'}}
+ body+=dot(p([s.x,s.y]),'var(--text)',4)
+ return {html:svg(body,'Top-down sampled sign and magnitude map of the quadratic form')+'<p class="vl-surface-note">Blue = negative, orange = positive; deeper color = larger magnitude. This is a sampled map, not exact contour lines. Dot: chosen vector.</p>',metrics:quadMetrics(s)}
+}
+function quad3d(s,get,camera){
+ const range=quadRange(s),{p,depth}=camera3(camera,Math.sqrt(3)),f=(x,y)=>[x/2,y/2,quadValue(s,x,y)/range]
+ let body=poly3([[-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]].map(p),'var(--surface2)','var(--muted)',.65)
+ for(let i=-4;i<=4;i++){const t=i/4;body+=line(p([-1,t,0]),p([1,t,0]),'var(--border)',.7)+line(p([t,-1,0]),p([t,1,0]),'var(--border)',.7)}
+ if(s.phase>=1){const cells=[],N=16;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=-2+4*i/N,y=-2+4*j/N,d=4/N,points=[f(x,y),f(x+d,y),f(x+d,y+d),f(x,y+d)],center=mean3(points);cells.push({points,center})}
+ cells.sort((a,b)=>depth(a.center)-depth(b.center));for(const {points,center} of cells)body+=poly3(points.map(p),quadColor(center[2]),'var(--surface)',.35+.6*Math.abs(center[2]))
+ const base=[s.x/2,s.y/2,0],height=f(s.x,s.y);body+=line(p(base),p(height),'var(--text)',2,'4 3')+dot(p(height),'var(--text)',5)}
+ for(const [v,label] of [[[1,0,0],'x'],[[0,1,0],'y'],[[0,0,1],'q']])body+=line(p([0,0,0]),p(v),'var(--text)',1.5)+text(p(v)[0],p(v)[1]-9,label)
+ return {html:svg(body,'Rotatable quadratic form surface, signed heights, base plane and selected vector','0 0 520 440')+'<p class="vl-surface-note">Blue below zero, orange above zero; gray grid is q=0. Height scaled by '+fmt(range)+'. Axes show direction, not equal x/y/q physical units.</p>',metrics:quadMetrics(s)}
+}
 const sim=(id,title,icon,accent,descr,intro,controls,build,draw,learn)=>({id:'da-found-'+id,title,track:'DA',icon,accent,descr,intro,controls,build,draw,learn})
 const simulations=[
+ {...sim('plane','Orthogonal projection onto a plane','⊥','blue','Find the closest point in three dimensions.','Enter a point and a plane normal, then inspect the perpendicular residual and shortest distance.',()=>[['x','Point x',3],['y','Point y',2],['z','Point z',4],['nx','Normal x',1],['ny','Normal y',1],['nz','Normal z',1]].map(([k,l,v])=>input('plane',k,l,v,k.startsWith('n')?-3:-4,k.startsWith('n')?3:4,.25)).join(''),projectionSteps,projection2d,'Subtract the normal component; the remaining vector is perpendicular to the normal.'),draw3d:projection3d},
+ {...sim('quad','Quadratic forms in 3D','◈','orange','Explore bowls, domes and saddles.','Adjust a symmetric matrix and a vector. Inspect the sign and height of xᵀAx from every view.',()=>[['a','A₁₁',1],['b','A₁₂=A₂₁',0],['c','A₂₂',-1],['x','Vector x',1],['y','Vector y',.5]].map(([k,l,v])=>input('quad',k,l,v,k==='x'||k==='y'?-2:-3,k==='x'||k==='y'?2:3,k==='x'||k==='y'?.25:1)).join(''),quadSteps,quad2d,'The signs of the eigenvalues classify the quadratic form.'),draw3d:quad3d},
+ sim('binomial','Binomial mass and cumulative probability','▥','blue','Change trials, probability and target count.','Explore the difference between exactly k successes and at most k successes in independent trials.',()=>input('binomial','n','Trials n',4,1,12)+input('binomial','p','Probability of success',.5,0,1,.05)+input('binomial','k','Target successes k',2,0,12),binomialSteps,binomialDraw,'Count positions and multiply by the probability of each pattern.'),
+ sim('density','Continuous density and interval area','∿','green','Compare uniform and exponential models.','Adjust support length or rate and the integration bounds; see the exact interval probability and shaded area.',()=>select('density','kind','Distribution',[['uniform','Uniform on [0,L]'],['exponential','Exponential on x ≥ 0']])+input('density','parameter','Support length L / rate λ',2,.25,5,.25)+input('density','lo','Lower bound a',.5,0,10,.25)+input('density','hi','Upper bound b',1.5,0,10,.25),densitySteps,densityDraw,'Integrate density to get probabilities, rather than treating a height as a probability.'),
  sim('stats','Descriptive statistics','▤','blue','Sort, summarize, measure spread.','Enter a small integer population and see its median, mean, modes and population variance.',()=>field('Data (comma-separated integers)','<input id="'+key('stats','data')+'" type="text" value="1,2,2,3" maxlength="60">'),statsSteps,statsDraw,'Median is resistant to extreme observations; squared deviations quantify population spread.'),
  sim('joint','Joint and conditional mass','▦','green','Normalize counts and condition.','A binary joint distribution from four counts reveals margins and conditional moments.',()=>[['a','Count X=0,Y=0',3],['b','Count X=0,Y=1',1],['c','Count X=1,Y=0',2],['d','Count X=1,Y=1',4]].map(([k,l,v])=>input('joint',k,l,v,0,20)).join('')+select('joint','given','Condition on',[['1','X=1'],['0','X=0']]),jointSteps,jointDraw,'A conditional probability normalizes only the selected event; its denominator cannot be zero.'),
  sim('gaussian','Gaussian elimination','▧','blue','Reduce an augmented matrix.','Solve or classify two equations in two variables through elementary row operations.',()=>[['a','R1: x coefficient',2],['b','R1: y coefficient',1],['c','R1: right side',5],['d','R2: x coefficient',1],['e','R2: y coefficient',-1],['f','R2: right side',1]].map(([k,l,v])=>input('gaussian',k,l,v,-9,9)).join(''),gaussianSteps,gaussianDraw,'Nonzero pivots reveal rank; contradictions or free variables determine the solution type.'),
@@ -189,6 +313,12 @@ const simulations=[
 ]
 const record=(id,subject,topic,lab,title,intro,why,math,algorithm,example,question,answer,trap)=>({id:'da-found-'+id,paper:'DA',subject,topic,lab:'da-found-'+lab,title:'DA · '+title,intro,why,math,algorithm,example,question:'Original GATE-style '+question,answer,trap,source:'Original instructional fixture; GATE 2027 DA syllabus '+subject+'/'+topic+'. https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/DA_GATE2027_Syllabus.pdf'})
 const records=[
+ record('plane','da-la','special','plane','Orthogonal projection matrix and closest point','A projection maps a vector to the closest point in a subspace. A plane through the origin has a nonzero normal n; the projected point is perpendicular to n.','Decompose v=q+r where q is in the plane and r is parallel to n. Solving n·q=0 gives r=(v·n)/(n·n)n. Every other plane point adds a perpendicular in-plane displacement to the residual, increasing squared distance. P=I−nnᵀ/(nᵀn), with P²=P and Pᵀ=P; applying it twice has no further effect.','q=v−(v·n)/(n·n)n; distance=|v·n|/‖n‖.','Compute both dot products → subtract the normal component → verify n·q=0 → find residual length.','v=(3,2,4), n=(1,1,1): v·n=9,n·n=3; subtract (3,3,3), q=(0,−1,1), distance=3√3.','NAT-style: Project (1,2,3) onto the plane z=0. What is the distance?','3. Projection (1,2,0); residual (0,0,3).','The zero vector cannot define a normal. This lab uses a plane through the origin, not a translated affine plane.'),
+ record('plane-subspace','da-la','spaces','plane','Plane as a vector subspace','A plane given by n·x=0 is a two-dimensional linear subspace of R³.','The zero vector satisfies the equation. Addition and scalar multiplication preserve n·x=0 by linearity, so the plane is closed under linear combinations. Its orthogonal complement is the line spanned by n.','W={x:n·x=0}; dim W=2 for n≠0; W⊥=span(n).','Choose n → inspect the plane and normal → decompose a point into W and W⊥.','For n=(0,0,1), the plane consists of (x,y,0), spanned by (1,0,0),(0,1,0).','MCQ-style: Is z=2 a vector subspace of R³?','No: it does not contain the zero vector.','A shifted plane is affine, not a linear subspace.'),
+ record('quad','da-la','quadratic','quad','Quadratic forms and definiteness','A quadratic form assigns a scalar to each vector. In two variables a surface shows positive and negative directions.','For symmetric A, the spectral theorem gives A=QΛQᵀ with Q orthogonal. Write y=Qᵀx; then xᵀAx=Σλᵢyᵢ². Each squared component is nonnegative, so eigenvalue signs determine definiteness. A mixed-sign pair makes a saddle.','q(x,y)=ax²+2bxy+cy²; λ=(a+c±√((a−c)²+4b²))/2.','Expand xᵀAx → evaluate at a sample → compute eigenvalues → classify signs.','A=diag(1,−1), vector (1,.5): q=1−.25=.75, eigenvalues ±1, so the form is indefinite despite the positive sample.','MCQ-style: Which describes A=[[2,1],[1,2]]?','Positive definite: eigenvalues 3 and 1 are both positive.','One positive sample does not prove positive definiteness. The model covers real symmetric 2×2 forms.'),
+ record('binomial','da-prob','rv','binomial','Binomial count model','A binomial count models a fixed number of independent equal-probability Bernoulli trials.','Each ordered success/failure pattern with k successes has equal probability. There are C(n,k) choices for the positions. Disjoint probabilities add; the count is a sum of independent Bernoulli indicators.','P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ; E[X]=np; Var(X)=np(1−p).','Choose success positions → multiply by one pattern probability → sum masses for cumulative probability.','n=4,p=1/2,k=2: there are 6 patterns, each 1/16, so exact mass=3/8. P(X≤2)=(1+4+6)/16=11/16.','NAT-style: n=3, p=1/4. P(X=0)?','(3/4)³=27/64.','Independence and constant probability are required; the count is not the outcome sequence.'),
+ record('binomial-pmf','da-prob','pmf-pdf','binomial','Discrete PMF versus CDF','A PMF assigns mass to an exact discrete value, whereas a CDF accumulates the mass at all values up to its argument.','Events X=0 through X=k are mutually exclusive, so their probabilities add. Subtracting CDF values gives an interval mass; include or exclude the lower endpoint carefully.','F(k)=Σⱼ₌₀ᵏ P(X=j); P(X=k)=F(k)−F(k−1).','List support → compute masses → accumulate through the chosen count.','For n=2,p=1/2, masses at 0,1,2 are 1/4,1/2,1/4. F(1)=3/4.','NAT-style: Given F(1)=.75 and F(0)=.25, find P(X=1).','0.5. Subtract the previous cumulative value.','A cumulative probability is not generally the probability of exactly one outcome.'),
+ record('density-pdf','da-prob','pmf-pdf','density','Continuous density and CDF','A density is a curve whose total area equals one. A point has zero probability even when its density is large.','For uniform [0,L] the rectangle area is 1; an interval inside the support has length divided by L. For exponential rate λ, integrate λe^(−λx) to obtain F(x)=1−e^(−λx). Subtract CDF values at the endpoints.','P(a≤X≤b)=F(b)−F(a). Uniform F(x)=clamp(x/L,0,1) for support [0,L]; exponential F(x)=1−e^(−λx) for x≥0.','Choose support or rate → compute lower and upper CDF → subtract → interpret shaded area.','Uniform [0,2], P(.5≤X≤1.5)=(1.5−.5)/2=.5.','NAT-style: For Exp(rate 2), P(0≤X≤1)=?','1−e^(−2)≈0.864665.','The density at a point may exceed 1; area must stay in [0,1].'),
  record('stats','da-prob','stats','stats','Population descriptive statistics',
  'Imagine a small collection of measurements. Mean summarizes their arithmetic center, median the middle after sorting, and mode the most frequent value. Variance measures spread around the mean, while standard deviation has the same units as the measurements.',
  'The mean uses the total and count; the median splits the sorted order. Subtracting deviations from the mean would cancel because their sum is zero, so variance uses squared deviations. A large deviation has greater influence than a small one. Population variance divides by n; unbiased sample variance instead divides by n−1 when the sample estimates a population variance.',
@@ -262,6 +392,15 @@ const records=[
  'NAT: If a canonical margin separator has normal w=(0,2), what is the total margin band width?','1, since 2/‖(0,2)‖=2/2.',
  'Raw score is not distance; normalize by the normal length. The lab evaluates a supplied hyperplane, does not train support vectors, and does not claim that every given separator is optimal.')
 ]
+const csRecord=(id,topic,lab,title,intro,why,math,algorithm,example,question,answer,trap)=>({id:'cs-depth-'+id,paper:'CS',subject:'cs-math',topic,lab,title:'CS · '+title,intro,why,formula:math,algorithm,example,question:'Original GATE-style '+question,answer,trap,source:'Official GATE 2027 CS Engineering Mathematics; original worked examples.'})
+records.push(
+ csRecord('matrix','matrices','da-found-gaussian','Systems of linear equations','Each linear equation is a constraint. Solving both finds their shared solution.','Swapping equations, multiplying by a nonzero scalar or adding a multiple of one equation to another preserves the solution set. Contradictory zero rows mean inconsistent constraints; a free variable means infinitely many solutions.','Ax=b; consistent iff rank(A)=rank([A|b]).','Pick a nonzero pivot → eliminate the other coefficient → solve the remaining equation → substitute.','2x+y=5 and x−y=1 imply 3x=6, so x=2 and y=1.','NAT-style: 2x+y=5, x−y=1. Find x.','2. Add the equations to eliminate y.','A zero determinant does not automatically mean no solution. The model is two equations and two variables.'),
+ csRecord('eigen','eigen','da-found-eigen','Eigenvalues and eigenvectors','Some directions keep their line after a matrix acts on them. Their scale factor is an eigenvalue.','A nonzero v satisfying Av=λv solves (A−λI)v=0. Such a nonzero solution exists precisely when det(A−λI)=0. Symmetric real matrices permit perpendicular eigenvectors.','det(A−λI)=0; Av=λv, v≠0.','Construct characteristic equation → solve roots → solve null space for each root.','[[2,1],[1,2]] maps (1,1) to (3,3) and (1,−1) to (1,−1); eigenvalues 3,1.','NAT-style: Larger eigenvalue of [[2,1],[1,2]]?','3. Check by multiplying (1,1).','This symmetric 2×2 demonstration is not LU decomposition or a general eigensolver.'),
+ csRecord('derivative','limits','da-found-secant','Difference quotient and derivative','A derivative is the limiting slope of a curve at a point. The secant joins two distinct nearby points.','For f(x)=ax²+bx, expand f(x+h)−f(x)=h(2ax+b+ah). Division by nonzero h gives the secant slope; letting h approach zero removes the last term.','f′(x)=lim h→0 [f(x+h)−f(x)]/h.','Calculate two values → divide their difference by h → reduce h → compare exact derivative.','For x² at x=2, h=1 gives slope 5, h=.5 gives 4.5; limit 4.','NAT-style: derivative of 3x²−2x at x=1?','4. Use 6x−2.','Continuity does not always imply differentiability; the simulation is a smooth quadratic.'),
+ csRecord('stats','stats','da-found-stats','Descriptive statistics for observations','Mean measures balance, median the middle ordered observations and mode the most frequent values.','Subtracting the mean centers data. Squaring deviations prevents cancellation; dividing by the population count yields variance, and its square root restores original units.','μ=Σx/n; σ²=Σ(x−μ)²/n.','Sort values → find middle → compute mean/modes → average squared deviations.','For 2,4,6 the mean=4, median=4, population variance=(4+0+4)/3=8/3.','NAT-style: Mean of 2,4,6,8?','5. Sum 20 divided by 4.','Do not use the population denominator for unbiased sample variance; this lab uses the population formula.'),
+ csRecord('binomial','rv','da-found-binomial','Binomial distribution in repeated independent trials','Count successes across independent trials with equal chance p.','Choose the k success positions; multiply pᵏ(1−p)ⁿ⁻ᵏ, the probability of one fixed pattern, by the number of patterns. Use disjoint addition for cumulative probability.','P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ; mean np; variance np(1−p).','Identify n,p,k → compute binomial coefficient and mass → sum if an interval is requested.','Three fair bits: probability exactly two ones=3/8.','NAT-style: Four independent fair bits all one?','1/16. Exactly one pattern, each bit probability 1/2.','This model excludes dependent trials and variable success probability.'),
+ csRecord('density','rv','da-found-density','Uniform and exponential random variables','A continuous variable distributes probability over intervals. A uniform model has constant density over its support, and exponential models nonnegative waiting times.','Interval probability is an integral of the density. For uniform [0,L], integrate height 1/L over the overlap; for exponential integrate λe^(−λx).','P(a≤X≤b)=F(b)−F(a); Fexp(x)=1−e^(−λx) for x≥0.','Check support → calculate each endpoint CDF → subtract.','Uniform [0,4], P(1≤X≤3)=2/4=.5.','NAT-style: Uniform [0,4], probability X≤1?','.25. Length 1 divided by length 4.','Density height is not probability. This covers two continuous families, not every CS distribution.')
+)
 function detail(lab,s){return {reason:s.message,rows:s.rows}}
 function prediction(lab,s,next){return next?.quiz?{...next.quiz,why:next.message}:null}
 window.GD_VISUAL_DA_FOUNDATIONS={simulations,records,detail,prediction}

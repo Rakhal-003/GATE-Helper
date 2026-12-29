@@ -15,21 +15,25 @@ const cases={
  secant:{a:1,b:0,x:2,h:1},
  taylor:{fn:'exp',x:1,n:5},
  logistic:{w:2,b:-1,x:1,t:.5},
- svm:{w1:3,w2:4,b:-5,x:1,y:2}
+ svm:{w1:3,w2:4,b:-5,x:1,y:2},
+ binomial:{n:4,p:.5,k:2},
+ density:{kind:'uniform',parameter:2,lo:.5,hi:1.5},
+ plane:{x:3,y:2,z:4,nx:1,ny:1,nz:1},
+ quad:{a:1,b:0,c:-1,x:1,y:.5}
 }
 const lab=id=>D.simulations.find(s=>s.id==='da-found-'+id)
 const get=(id,values)=>key=>String(values[key.replace('vl-daf-'+id+'-','')]??'')
 const run=(id,values=cases[id])=>lab(id).build(get(id,values))
 test('exact current DA rows, original teaching and resource identities',()=>{
- assert.equal(D.simulations.length,8);assert.equal(D.records.length,9)
+ assert.equal(D.simulations.length,12);assert.equal(D.records.length,21)
  for(const r of D.records){
   const s=window.SYLLABUS.find(x=>x.id===r.subject)
-  assert.equal(s.track,'DA');assert.ok(s.topics.some(t=>t.id===r.topic))
+  assert.equal(s.track,r.paper);assert.ok(s.topics.some(t=>t.id===r.topic))
   assert.ok(D.simulations.some(x=>x.id===r.lab))
-  for(const f of ['intro','why','math','example','question','answer','trap','source'])assert.ok(r[f].length>10)
-  assert.match(r.question,/Original GATE-style/)
+  for(const f of ['intro','why','example','question','answer','trap','source'])assert.ok(r[f].length>10)
+  assert.ok((r.math||r.formula).length>10);assert.match(r.question,/Original GATE-style/)
  }
- assert.equal(new Set(D.records.map(r=>r.id)).size,9)
+ assert.equal(new Set(D.records.map(r=>r.id)).size,21);assert.equal(D.records.filter(r=>r.paper==='CS').length,6)
 })
 test('population descriptive statistics, odd/even median, ties and invalid dataset',()=>{
  const s=run('stats').at(-1)
@@ -106,4 +110,38 @@ test('SVM plotted projection stays perpendicular in display coordinates',()=>{
  assert.ok(normal&&boundary)
  const dx=m=>Number(m[3])-Number(m[1]),dy=m=>Number(m[4])-Number(m[2])
  assert.ok(Math.abs(dx(normal)*dx(boundary)+dy(normal)*dy(boundary))<1e-8,'normal must be geometrically orthogonal')
+})
+
+test('binomial mass and CDF conserve probability, including p=0 and p=1',()=>{
+ const s=run('binomial').at(-1);close(s.mass.reduce((a,b)=>a+b,0),1);close(s.mass[2],.375);close(s.cdf,11/16);close(s.mean,2);close(s.variance,1)
+ for(const p of [0,1]){const e=run('binomial',{n:4,p,k:4}).at(-1);close(e.mass[p===0?0:4],1);close(e.cdf,1)}
+ assert.throws(()=>run('binomial',{n:2,p:.5,k:3}))
+})
+test('continuous interval probability clips to support and handles exponential and zero width',()=>{
+ const u=run('density').at(-1);close(u.mass,.5);close(u.mean,1);close(u.variance,1/3)
+ close(run('density',{kind:'uniform',parameter:2,lo:1.5,hi:4}).at(-1).mass,.25)
+ close(run('density',{kind:'exponential',parameter:2,lo:0,hi:1}).at(-1).mass,1-Math.exp(-2))
+ close(run('density',{kind:'exponential',parameter:1,lo:2,hi:2}).at(-1).mass,0)
+ assert.throws(()=>run('density',{kind:'uniform',parameter:1,lo:3,hi:2}))
+})
+test('projection is idempotent, residual normal, and distance exact; zero normal rejected',()=>{
+ const s=run('plane').at(-1);assert.deepEqual(copy(s.q),[0,-1,1]);close(s.dist,3*Math.sqrt(3))
+ close(s.n.reduce((a,v,i)=>a+v*s.q[i],0),0)
+ const t=run('plane',{x:0,y:-1,z:1,nx:1,ny:1,nz:1}).at(-1);assert.deepEqual(copy(t.q),[0,-1,1]);close(t.dist,0)
+ assert.throws(()=>run('plane',{x:1,y:1,z:1,nx:0,ny:0,nz:0}))
+})
+test('quadratic eigenvalue signs classify all five nonzero cases and the zero form',()=>{
+ for(const [a,b,c,kind] of [[2,1,2,'positive definite'],[-2,1,-2,'negative definite'],[1,1,1,'positive semidefinite'],[-1,1,-1,'negative semidefinite'],[1,0,-1,'indefinite'],[0,0,0,'zero form']]){
+  const s=run('quad',{a,b,c,x:1,y:.5}).at(-1);assert.equal(s.kind,kind);close(s.q,a+b+c*.25);close(s.eigen[0]*s.eigen[1],s.det)
+ }
+})
+test('3D geometry uses the same state and metrics, camera extremes produce finite accessible SVG',()=>{
+ for(const id of ['plane','quad']){
+  const s=run(id).at(-1),sim=lab(id),before=copy(s),expected=sim.draw(s).metrics,images=[]
+  for(const yaw of [-180,0,35,180])for(const pitch of [15,75])for(const zoom of [.65,1.5]){
+   const d=sim.draw3d(s,null,{yaw,pitch,zoom})
+   assert.equal(d.metrics,expected);assert.match(d.html,/role="img" aria-label=/);assert.doesNotMatch(d.html,/NaN|Infinity|undefined/);images.push(d.html)
+  }
+  assert.ok(new Set(images).size>4);assert.deepEqual(copy(s),before)
+ }
 })

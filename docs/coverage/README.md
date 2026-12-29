@@ -1,6 +1,6 @@
 # GD-106 · Study coverage
 
-Across 18 subjects, 152 of 152 topic rows have notes, 51 have a linked diagram node, 87 have a Visual Lab activity and 152 have practice items. **0 rows have no practice questions.**
+Across 18 subjects, 152 of 152 topic rows have notes, 51 have a linked diagram node, 98 have a Visual Lab activity and 152 have practice items. **0 rows have no practice questions.**
 
 Open Study Library (#library) for the named subject and its diagram. Diagram cells identify a related node in the subject overview, not a dedicated illustration. A lab covers at least one concept in its row. For example, Graph traversal covers BFS and DFS, and the separate Dijkstra lab covers nonnegative weighted paths. A dash means no mapped resource of that kind. Practice counts include variants and do not establish quality or exam frequency.
 
@@ -21,14 +21,14 @@ Subject diagram — Mathematics foundations
 | Connectivity, matching & colouring | Yes | Graphs/counting | — | 2 | [Open](ISSUES.md#cs-math-graph-theory) |
 | Combinatorial counting | Yes | Graphs/counting | Combinations and Pascal triangle | 8 | — |
 | Recurrences & generating functions | Yes | — | Recurrence expansion | 1 | [Open](ISSUES.md#cs-math-recurrences) |
-| Matrices, determinants & linear systems | Yes | — | — | 7 | [Open](ISSUES.md#cs-math-matrices) |
-| Eigenvalues, eigenvectors & LU decomposition | Yes | — | — | 1 | [Open](ISSUES.md#cs-math-eigen) |
-| Limits, continuity & differentiation | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-limits) |
-| Maxima & minima | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-extrema) |
+| Matrices, determinants & linear systems | Yes | — | Gaussian elimination | 7 | [Open](ISSUES.md#cs-math-matrices) |
+| Eigenvalues, eigenvectors & LU decomposition | Yes | — | Symmetric eigenvectors | 1 | [Open](ISSUES.md#cs-math-eigen) |
+| Limits, continuity & differentiation | Yes | — | Secant to tangent | 2 | [Open](ISSUES.md#cs-math-limits) |
+| Maxima & minima | Yes | — | Single-variable optimization | 2 | [Open](ISSUES.md#cs-math-extrema) |
 | Mean value theorem & integration | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-mvt) |
 | Conditional probability & Bayes theorem | Yes | Probability | Bayes theorem | 2 | — |
-| Random variables & core distributions | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-rv) |
-| Mean, median, mode & standard deviation | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-stats) |
+| Random variables & core distributions | Yes | — | Binomial mass and cumulative probability, Continuous density and interval area | 2 | [Open](ISSUES.md#cs-math-rv) |
+| Mean, median, mode & standard deviation | Yes | — | Descriptive statistics | 2 | [Open](ISSUES.md#cs-math-stats) |
 
 ## Digital Logic (cs-dl)
 
@@ -170,8 +170,8 @@ Subject diagram — Inference chain
 | Joint, marginal & conditional distributions | Yes | — | Joint and conditional mass | 1 | [Open](ISSUES.md#da-prob-joint) |
 | Conditional expectation & variance | Yes | — | Joint and conditional mass | 2 | [Open](ISSUES.md#da-prob-condmom) |
 | Mean, median, mode & standard deviation | Yes | — | Descriptive statistics | 8 | [Open](ISSUES.md#da-prob-stats) |
-| Random variables & core distributions | Yes | — | Binomial distribution | 10 | [Open](ISSUES.md#da-prob-rv) |
-| PMF, PDF & CDF | Yes | — | — | 1 | [Open](ISSUES.md#da-prob-pmf-pdf) |
+| Random variables & core distributions | Yes | — | Binomial distribution, Binomial mass and cumulative probability | 10 | [Open](ISSUES.md#da-prob-rv) |
+| PMF, PDF & CDF | Yes | — | Binomial mass and cumulative probability, Continuous density and interval area | 1 | [Open](ISSUES.md#da-prob-pmf-pdf) |
 | Bernoulli, t, chi-square distributions | Yes | — | — | 2 | [Open](ISSUES.md#da-prob-extra-dist) |
 | Central limit theorem & confidence intervals | Yes | Confidence interval/test | — | 1 | [Open](ISSUES.md#da-prob-clt) |
 | z, t & chi-square hypothesis tests | Yes | Confidence interval/test | — | 2 | [Open](ISSUES.md#da-prob-tests) |
@@ -182,12 +182,12 @@ Subject diagram — Linear transformations
 
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
-| Vector spaces & subspaces | Yes | Column space | — | 9 | [Open](ISSUES.md#da-la-spaces) |
+| Vector spaces & subspaces | Yes | Column space | Orthogonal projection onto a plane | 9 | — |
 | Linear dependence & independence | Yes | — | — | 2 | [Open](ISSUES.md#da-la-dependence) |
 | Matrices, determinants & linear systems | Yes | Matrix map | Matrix transform | 7 | — |
 | Eigenvalues, eigenvectors & LU decomposition | Yes | — | Symmetric eigenvectors | 2 | [Open](ISSUES.md#da-la-eigen) |
-| Projection, orthogonal, idempotent & partitioned matrices | Yes | Projection | — | 1 | [Open](ISSUES.md#da-la-special) |
-| Quadratic forms | Yes | — | — | 1 | [Open](ISSUES.md#da-la-quadratic) |
+| Projection, orthogonal, idempotent & partitioned matrices | Yes | Projection | Orthogonal projection onto a plane | 1 | — |
+| Quadratic forms | Yes | — | Quadratic forms in 3D | 1 | [Open](ISSUES.md#da-la-quadratic) |
 | Gaussian elimination | Yes | — | Gaussian elimination | 1 | [Open](ISSUES.md#da-la-gaussian) |
 | Singular value decomposition | Yes | SVD | — | 1 | [Open](ISSUES.md#da-la-svd) |
 
@@ -199,7 +199,7 @@ Subject diagram — Optimization steps
 | --- | --- | --- | --- | ---: | --- |
 | Functions of a single variable | Yes | — | — | 2 | [Open](ISSUES.md#da-opt-functions) |
 | Limits, continuity & differentiation | Yes | Derivative | Secant to tangent | 7 | — |
-| Maxima & minima | Yes | Candidate points | — | 2 | [Open](ISSUES.md#da-opt-extrema) |
+| Maxima & minima | Yes | Candidate points | Single-variable optimization | 2 | — |
 | Taylor series | Yes | — | Taylor approximation | 2 | [Open](ISSUES.md#da-opt-taylor) |
 | Single-variable optimization | Yes | Optimal value | Single-variable optimization | 11 | — |
 

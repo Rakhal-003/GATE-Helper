@@ -60,8 +60,8 @@
  }
 
  window.renderLessonDiagram=dataDiagram;
-const render=(subject,topic)=>{
- const lessons=(window.deepLessons||[]).filter(l=>l.id.startsWith(subject+'/'+topic+'/'));
+const render=(subject,topic,exactId)=>{
+ const lessons=(window.deepLessons||[]).filter(l=>l.id.startsWith(subject+'/'+topic+'/')&&(!exactId||l.id===exactId));
  if(!lessons.length)return '';
  const e=window.GD.escape;
  const para=t=>'<p>'+e(t)+'</p>';
@@ -89,7 +89,7 @@ const render=(subject,topic)=>{
   return '<figure class="concept-visual"><figcaption>'+e(v.caption)+'</figcaption>'+diagramMarkup+'<div class="concept-table-scroll" role="region" aria-label="'+e(l.title+' example table')+'" tabindex="0"><table><thead><tr>'+v.headers.map(h=>'<th scope="col">'+e(h)+'</th>').join('')+'</tr></thead><tbody>'+v.rows.map((r,i)=>'<tr'+(v.focus===i?' class="concept-focus"':'')+'><th scope="row">'+e(r[0])+'</th>'+r.slice(1).map(cell=>'<td>'+e(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></figure>';
  }
  return '<section class="concept-lessons" aria-label="Detailed learning lessons for '+e(lessons[0].title)+'"><h4>Learn step by step</h4>'+(lessons.length>1?'<label class="study-label">Choose subtopic<select data-concept-choice><option value="">Select…</option>'+lessons.map(l=>'<option value="'+e(l.id)+'">'+e(l.title)+'</option>').join('')+'</select></label>':'')+lessons.map(l=>
-  '<details class="concept-lesson" data-concept-id="'+e(l.id)+'"><summary>'+e(l.title)+'</summary>'+(window.GD_PREREQUISITES?.markup(window.GD_PREREQUISITES.conceptRefs(l.id))||'')+(window.GD_REPORT?.button(window.GD_REPORT.forTopic(subject,topic,'lesson',l.id,l.title),'Report lesson issue')||'')+'<p class="concept-goal"><strong>Learning goal</strong> '+e(l.goal)+'</p><p><strong>Predict before reading</strong> '+e(l.predict)+'</p>'+disclosure('Understand the concept',para(l.idea)+'<h5>How and why it works</h5>'+list(l.reasoning))+formulas(l)+visual(l)+'<h5>Worked example</h5>'+para(l.worked.question)+disclosure('Show the reasoning',list(l.worked.steps))+exam(l)+'<div class="study-trap"><strong>Common mistake</strong>'+para(l.mistake)+'</div><h5>Check your understanding</h5>'+l.practice.map(([q,a])=>'<div class="concept-practice">'+para(q)+disclosure('Check answer',para(a))+'</div>').join('')+(window.GD_LEARNING?.explainMarkup(subject,topic,l.id,l.title,[l.idea,...l.reasoning,l.mistake])||'')+'<h5>Revision</h5>'+para(l.revision)+'<small class="muted">Reference: '+e(l.source)+'. Original examples. Draft pending independent educational review.</small></details>'
+  '<details class="concept-lesson" data-concept-id="'+e(l.id)+'"'+(exactId?' open':'')+'><summary>'+e(l.title)+'</summary>'+(window.GD_PREREQUISITES?.markup(window.GD_PREREQUISITES.conceptRefs(l.id))||'')+(window.GD_REPORT?.button(window.GD_REPORT.forTopic(subject,topic,'lesson',l.id,l.title),'Report lesson issue')||'')+'<p class="concept-goal"><strong>Learning goal</strong> '+e(l.goal)+'</p><p><strong>Predict before reading</strong> '+e(l.predict)+'</p>'+disclosure('Understand the concept',para(l.idea)+'<h5>How and why it works</h5>'+list(l.reasoning))+formulas(l)+visual(l)+'<h5>Worked example</h5>'+para(l.worked.question)+disclosure('Show the reasoning',list(l.worked.steps))+(window.GD_DEPTH?.exercise(l)||'')+exam(l)+'<div class="study-trap"><strong>Common mistake</strong>'+para(l.mistake)+'</div><h5>Check your understanding</h5>'+l.practice.map(([q,a])=>'<div class="concept-practice">'+para(q)+disclosure('Check answer',para(a))+'</div>').join('')+(window.GD_LEARNING?.explainMarkup(subject,topic,l.id,l.title,[l.idea,...l.reasoning,l.mistake])||'')+'<h5>Revision</h5>'+para(l.revision)+'<small class="muted">Reference: '+e(l.source)+'. Original examples. Draft pending independent educational review.</small></details>'
  ).join('')+'</section>';
 };
 window.renderConceptLessons=render;
