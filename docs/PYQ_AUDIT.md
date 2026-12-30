@@ -1,5 +1,11 @@
 # Official previous-year question reference audit
 
+> **Historical CS update (2026-12-30):** 24 CS papers (2012 booklet A and all indexed 2014–2026 sets), 1,560 CS references plus the unchanged 195 DA references. Of the CS references, 1,437 current, 25 legacy, 98 unresolved. The 2027 practice mode includes only the 1,437 current entries; original answer sheets retain all indexed questions. Six earlier years (2007–2011, 2013) are blocked on organiser key evidence. See [release report](PYQ_CS_2007_2026_REPORT.md) and [remaining CSV](PYQ_REMAINING.csv). The earlier audit below is historical.
+
+> **Wave 3 update (2026-12-30):** All nine 2024–2026 CS/DA paper sets have 65 indexed questions and 100 marks each (585 references, 900 marks). Three independent year-by-year reviews matched all records against official answer keys and the supplied master-paper page anchors. 195 records use explicitly final keys; 390 use published keys with final status unconfirmed. Scope flags remain separate from key verification. See [Wave 3 report](PYQ_WAVE3_REPORT.md) and [remaining work](PYQ_REMAINING.csv). Earlier content below is historical.
+
+> Pilot update (2026-12-29): Wave 1 split the reference catalogue into nine paper files, and Wave 2 added 63 DA 2024 references. See [2024 DA evidence](pyq/2024-DA.md) and [the remaining tracker](PYQ_REMAINING.csv). The pilot now contains all 65 questions / 100 marks; the whole catalogue has 119 of 585 recent question references. 466 remain unindexed across the other eight papers. Final-key entries are 72 (2024) and published-key entries are 47 (2026). Original question PDFs remain external. The earlier audit below is retained as historical evidence, not a current total.
+
 Review date: **2026-12-28**. Scope: a starter reference catalogue for GATE CS
 and DA, not a complete question bank. The 56 references are mapped to the
 paper-specific syllabus topic IDs already present in GATE Helper. No exam

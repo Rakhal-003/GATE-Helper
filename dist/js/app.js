@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const KEY='gate-devudu-v1',VERSION=1;
-const defaults=()=>({version:VERSION,theme:'light',year:2028,track:'All',progress:{},notes:{},updates:{},bookmarks:[],history:[],attempts:[],mistakes:[],links:[],activity:{},mockDraft:null,subject:null,roadmaps:{},customQuestions:[],pyqs:[],scratch:''});
+const defaults=()=>({version:VERSION,theme:'light',year:2028,track:'All',progress:{},notes:{},updates:{},bookmarks:[],history:[],attempts:[],mistakes:[],links:[],activity:{},mockDraft:null,subject:null,roadmaps:{},customQuestions:[],pyqs:[],pyqSheet:null,pyqAttempts:[],scratch:''});
 const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const array=v=>Array.isArray(v)?v:[];
@@ -27,6 +27,8 @@ function normalize(raw){
  for(const k of ['notes','updates','roadmaps','progress','activity'])if(obj(raw[k]))for(const [id,value] of Object.entries(raw[k]))if(!badkey(id))base[k][id]=value;
  for(const k of ['bookmarks','history','attempts','mistakes','links','customQuestions'])base[k]=array(raw[k]);
  base.pyqs=array(raw.pyqs).filter(validPyq);
+ base.pyqSheet=window.GD_PYQ?.normalizeSheet?.(raw.pyqSheet)||null;
+ base.pyqAttempts=window.GD_PYQ?.normalizeAttempts?.(raw.pyqAttempts,base.pyqSheet)||[];
  base.mockDraft=obj(raw.mockDraft)?raw.mockDraft:null;
  for(const k of ['notes','updates'])for(const [id,v] of Object.entries(base[k]))if(typeof v!=='string')delete base[k][id];
  for(const [id,v] of Object.entries(base.progress))if(!obj(v)||!allowedStatuses.includes(v.status))delete base.progress[id];
@@ -71,6 +73,7 @@ function mergedStudy(){
  const result={...state}
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
  for(const key of Object.keys(defaults())){
+  if(key==='pyqSheet'||key==='pyqAttempts')continue
   if(['notes','progress','updates','activity','roadmaps'].includes(key)){
    const map={...state[key]}, remote=latest[key]
    for(const id of new Set([...Object.keys(before[key]),...Object.keys(remote)])){
@@ -83,6 +86,9 @@ function mergedStudy(){
    result[key]=latest[key]
   }
  }
+ // Current and archived PYQ attempts are an atomic pair, including cross-tab saves.
+ Object.assign(result,window.GD_PYQ?.mergeAttempts?.(before,state,latest)||
+   {pyqSheet:state.pyqSheet,pyqAttempts:state.pyqAttempts})
  return result
 }
 function save(replace=false){
@@ -157,6 +163,7 @@ function render(p){
  const missing=!pages.some(x=>x[0]===p)&&p!=='settings'
  if(missing)p='not-found'
  if(page==='practice'&&p!=='practice')window.GD_EXAM?.pausePractice?.();
+ if(page==='mock'&&p!=='mock')window.GD_EXAM?.pauseMock?.();
  page=p;
  document.getElementById('top-title').textContent=missing?'Page not found':(pages.find(x=>x[0]===p)||['','Settings & backup'])[1];
  for(const b of document.querySelectorAll('[data-page]')){const active=b.dataset.page===p;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
@@ -229,6 +236,8 @@ function readBackup(raw){
   if(v.lastRevised!==undefined&&v.lastRevised!==null&&!validDay(v.lastRevised))throw Error('Invalid progress records.')
  }
  const candidate=normalize(data)
+ if(data.pyqSheet!=null&&!candidate.pyqSheet)bad('PYQ answer sheet')
+ if(Object.hasOwn(data,'pyqAttempts')&&(!Array.isArray(data.pyqAttempts)||data.pyqAttempts.length!==candidate.pyqAttempts.length))bad('PYQ attempt history')
  candidate.mockDraft=null
  for(const key of Object.keys(candidate)){
   if(!Object.hasOwn(data,key))continue
@@ -271,7 +280,7 @@ function restoreBackup(candidate,entries){
 }
 function previewBackup(main,raw,out){
  const {candidate,entries}=readBackup(raw)
- out.innerHTML='<div class="import-preview"><strong>Backup preview</strong><p>'+Object.keys(candidate.progress).length+' topic records, '+candidate.history.length+' exams, '+candidate.bookmarks.length+' bookmarks, '+candidate.pyqs.length+' tracked questions. Replaces study data and closes active exams.</p>'+
+ out.innerHTML='<div class="import-preview"><strong>Backup preview</strong><p>'+Object.keys(candidate.progress).length+' topic records, '+candidate.history.length+' exams, '+candidate.bookmarks.length+' bookmarks, '+candidate.pyqs.length+' tracked questions, '+(candidate.pyqAttempts.length+(candidate.pyqSheet?1:0))+' saved PYQ attempts. Replaces study data and closes active exams.</p>'+
   (entries.length?'<label><input type="checkbox" id="restore-studio"> Restore '+entries.length+' Studio entries. Replaces matching drafts, input and checks. Other entries stay.</label>':'')+
   '<button class="btn primary" id="restore">Confirm replace</button></div>'
  out.querySelector('#restore').onclick=()=>{

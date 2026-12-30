@@ -22,6 +22,9 @@ function boot(state){
   location:{protocol:'file:',hash:''},navigator:{},scrollTo(){},addEventListener(){}})
  ctx.window=ctx
  vm.runInContext(load('data/syllabus.js'),ctx)
+ vm.runInContext(load('data/pyq-references.js'),ctx)
+ vm.runInContext(load('data/pyq/2024-DA.js'),ctx)
+ vm.runInContext(load('js/pyq.js'),ctx)
  // Expose internal backup helpers only in this isolated test context.
  vm.runInContext(load('js/app.js').replace('const nav=document','window.api={makeBackup,readBackup,restoreBackup,render};const nav=document'),ctx)
  return {ctx,data,el,api:ctx.api,gd:ctx.GD}
@@ -228,4 +231,18 @@ test('New practice decisions and private issue drafts survive legacy-compatible 
  assert.equal(gd.state.notes['issue-report:sample'],issue)
  assert.equal(gd.state.notes.private,'Personal learning note')
  assert.equal(data.get('gd.code.C.sum'),'existing draft')
+})
+
+test('PYQ answer sheet is included in study backup; old backups remain valid',()=>{
+ const {api,gd}=boot()
+ const startedAt=Date.now()-1000
+ const sheet={version:1,paperId:'2024-DA',startedAt,deadline:startedAt+10800000,index:1,answers:{'11':'A'},reviews:{'11':true},visited:{'11':true},submittedAt:null}
+ gd.state.pyqSheet=sheet
+ const b=api.makeBackup(false)
+ const {candidate}=api.readBackup(JSON.parse(JSON.stringify(b)))
+ assert.deepEqual(JSON.parse(JSON.stringify(candidate.pyqSheet)),sheet)
+ delete b.study.pyqSheet
+ assert.equal(api.readBackup(JSON.parse(JSON.stringify(b))).candidate.pyqSheet,null)
+ b.study.pyqSheet={paperId:'unknown'}
+ assert.throws(()=>api.readBackup(JSON.parse(JSON.stringify(b))),/Invalid PYQ answer sheet/)
 })

@@ -58,3 +58,64 @@ test('MCQ penalty and MSQ exact-set rules',()=>{
  assert.equal(engine.score(msq,[2]),0)
  assert.equal(engine.score(msq,[0,2,3]),0)
 })
+
+// Official answer sheets use textual answers, not the generated mock's
+// option indices or computed tolerance. Never round decimal key boundaries.
+const official=(type,answer,marks=2,keyStatus='final')=>({type,answer,marks,keyStatus,scope:'unresolved'})
+function checkPYQ(q,response,expected){
+ const actual=engine.scorePYQ(q,response)
+ assert.deepEqual([actual.answered,actual.correct,actual.score],expected)
+}
+test('PYQ MCQ marks, OR alternatives and negative marking',()=>{
+ const q=official('MCQ','B OR D')
+ checkPYQ(q,'B',[true,true,2])
+ checkPYQ(q,'D',[true,true,2])
+ checkPYQ(q,'A',[true,false,-2/3])
+ checkPYQ(official('MCQ','C',1,'published'),'B',[true,false,-1/3])
+ for(const input of ['',undefined,null,0,'BB','E','b','A\n',[],{}]){
+  checkPYQ(q,input,[false,false,0])
+ }
+})
+test('PYQ MSQ option sets and distinct OR alternatives',()=>{
+ const q=official('MSQ','A, C OR B, D')
+ checkPYQ(q,['C','A'],[true,true,2])
+ checkPYQ(q,['D','B'],[true,true,2])
+ checkPYQ(q,['A'],[true,false,0])
+ checkPYQ(q,['A','B','C'],[true,false,0])
+ for(const input of [[],['A','A'],['A','E'],'A,C',null]){
+  checkPYQ(q,input,[false,false,0])
+ }
+})
+test('PYQ NAT exact inclusive endpoints and alternative ranges',()=>{
+ const q=official('NAT','-9.5 to -8 OR 8.5 to 9')
+ for(const input of ['-9.5','-8.0000','8.5',9,'9.0e0','+8.50']){
+  checkPYQ(q,input,[true,true,2])
+ }
+ for(const input of ['-9.50000000000000001','-7.99999999999999999','0','8.499999999999999999','9.0000000000000001']){
+  checkPYQ(q,input,[true,false,0])
+ }
+ for(const input of ['',' ','abc','0x10','0b01','NaN','Infinity','1e999',[],null,true]){
+  checkPYQ(q,input,[false,false,0])
+ }
+ checkPYQ(official('NAT','1000000000000000 to 1000000000000000.5'),'1000000000000000.5000000000000001',[true,false,0])
+ checkPYQ(official('NAT','0 to 0'),'1e-400',[true,false,0])
+ checkPYQ(official('NAT','0 to 0'),'-0.0',[true,true,2])
+ checkPYQ(official('NAT','1e-400 to 2e-400'),'1.5e-400',[true,true,2])
+ checkPYQ(official('NAT','1 to 1'),'1.0000000000000000001',[true,false,0])
+})
+test('PYQ marks to all include unanswered responses, invalid keys never yield scores',()=>{
+ for(const type of ['MCQ','MSQ','NAT']){
+  checkPYQ(official(type,'MTA'),undefined,[false,true,2])
+ }
+ checkPYQ(official('MCQ','MTA'),'A',[true,true,2])
+ for(const q of [
+  official('MCQ','A OR'),official('MCQ','MTA OR B'),official('MCQ','A, B'),
+  official('MCQ','E'),official('MSQ','A, A'),official('MSQ','A, E'),
+  official('NAT','9 to 8'),official('NAT','8 to 9 OR garbage'),official('NAT','NaN to 9'),
+  official('NAT','Infinity to Infinity'),official('MCQ','B',3),official('MCQ','B',2,'unresolved')
+ ]){
+  assert.equal(engine.scorePYQ(q,null).score,null)
+  assert.equal(engine.scorePYQ(q,null).correct,null)
+ }
+ assert.equal(engine.scorePYQ(null,null).score,null)
+})

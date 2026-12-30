@@ -63,7 +63,7 @@ See [the syllabus-depth and 3D report](docs/VISUAL_LAB_DEPTH_3D.md), [combined o
 
 ## Exam learning phases
 
-Practice Arena includes mixed-topic recognition, guess/skip decision practice and staged hints. Study Library offers prerequisite links and local content issue reporting. Resource Explorer includes official PYQ references with evidence labels; full official papers are not bundled. See [Exam learning phases](docs/EXAM_LEARNING_PHASES.md) for scope and privacy.
+Practice Arena includes mixed-topic recognition, guess/skip decision practice and staged hints. Study Library offers prerequisite links and local content issue reporting. Resource Explorer indexes 1,755 official question references across 24 CS papers (2012 and 2014–2026) and three DA papers (2024–2026). Exam Studio offers timed answer sheets with official key scoring, saved responses, attempt history and topic links; CS syllabus practice selects 1,437 current-syllabus questions. Original question PDFs are not bundled. Final status is confirmed for 2024 CS/DA and 2025 CS only; syllabus relevance is labelled separately. See [the historical CS audit](docs/PYQ_CS_2007_2026_REPORT.md) for missing sources and limitations. See [Exam learning phases](docs/EXAM_LEARNING_PHASES.md) for scope and privacy.
 
 ## Development and testing
 

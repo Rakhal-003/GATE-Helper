@@ -43,6 +43,56 @@ function isCorrect(q,a){if(!answered(q,a))return false;if(q.type==='MCQ')return 
  return (delta<0n?-delta:delta)<=decimalUnits(tol)
 }
 function score(q,a){if(!answered(q,a))return 0;return isCorrect(q,a)?q.marks:q.type==='MCQ'?-q.marks/3:0}
+// Official answer-key text is independent of the generated mock format.
+// Normalize decimal text without Number rounding; compare magnitude by decimal
+// position, then by digits. Bounds also avoid unbounded work on hostile input.
+function pyqDecimal(value){
+ if(typeof value!=='string'&&!validNumber(value))return null
+ const text=String(value).trim()
+ if(text.length>1024||!Number.isFinite(Number(text)))return null
+ const parts=/^([+-]?)(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:e([+-]?\d+))?$/i.exec(text)
+ if(!parts)return null
+ const exponent=Number(parts[5]||0)
+ if(!Number.isSafeInteger(exponent)||Math.abs(exponent)>10000)return null
+ const whole=parts[2]||'',fraction=parts[3]??parts[4]??''
+ const all=whole+fraction, digits=all.replace(/^0+/,'')
+ if(!digits)return {sign:0,position:0,digits:''}
+ return {sign:parts[1]==='-'?-1:1,position:digits.length-fraction.length+exponent,digits:digits.replace(/0+$/,'')}
+}
+function comparePYQDecimal(a,b){
+ if(a.sign!==b.sign)return a.sign<b.sign?-1:1
+ if(!a.sign)return 0
+ if(a.position!==b.position)return a.sign*(a.position<b.position?-1:1)
+ const length=Math.max(a.digits.length,b.digits.length),x=a.digits.padEnd(length,'0'),y=b.digits.padEnd(length,'0')
+ return a.sign*(x===y?0:x<y?-1:1)
+}
+const pyqLetter=a=>typeof a==='string'&&a.length===1&&/^[A-D]$/.test(a)
+const pyqSet=a=>Array.isArray(a)&&a.length>0&&a.length<=4&&Array.from(a).every(pyqLetter)&&new Set(a).size===a.length?[...a].sort().join(','):null
+function scorePYQ(row,response){
+ const type=row?.type, prepared=type==='MCQ'?(pyqLetter(response)?response:null):type==='MSQ'?pyqSet(response):type==='NAT'?pyqDecimal(response):null
+ const answered=prepared!==null, unknown={answered,correct:null,score:null}
+ // Syllabus scope is a separate classification from key evidence.
+ if(!row||![1,2].includes(row.marks)||!['MCQ','MSQ','NAT'].includes(type)||!['final','published'].includes(row.keyStatus)||typeof row.answer!=='string')return unknown
+ // Some historical source papers print the exact decimal deduction per item.
+ // Keep existing fractional scoring for every paper without an explicit rule.
+ const penalty=row.mcqPenalty?.[row.marks]??row.marks/3
+ if(row.mcqPenalty!==undefined&&(!Number.isFinite(penalty)||penalty<0||penalty>row.marks))return unknown
+ const text=row.answer.trim()
+ if(text==='MTA')return {answered,correct:true,score:row.marks}
+ const alternatives=text.split(/\s+OR\s+/).map(a=>a.trim())
+ let keys
+ if(type==='MCQ')keys=alternatives.map(a=>pyqLetter(a)?a:null)
+ else if(type==='MSQ')keys=alternatives.map(a=>pyqSet(a.split(',').map(v=>v.trim())))
+ else keys=alternatives.map(a=>{
+  const parts=a.split(/\s+to\s+/)
+  if(parts.length!==1&&parts.length!==2)return null
+  const min=pyqDecimal(parts[0]),max=pyqDecimal(parts[1]??parts[0])
+  return min&&max&&comparePYQDecimal(min,max)<=0?[min,max]:null
+ })
+ if(!keys.length||keys.some(a=>a===null))return unknown
+ const correct=answered&&(type==='NAT'?keys.some(([min,max])=>comparePYQDecimal(min,prepared)<=0&&comparePYQDecimal(prepared,max)<=0):keys.includes(prepared))
+ return {answered,correct,score:correct?row.marks:answered&&type==='MCQ'?-penalty:0}
+}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function reviewBadge(q){
  const r=q.review
@@ -103,6 +153,7 @@ function endMock(){const G=gd(),d=G.state.mockDraft;if(!d)return null;recordTime
  G.state.mockDraft=null;G.save();resultView=result.id;return result
 }
 function recordTime(d){if(!d.activeSince)return;const q=d.questions[d.index];if(q){d.seconds ||= {};d.seconds[q]=(d.seconds[q]||0)+Math.max(0,Math.min(10800,(Math.min(Date.now(),d.deadline)-d.activeSince)/1000))}d.activeSince=null}
+function pauseMock(){const G=gd(),d=G?.state.mockDraft;if(d?.activeSince!=null){recordTime(d);G.save()}}
 function changeIndex(d,index){recordTime(d);d.index=Math.max(0,Math.min(d.questions.length-1,index));d.visited[d.questions[d.index]]=true;d.activeSince=Date.now();gd().save()}
 function fmt(v){return Number(v).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1')}
 function optionAt(q,a){return q.type==='NAT'?String(a??'—'):q.type==='MCQ'?q.options?.[a]??'—':Array.isArray(a)?a.map(i=>q.options[i]).join('; '):'—'}
@@ -459,16 +510,23 @@ window.renderMock=function(main){
  const G=gd();let d=G.state.mockDraft;
  if(d&&(!Array.isArray(d.questions)||d.questions.length!==65||!d.questions.every(id=>byId(id))||!validNumber(d.deadline)||!validNumber(d.startedAt))){G.state.mockDraft=null;G.save();d=null;G.toast('Incompatible exam session closed safely.')}
  if(d&&Date.now()>=d.deadline){endMock();d=null}
+ // The PYQ workspace is independent of the original mock, including its deadline.
+ if(window.GD_PYQ?.isAnswerSheetOpen?.()){
+  pauseMock();
+  if(window.GD_PYQ.resumeAnswerSheet(main))return
+ }
  if(!d){
   if(resultView){let r=G.state.history.find(h=>h.id===resultView);if(r){renderResult(main,r);return}resultView=null}
   let cards=['CS','DA'].map(track=>'<div class="card as-paper as-paper-'+track.toLowerCase()+'"><span class="as-pill track-'+track.toLowerCase()+'">'+track+'</span><h2>'+ (track==='CS'?'Computer Science':'Data Science & AI')+'</h2><p>Full-length original practice mock</p><div class="as-paper-stats"><strong>65<small> Questions</small></strong><strong>100<small> Marks</small></strong><strong>180<small> Minutes</small></strong></div><p class="muted">'+(track==='CS'?'15 GA + 13 engineering mathematics + 72 other core marks':'15 GA + 85 core marks')+'</p><button class="btn primary" data-start="'+track+'" '+(canMock(track)?'':'disabled')+'>'+(canMock(track)?'Start examination':'Not enough eligible questions')+'</button></div>').join('');
-  main.innerHTML='<div class="page-head"><div><h1>Exam Studio</h1><p>Build readiness with a valid three-hour GATE-style mock.</p></div></div><div class="as-layout as-exam-start"><div>'+cards+'</div><aside class="card as-rules"><h2>Marking rules</h2><ul><li>MCQ: −⅓ or −⅔ for incorrect 1- or 2-mark answers.</li><li>MSQ: exact option set; no partial credit or negative marks.</li><li>NAT: numerical tolerance as specified; no negative marking.</li><li>Unanswered questions earn zero.</li></ul><p class="muted">Practice simulations use original GATE-style questions, not official papers.</p></aside></div><div class="card as-section"><h2>Examination history</h2>'+(G.state.history.length?G.state.history.slice().reverse().map(r=>'<button class="as-history-row" data-result="'+esc(r.id)+'"><strong>'+esc(r.track)+' · Full mock</strong><span>'+when(r.date)+'</span><strong>'+fmt(r.score)+' / '+r.total+'</strong></button>').join(''):'<p class="muted">Complete your first mock to see your examination history.</p>')+'</div>';
+  const pyqEntry=typeof window.GD_PYQ?.renderAnswerSheet==='function'?'<section class="card as-paper"><h2>Previous-year papers</h2><p>Open the official question PDF and attempt its timed answer sheet. Scoring availability depends on verified key coverage.</p><button class="btn primary" id="as-pyq">Open previous-year papers</button></section>':'';
+  main.innerHTML='<div class="page-head"><div><h1>Exam Studio</h1><p>Practise with original mocks or official paper answer sheets.</p></div></div><div class="as-layout as-exam-start"><div>'+pyqEntry+cards+'</div><aside class="card as-rules"><h2>Marking rules</h2><ul><li>MCQ: −⅓ or −⅔ for incorrect 1- or 2-mark answers.</li><li>MSQ: exact option set; no partial credit or negative marks.</li><li>NAT: numerical tolerance as specified; no negative marking.</li><li>Unanswered questions earn zero.</li></ul><p class="muted">Practice simulations use original GATE-style questions, not official papers.</p></aside></div><div class="card as-section"><h2>Examination history</h2>'+(G.state.history.length?G.state.history.slice().reverse().map(r=>'<button class="as-history-row" data-result="'+esc(r.id)+'"><strong>'+esc(r.track)+' · Full mock</strong><span>'+when(r.date)+'</span><strong>'+fmt(r.score)+' / '+r.total+'</strong></button>').join(''):'<p class="muted">Complete your first mock to see your examination history.</p>')+'</div>';
+  const pyqButton=main.querySelector('#as-pyq');if(pyqButton)pyqButton.onclick=()=>window.GD_PYQ.openAnswerSheet(main);
   main.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{if(!confirm('Start a 180-minute examination? The timer continues even after you navigate away.'))return;try{const track=b.dataset.start,qs=buildMock(track),now=Date.now();G.state.mockDraft={id:'exam-'+now+'-'+Math.random().toString(36).slice(2),track,questions:qs.map(q=>q.id),index:0,answers:{},reviews:{},visited:{[qs[0].id]:true},seconds:{},deadline:now+10800000,startedAt:now,activeSince:now};resultView=null;G.save();window.renderMock(main)}catch(e){G.toast(e.message)}});
   main.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{resultView=b.dataset.result;window.renderMock(main)});return
  }
  d.answers ||= {};d.reviews ||= {};d.visited ||= {};d.seconds ||= {};d.index=Math.max(0,Math.min(64,Number(d.index)||0));if(!d.activeSince)d.activeSince=Date.now();const q=byId(d.questions[d.index]);d.visited[q.id]=true;
  let answeredCount=d.questions.filter(id=>answered(byId(id),d.answers[id])).length,reviewCount=Object.values(d.reviews).filter(Boolean).length;
- main.innerHTML='<div class="as-exam-head"><div><h1>GATE '+esc(d.track)+' · Full mock</h1><p>65 questions · 100 marks · '+answeredCount+' answered</p></div><div class="as-timer" role="timer" aria-label="Time remaining"><span>◴</span><strong id="as-time">'+timeString(d.deadline-Date.now())+'</strong></div><button class="btn primary" id="as-submit">Submit test</button></div><div class="as-exam-layout"><section class="card as-main"><div class="as-topline"><span class="as-pill">Q '+(d.index+1)+'</span><span class="as-pill">'+q.marks+' mark'+(q.marks===2?'s':'')+'</span><span class="as-pill">'+q.type+'</span><span class="as-pill track-'+q.track.toLowerCase()+'">'+q.track+'</span></div><p class="as-context">'+esc(subjectName(q.subject))+' · '+esc(typeLabel[q.type])+'</p>'+reviewBadge(q)+'<h2 class="as-prompt">'+esc(q.prompt)+'</h2>'+timingMarkup(q,(Number(d.seconds[q.id])||0)+Math.max(0,(Math.min(Date.now(),d.deadline)-d.activeSince)/1000))+optionMarkup(q,d.answers[q.id])+'<div class="as-actions as-exam-actions"><button class="btn secondary" id="as-back" '+(d.index===0?'disabled':'')+'>Previous</button><button class="btn secondary" id="as-review" aria-pressed="'+!!d.reviews[q.id]+'">'+(d.reviews[q.id]?'Unmark review':'Mark for review')+'</button><button class="btn secondary" id="as-clear">Clear response</button><button class="btn primary" id="as-save-next">'+(d.index===64?'Save response':'Save & next')+'</button></div></section><aside><section class="card as-palette"><h2>Question palette</h2><p class="muted">'+answeredCount+' answered · '+reviewCount+' reviewed</p><div class="as-palette-grid">'+d.questions.map((id,i)=>'<button data-goto="'+i+'" class="as-number '+paletteStatus(byId(id),d)+' '+(i===d.index?'current':'')+'" aria-label="Question '+(i+1)+', '+paletteStatus(byId(id),d)+'" '+(i===d.index?'aria-current="true"':'')+'>'+(i+1)+'</button>').join('')+'</div><div class="as-palette-legend"><span><i class="answered"></i> Answered</span><span><i class="visited"></i> Not answered</span><span><i class="reviewed"></i> Review</span><span><i class="reviewed-answered"></i> Answered + review</span><span><i class="unvisited"></i> Not visited</span></div></section>'+calcMarkup()+'</aside></div>';
+ main.innerHTML='<div class="as-exam-head"><div><h1>GATE '+esc(d.track)+' · Full mock</h1><p>65 questions · 100 marks · '+answeredCount+' answered</p></div><div class="as-timer" role="timer" aria-label="Time remaining"><span>◴</span><strong id="as-time">'+timeString(d.deadline-Date.now())+'</strong></div><button class="btn primary" id="as-submit">Submit test</button>'+(typeof window.GD_PYQ?.openAnswerSheet==='function'?'<button type="button" class="btn secondary" id="as-pyq">Previous-year papers</button>':'')+'</div><div class="as-exam-layout"><section class="card as-main"><div class="as-topline"><span class="as-pill">Q '+(d.index+1)+'</span><span class="as-pill">'+q.marks+' mark'+(q.marks===2?'s':'')+'</span><span class="as-pill">'+q.type+'</span><span class="as-pill track-'+q.track.toLowerCase()+'">'+q.track+'</span></div><p class="as-context">'+esc(subjectName(q.subject))+' · '+esc(typeLabel[q.type])+'</p>'+reviewBadge(q)+'<h2 class="as-prompt">'+esc(q.prompt)+'</h2>'+timingMarkup(q,(Number(d.seconds[q.id])||0)+Math.max(0,(Math.min(Date.now(),d.deadline)-d.activeSince)/1000))+optionMarkup(q,d.answers[q.id])+'<div class="as-actions as-exam-actions"><button class="btn secondary" id="as-back" '+(d.index===0?'disabled':'')+'>Previous</button><button class="btn secondary" id="as-review" aria-pressed="'+!!d.reviews[q.id]+'">'+(d.reviews[q.id]?'Unmark review':'Mark for review')+'</button><button class="btn secondary" id="as-clear">Clear response</button><button class="btn primary" id="as-save-next">'+(d.index===64?'Save response':'Save & next')+'</button></div></section><aside><section class="card as-palette"><h2>Question palette</h2><p class="muted">'+answeredCount+' answered · '+reviewCount+' reviewed</p><div class="as-palette-grid">'+d.questions.map((id,i)=>'<button data-goto="'+i+'" class="as-number '+paletteStatus(byId(id),d)+' '+(i===d.index?'current':'')+'" aria-label="Question '+(i+1)+', '+paletteStatus(byId(id),d)+'" '+(i===d.index?'aria-current="true"':'')+'>'+(i+1)+'</button>').join('')+'</div><div class="as-palette-legend"><span><i class="answered"></i> Answered</span><span><i class="visited"></i> Not answered</span><span><i class="reviewed"></i> Review</span><span><i class="reviewed-answered"></i> Answered + review</span><span><i class="unvisited"></i> Not visited</span></div></section>'+calcMarkup()+'</aside></div>';
  // A response that arrives after the deadline, even before the next timer tick, must not count.
  const expired=()=>{if(Date.now()<d.deadline)return false;if(G.state.mockDraft===d)endMock();window.renderMock(main);return true}
  bindAnswer(main,q,()=>d.answers[q.id],a=>{if(expired())return;d.answers[q.id]=a;G.save()});
@@ -478,6 +536,7 @@ window.renderMock=function(main){
  main.querySelector('#as-review').onclick=()=>{d.reviews[q.id]=!d.reviews[q.id];G.save();window.renderMock(main)};
  main.querySelector('#as-clear').onclick=()=>{if(expired())return;delete d.answers[q.id];G.save();window.renderMock(main)};
  main.querySelector('#as-submit').onclick=()=>{const count=d.questions.filter(id=>answered(byId(id),d.answers[id])).length;if(confirm('Submit the mock? '+count+' answered, '+(65-count)+' unanswered. You cannot edit responses after submission.')){endMock();window.renderMock(main)}};
+ const pyqButton=main.querySelector('#as-pyq');if(pyqButton)pyqButton.onclick=()=>window.GD_PYQ.openAnswerSheet(main);
  bindCalc(main)
 };
 window.renderMistakes=function(main){
@@ -492,8 +551,8 @@ window.renderMistakes=function(main){
  main.querySelectorAll('[data-learn]').forEach(b=>b.onclick=()=>{G.state.subject=b.dataset.learn;G.state.track='All';G.save();G.navigate('library')})
 };
 // Absolute wall-clock deadline survives browser refresh and tab navigation.
-if(typeof document!=='undefined'&&typeof setInterval!=='undefined')setInterval(()=>{const G=gd(),d=G?.state.mockDraft;if(G?.page==='practice'&&typeof document!=='undefined'){if(document.hidden)pausePractice();else resumePractice();updateTiming(byId(practiceId),practiceElapsed())}if(!d)return;if(Date.now()>=d.deadline){endMock();if(G.page==='mock')window.renderMock(document.getElementById('main'));else G.toast('Your mock was automatically submitted.');return}if(G.page==='mock'){let el=document.getElementById('as-time');if(el)el.textContent=timeString(d.deadline-Date.now());if(!d.activeSince)d.activeSince=Date.now();const q=byId(d.questions[d.index]);updateTiming(q,(Number(d.seconds?.[q.id])||0)+Math.max(0,(Math.min(Date.now(),d.deadline)-d.activeSince)/1000))}else if(d.activeSince){recordTime(d);G.save()}},1000);
+if(typeof document!=='undefined'&&typeof setInterval!=='undefined')setInterval(()=>{const G=gd(),d=G?.state.mockDraft;if(G?.page==='practice'&&typeof document!=='undefined'){if(document.hidden)pausePractice();else resumePractice();updateTiming(byId(practiceId),practiceElapsed())}if(!d)return;if(Date.now()>=d.deadline){endMock();if(G.page==='mock'&&!window.GD_PYQ?.isAnswerSheetOpen?.())window.renderMock(document.getElementById('main'));else G.toast('Your mock was automatically submitted.');return}if(G.page==='mock'&&!window.GD_PYQ?.isAnswerSheetOpen?.()){let el=document.getElementById('as-time');if(el)el.textContent=timeString(d.deadline-Date.now());if(!d.activeSince)d.activeSince=Date.now();const q=byId(d.questions[d.index]);updateTiming(q,(Number(d.seconds?.[q.id])||0)+Math.max(0,(Math.min(Date.now(),d.deadline)-d.activeSince)/1000))}else if(d.activeSince){recordTime(d);G.save()}},1000);
 if(typeof window.addEventListener==='function')window.addEventListener('beforeunload',()=>{let d=gd()?.state.mockDraft;if(d){recordTime(d);gd().save()}});
 if(typeof document!=='undefined'&&typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(document.hidden)pausePractice();else if(gd()?.page==='practice')resumePractice()});
-window.GD_EXAM={answered,isCorrect,score,buildMock,summary,calculate,timeString,questionBudget,pausePractice,practiceAnswered,practiceAttempt,guessReport,mixedQuestions,practiceHints};
+window.GD_EXAM={answered,isCorrect,score,scorePYQ,calculatorMarkup:calcMarkup,bindCalculator:bindCalc,buildMock,summary,calculate,timeString,questionBudget,pausePractice,pauseMock,practiceAnswered,practiceAttempt,guessReport,mixedQuestions,practiceHints};
 })();

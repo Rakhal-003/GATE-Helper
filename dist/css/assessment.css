@@ -106,3 +106,57 @@
 .as-decision-row{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.75rem;display:grid;gap:.4rem;overflow-wrap:anywhere}
 .as-decision-row p{font-size:.9rem}
 .as-feedback.skipped{background:var(--surface2);color:var(--text)}
+
+/* Official-PDF answer sheets reuse the native theme palette and exam primitives. */
+.pyq-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,auto);gap:1.3rem;align-items:center;margin-bottom:1rem;border-top:3px solid var(--orange)}
+.pyq-intro h2{font-size:clamp(1.1rem,2.2vw,1.5rem);margin:.6rem 0}
+.pyq-intro p,.pyq-reading p{line-height:1.65;color:var(--muted);max-width:66ch}
+.pyq-stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.pyq-stat-row span{display:flex;flex-direction:column;justify-content:center;min-width:0;background:var(--surface2);border-radius:12px;padding:.75rem;font-size:.8rem;color:var(--muted)}
+.pyq-stat-row strong{font-size:clamp(1.28rem,2.7vw,1.8rem);font-variant-numeric:tabular-nums;color:var(--text)}
+.pyq-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;margin:1rem 0}
+.pyq-resume h2{font-size:1.1rem}
+.pyq-picker-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem;margin:1.5rem 0 .8rem}
+.pyq-filter{display:flex;flex-wrap:wrap;gap:.4rem}
+.pyq-filter [aria-pressed="true"]{background:var(--orange-soft);color:var(--orange-ink);border-color:var(--orange)}
+.pyq-paper-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.85rem}
+.pyq-paper{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.pyq-paper-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.pyq-paper h3{font-size:1.1rem}
+.pyq-status{font-size:.83rem;font-weight:650;color:var(--muted)}
+.pyq-paper progress{width:100%;height:.55rem;accent-color:var(--green)}
+.pyq-paper-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.pyq-paper-actions>*{flex:1 1 auto;text-align:center}
+.pyq-note{margin-top:1rem}
+.pyq-sheet-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,330px);gap:1rem;align-items:start}
+.pyq-response{min-width:0;display:flex;flex-direction:column;gap:1rem;min-height:390px}
+.pyq-reading{display:grid;justify-items:start;gap:.65rem;padding:1rem;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
+.pyq-reading h2{font-size:1.25rem}
+.pyq-choice-field{min-width:0;border:0;padding:0;margin:0}
+.pyq-choice-field legend{font-size:.9rem;font-weight:650;margin-bottom:.7rem}
+.pyq-option-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.pyq-choice{border:1px solid var(--border);border-radius:10px;display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;justify-content:center;padding:.8rem .35rem;min-width:0;min-height:48px;cursor:pointer;background:var(--surface)}
+.pyq-choice:has(input:checked){background:var(--blue-soft);color:var(--blue-ink);border-color:var(--blue)}
+.pyq-choice:focus-within{outline:2px solid var(--orange);outline-offset:2px}
+.pyq-choice span{font-weight:750}
+.pyq-choice input{margin:0;accent-color:var(--blue);width:1rem;height:1rem}
+.pyq-nat{max-width:100%}
+.pyq-nat input[aria-invalid=true]{border-color:var(--red);outline-color:var(--red)}
+.pyq-sheet-actions{border-top:1px solid var(--border);margin-top:auto;padding-top:1rem}
+.pyq-sheet-actions #pyq-review[aria-pressed=true]{background:var(--yellow-soft);color:var(--yellow-ink);border-color:var(--yellow)}
+.pyq-side{min-width:0}
+.pyq-palette{grid-template-columns:repeat(7,minmax(0,1fr))}
+.pyq-unavailable{color:var(--muted);padding:.8rem;border:1px dashed var(--border);border-radius:10px}
+.pyq-result-banner{display:grid;gap:.85rem;border-top:3px solid var(--orange)}
+.pyq-result-banner .as-pill{justify-self:start}
+.pyq-subject-row{display:flex;justify-content:space-between;gap:.75rem;border-bottom:1px solid var(--border);padding:.75rem 0}
+.pyq-subject-row strong{white-space:nowrap}
+.pyq-result-list summary{overflow-wrap:anywhere}
+.pyq-result-list summary>span:nth-child(2){flex:1;min-width:0}
+.pyq-bottom-actions{margin-top:1rem}
+@media(max-width:850px){.pyq-intro,.pyq-sheet-layout{grid-template-columns:minmax(0,1fr)}.pyq-sheet-layout .pyq-palette{grid-template-columns:repeat(10,minmax(0,1fr))}.pyq-response{min-height:0}}
+@media(max-width:480px){.pyq-sheet-layout .pyq-palette{grid-template-columns:repeat(7,minmax(0,1fr))}.pyq-stat-row span{padding:.6rem;font-size:.75rem}.pyq-choice{padding:.7rem .2rem;gap:.35rem}.pyq-exam-head .btn{min-width:0}.pyq-reading .btn{white-space:normal}.pyq-paper-actions>*{flex:1 1 100%}}
+
+/* Attempt identity includes its date and status, even on narrow screens. */
+.pyq-attempt-history .as-history-row{grid-template-columns:minmax(0,1fr) auto auto;overflow-wrap:anywhere}
+@media(max-width:600px){.pyq-attempt-history .as-history-row{grid-template-columns:minmax(0,1fr);gap:.3rem}.pyq-attempt-history .as-history-row span{display:block;font-size:.86rem}}
