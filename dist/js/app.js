@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const KEY='gate-devudu-v1',VERSION=1;
-const defaults=()=>({version:VERSION,theme:'light',year:2028,track:'All',progress:{},notes:{},updates:{},bookmarks:[],history:[],attempts:[],mistakes:[],links:[],activity:{},mockDraft:null,subject:null,roadmaps:{},customQuestions:[],pyqs:[],pyqSheet:null,pyqAttempts:[],scratch:''});
+const defaults=()=>({version:VERSION,theme:'light',year:2028,track:'All',progress:{},notes:{},updates:{},bookmarks:[],history:[],attempts:[],mistakes:[],links:[],activity:{},mockDraft:null,subject:null,roadmaps:{},studyPlan:null,customQuestions:[],pyqs:[],pyqSheet:null,pyqAttempts:[],scratch:''});
 const esc=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const array=v=>Array.isArray(v)?v:[];
@@ -18,10 +18,36 @@ function validPyq(r){
   &&Number.isInteger(r.session)&&r.session>=1&&r.session<=9&&Number.isInteger(r.number)&&r.number>=1&&r.number<=200
   &&['Unsolved','Solved','Revisit'].includes(r.status)&&subjects().some(s=>s.id===r.subject&&(s.track===r.paper||s.track==='GA'))
 }
+// Plan settings are optional for backups predating Roadmap Studio.
+function validStudyPlan(p){
+ const hours=n=>Number.isFinite(n)&&n>=0.25&&n<=168;
+ if(!obj(p)||p.version!==1||!['CS','DA'].includes(p.track)||
+    ![p.examDate,p.startDate,p.weekStart].every(validDay)||
+    !Number.isFinite(p.hoursPerWeek)||p.hoursPerWeek<0||p.hoursPerWeek>168||!hours(p.topicHours)||
+    !Number.isInteger(p.baseline)||p.baseline<0)return false;
+ const all=subjects().filter(s=>s.track===p.track||s.track==='GA');
+ const keys=new Set(all.flatMap(s=>s.topics.map(t=>s.id+'/'+t.id)));
+ if(p.baseline>keys.size||p.weekStart<p.startDate||p.startDate>p.examDate)return false;
+ function taskId(id){
+  if(typeof id!=='string')return false;
+  const split=id.indexOf(':'),kind=id.slice(0,split),value=id.slice(split+1);
+  if(kind==='lesson'||kind==='practice')return keys.has(value);
+  if(kind==='paper')return /^\d{4}-(?:CS\d+|DA)$/.test(value)&&value.slice(5,7)===p.track;
+  const suffix=value.lastIndexOf(':');
+  if(suffix<1||!validDay(value.slice(suffix+1)))return false;
+  return kind==='mistake'||(kind==='revision'&&keys.has(value.slice(0,suffix)));
+ }
+ return Array.isArray(p.knownSubjects)&&p.knownSubjects.every(id=>all.some(s=>s.id===id))&&
+   obj(p.estimates)&&Object.entries(p.estimates).every(([k,v])=>keys.has(k)&&hours(v))&&
+   Array.isArray(p.weeklyTasks)&&p.weeklyTasks.every(taskId)&&
+   new Set(p.weeklyTasks).size===p.weeklyTasks.length&&
+   obj(p.overrides)&&Object.entries(p.overrides).every(([k,v])=>taskId(k)&&typeof v==='boolean');
+}
 function normalize(raw){
  if(!obj(raw))throw Error('Backup must be an object.');
  if(raw.version!==undefined&&raw.version!==VERSION) throw Error('Unsupported backup version.');
  const base=defaults();
+ if(validStudyPlan(raw.studyPlan))base.studyPlan=raw.studyPlan;
  for(const k of ['theme','year','track','subject','scratch'])if(typeof raw[k]===typeof base[k]||k==='subject'&&typeof raw[k]==='string')base[k]=raw[k];
  base.theme=base.theme==='dark'?'dark':'light';base.year=[2028,2029,2030].includes(Number(base.year))?Number(base.year):2028;base.track=['All','CS','DA','Overlap'].includes(base.track)?base.track:'All';
  for(const k of ['notes','updates','roadmaps','progress','activity'])if(obj(raw[k]))for(const [id,value] of Object.entries(raw[k]))if(!badkey(id))base[k][id]=value;
@@ -167,7 +193,7 @@ function render(p){
  page=p;
  document.getElementById('top-title').textContent=missing?'Page not found':(pages.find(x=>x[0]===p)||['','Settings & backup'])[1];
  for(const b of document.querySelectorAll('[data-page]')){const active=b.dataset.page===p;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
- const main=document.getElementById('main');window.GD_VISUAL?.unmountWithin(main);main.innerHTML='';let f={dashboard,studio:window.studio,syllabus:window.renderSyllabus,library:window.renderLibrary,visuals:window.renderVisualLab,practice:window.renderPractice,mock:window.renderMock,mistakes:window.renderMistakes,resources:window.renderResources,roadmap,personal,settings,learning:window.GD_LEARNING?.render}[p];try{if(missing)main.innerHTML='<section class="card"><h1>Page not found</h1><a href="#dashboard">Return to Study Hub</a></section>';else if(f)f(main);else main.innerHTML='<div class="empty">This module is unavailable in this build.</div>'}catch(e){console.error('Module failure',p,e);main.textContent='This workspace could not open. Please return to Study Hub or reload.'}
+ const main=document.getElementById('main');window.GD_VISUAL?.unmountWithin(main);main.innerHTML='';let f={dashboard,studio:window.studio,syllabus:window.renderSyllabus,library:window.renderLibrary,visuals:window.renderVisualLab,practice:window.renderPractice,mock:window.renderMock,mistakes:window.renderMistakes,resources:window.renderResources,roadmap:showStudyPlan,personal,settings,learning:window.GD_LEARNING?.render}[p];try{if(missing)main.innerHTML='<section class="card"><h1>Page not found</h1><a href="#dashboard">Return to Study Hub</a></section>';else if(f)f(main);else main.innerHTML='<div class="empty">This module is unavailable in this build.</div>'}catch(e){console.error('Module failure',p,e);main.textContent='This workspace could not open. Please return to Study Hub or reload.'}
  document.getElementById('shell').classList.remove('nav-open');updateStreak();window.scrollTo(0,0);
 }
 const btn=(label,cls='')=>'<button class="btn '+cls+'">'+esc(label)+'</button>';
@@ -186,10 +212,36 @@ main.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>{state.year=Number
 main.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{state.track=b.dataset.track==='GA'?'All':b.dataset.track;if(b.dataset.track==='GA')state.subject='ga';save();navigate(b.dataset.track==='GA'?'library':'syllabus')});bindLocal(main);const learning=main.querySelector('[data-go="learning"]');if(learning&&window.GD_LEARNING)learning.onclick=()=>window.GD_LEARNING.open('revision')
 }
 function bindLocal(main){main.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>navigate(b.dataset.go));main.querySelectorAll('[data-subject]').forEach(b=>b.onclick=()=>{GD.openTopic=b.dataset.topicId;state.subject=b.dataset.subject;state.track='All';save();navigate('library')})}
-const stages=['Foundation','Core concept mastery','Shared CS / DA mastery','Paper-specific specialization','Topic-wise PYQs','Advanced problem solving','Sectional examinations','Full mock examinations','Final revision'];
-function roadmap(main){let arr=state.roadmaps[state.year];if(!Array.isArray(arr)||arr.length!==stages.length){let now=new Date(),end=new Date(state.year,1,1);if(end<now)end=new Date(now.getFullYear()+1,1,1);arr=stages.map((s,i)=>({date:day(new Date(now.getTime()+(end-now)*(i+1)/9)),done:false}));state.roadmaps[state.year]=arr;save()}
-main.innerHTML='<div class="page-head"><div><h1>Roadmap Studio</h1><p>Flexible milestones toward your GATE '+state.year+' attempt.</p></div><div class="segmented">'+[2028,2029,2030].map(y=>'<button data-year="'+y+'" class="'+(y===state.year?'active':'')+'">'+y+'</button>').join('')+'</div></div><div class="card"><div class="row"><h2>Milestone journey</h2><strong>'+arr.filter(x=>x.done).length+' / '+stages.length+'</strong></div>'+percentBar(Math.round(arr.filter(x=>x.done).length/stages.length*100))+'<div class="timeline">'+stages.map((s,i)=>'<div class="timeline-entry"><span class="timeline-dot">'+(arr[i].done?'✓':i+1)+'</span><div><h3>'+s+'</h3><p class="muted">'+['Build math and programming foundations','Study each core section systematically','Master canonical shared concepts','Complete distinct CS and DA requirements','Solve verified previous papers','Develop multi-step problem solving','Build exam readiness by section','Practice complete timed papers','Polish weak areas and formulas'][i]+'</p></div><div class="timeline-controls"><label>Target date<input type="date" data-date="'+i+'" value="'+esc(arr[i].date)+'"></label><label><input type="checkbox" data-done="'+i+'" '+(arr[i].done?'checked':'')+'> Complete</label></div></div>').join('')+'</div><p class="muted">These dates are editable planning milestones, not official exam dates.</p></div>';
-main.querySelectorAll('[data-year]').forEach(b=>b.onclick=()=>{state.year=Number(b.dataset.year);save();roadmap(main)});main.querySelectorAll('[data-date]').forEach(b=>b.onchange=()=>{arr[Number(b.dataset.date)].date=b.value;save()});main.querySelectorAll('[data-done]').forEach(b=>b.onchange=()=>{arr[Number(b.dataset.done)].done=b.checked;activity();roadmap(main)})
+function showStudyPlan(main){
+ const today=day();
+ const plan=settings=>window.GD_ROADMAP_PLAN(subjects(),state,{
+  ...settings,graph:window.GD_PREREQUISITES.graph,
+  weights:window.GD_ROADMAP_WEIGHTS(window.PYQ_REFERENCES,settings.track),
+  papers:window.PYQ_PAPERS,questions:window.QUESTIONS
+ },today);
+ function storePlan(settings){
+  const result=plan(settings);
+  const updated={...settings,weekStart:result.weekStart,weeklyTasks:result.tasks.map(t=>t.id)};
+  if(!validStudyPlan(updated)){toast('Check your study plan dates and time estimates.');return false}
+  const prior=state.studyPlan;
+  if(JSON.stringify(prior)===JSON.stringify(updated))return true;
+  state.studyPlan=updated;
+  if(save())return true;
+  state.studyPlan=prior;
+  return false;
+ }
+ function open(task){
+  if(task.kind==='paper')return window.GD_PYQ.openPlannedPaper(task.paperId);
+  if(task.kind==='mistake'||task.kind==='practice'){
+   const id=task.questionId||task.mistakeId;
+   if(window.QUESTIONS.some(q=>q.id===id))return window.openPracticeQuestion(id);
+   if(task.kind==='mistake')return navigate('mistakes');
+  }
+  if(!window.GD_PREREQUISITES.go(task))toast('This topic is currently unavailable.');
+ }
+ if(state.studyPlan)storePlan(state.studyPlan);
+ window.renderRoadmap(main,{today,plan,save:storePlan,open,
+  renderMilestones:host=>window.renderRoadmapMilestones(host,{state,save,day,esc,activity,percentBar,validDay})});
 }
 function personal(main){let bookmarks=state.bookmarks;
 main.innerHTML='<div class="page-head"><div><h1>Personal Workspace</h1><p>Keep your own learning notes and saved concepts.</p></div></div><div class="grid grid-2"><section class="card"><h2>Scratchpad</h2><textarea id="scratch" rows="12" placeholder="Write a concept, formula or question you want to remember.">'+esc(state.scratch)+'</textarea><p class="muted">Saved automatically on this browser.</p></section><section class="card"><h2>Bookmarks</h2>'+(bookmarks.length?bookmarks.map((v,i)=>{let key=typeof v==='string'?v:String(v.id||v.questionId||'');const sub=subjects().find(s=>s.id===key.replace('subject:',''));const topic=topicRows().find(x=>x.key===key.replace('topic:',''));const q=array(window.QUESTIONS).find(q=>q.id===key.replace('question:',''));return '<div class="bookmark-row"><button class="text-btn" data-bm="'+i+'">'+esc(sub?.title||topic?.t.title||q?.prompt||key)+'</button><button class="icon-btn" aria-label="Remove bookmark" data-delete="'+i+'">×</button></div>'}).join(''):'<p class="muted">Bookmark a concept or question while studying.</p>')+'</section></div>';
@@ -235,6 +287,7 @@ function readBackup(raw){
   if(!reset && v.nextRevision!==undefined && !validDay(v.nextRevision))throw Error('Invalid progress records.')
   if(v.lastRevised!==undefined&&v.lastRevised!==null&&!validDay(v.lastRevised))throw Error('Invalid progress records.')
  }
+ if(data.studyPlan!=null&&!validStudyPlan(data.studyPlan))bad('study plan')
  const candidate=normalize(data)
  if(data.pyqSheet!=null&&!candidate.pyqSheet)bad('PYQ answer sheet')
  if(Object.hasOwn(data,'pyqAttempts')&&(!Array.isArray(data.pyqAttempts)||data.pyqAttempts.length!==candidate.pyqAttempts.length))bad('PYQ attempt history')

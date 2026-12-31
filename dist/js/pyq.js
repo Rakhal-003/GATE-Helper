@@ -438,5 +438,17 @@
     if(el)el.textContent=clock(s.deadline-Date.now());
     if(savedStatus)savedStatus.textContent='Saved answer sheet · '+clock(s.deadline-Date.now())+' remaining';
   },1000);
-  window.GD_PYQ={evaluateRows,alignedRows,freshSheet,slotsFor,filter,trackerRecord,sameIdentity,keyLabel,markup,renderCard,bind,normalizeSheet,normalizeAttempts,mergeAttempts,sheetIdentity,openAnswerSheet:picker,renderAnswerSheet,resumeAnswerSheet,isAnswerSheetOpen:()=>answerSheetOpen};
+  // Reuse the saved sheet and its deadline, including an archived active attempt.
+  function openPlannedPaper(id){
+    const paper=paperOf(id);
+    if(!paper)return;
+    const known=[state(),...attempts()].filter(s=>s?.paperId===id);
+    const previous=known.find(s=>s.submittedAt===null)||known[0];
+    if(!previous&&!confirm('Start a '+paper.durationMinutes+'-minute answer sheet? The timer continues when you leave.'))return;
+    if(previous!==state()&&!saveSheet(previous||freshSheet(id)))return;
+    answerSheetOpen=true;
+    sheetView='sheet';
+    window.GD.navigate('mock');
+  }
+  window.GD_PYQ={openPlannedPaper,evaluateRows,alignedRows,freshSheet,slotsFor,filter,trackerRecord,sameIdentity,keyLabel,markup,renderCard,bind,normalizeSheet,normalizeAttempts,mergeAttempts,sheetIdentity,openAnswerSheet:picker,renderAnswerSheet,resumeAnswerSheet,isAnswerSheetOpen:()=>answerSheetOpen};
 })();
