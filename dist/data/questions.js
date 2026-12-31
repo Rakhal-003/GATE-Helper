@@ -5967,7 +5967,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Choose the grammatically correct sentence.",
   "answer": 2,
-  "explanation": "Third-person singular present perfect uses has + past participle.",
+  "explanation": "Method: Identify the subject, then form the present perfect using has/have + past participle. She is third-person singular, so use has; finished is the past participle. C is correct. A uses have with she; B uses has with plural they; D lacks a finite auxiliary (is or has). Common mistake: matching the verb with the object report instead of the subject.",
   "sourceType": "Original GATE-style",
   "options": [
    "She have finished the report.",
@@ -5988,7 +5988,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Choose the closest meaning of “meticulous”.",
   "answer": 1,
-  "explanation": "Meticulous means extremely careful and precise.",
+  "explanation": "Method: Substitute each meaning in “a meticulous inspection”. A meticulous inspector checks even small details. B (careful about details) preserves that meaning. A (careless) is the opposite; C (rapid) describes speed, not precision; D (uncertain) describes doubt. Common mistake: selecting a word associated with the activity rather than a synonym.",
   "sourceType": "Original GATE-style",
   "options": [
    "Careless",
@@ -6009,7 +6009,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "All coders are learners. Some learners are athletes. Which conclusion must follow?",
   "answer": 3,
-  "explanation": "Overlap between learners and athletes need not contain coders.",
+  "explanation": "Method: Draw a circle L for learners and a smaller circle C wholly inside L. Draw an athlete circle A intersecting L. C can lie inside the overlap, outside it, or partly in it. Thus all, some or no coders could be athletes depending on the arrangement. Options A, B and C each assert a relationship not forced by the premises. D is correct. Common mistake: treating “some learners” as if it meant “all learners” or specifically coders.",
   "sourceType": "Original GATE-style",
   "options": [
    "All coders are athletes",
@@ -6033,7 +6033,7 @@ window.QUESTIONS = [
    0,
    2
   ],
-  "explanation": "An implication is equivalent to its contrapositive, not its converse or inverse.",
+  "explanation": "Method: Write P = rain and Q = wet road. The implication P → Q is false only when P is true and Q false. A is ¬Q → ¬P, which fails in exactly the same case; C restates P → Q. Both are correct. B is the converse Q → P and D is the inverse ¬P → ¬Q: a sprinkler can wet the road without rain, satisfying the original but falsifying both. Common mistake: assuming implications run in both directions.",
   "sourceType": "Original GATE-style",
   "options": [
    "If the road is not wet, it has not rained",
@@ -6054,7 +6054,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "An item priced at ₹200 is discounted by 5%. What is the new price in rupees?",
   "answer": 2,
-  "explanation": "Subtract discount: 200×(1−5/100) = 190.",
+  "explanation": "Method: A 5% discount is 5 parts of each 100 rupees of the original price. Discount = 200 × 5/100 = ₹10. Pay 200 − 10 = ₹190, option C. Other options: A (₹192) subtracts ₹8; B (₹189) subtracts ₹11; D (₹191) subtracts ₹9; none subtracts exactly ₹10. Check: the new price is lower than the original. Common mistake: subtracting 5 rupees instead of 5 percent, or reporting the discount rather than the selling price.",
   "sourceType": "Original GATE-style",
   "options": [
    "192",
@@ -6075,7 +6075,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "An item priced at ₹300 is discounted by 10%. What is the new price in rupees?",
   "answer": 1,
-  "explanation": "Subtract discount: 300×(1−10/100) = 270.",
+  "explanation": "Method: A 10% discount is 10 parts of each 100 rupees of the original price. Discount = 300 × 10/100 = ₹30. Pay 300 − 30 = ₹270, option B. Other options: A (₹269) subtracts ₹31; C (₹271) subtracts ₹29; D (₹272) subtracts ₹28; none subtracts exactly ₹30. Check: the new price is lower than the original. Common mistake: subtracting 10 rupees instead of 10 percent, or reporting the discount rather than the selling price.",
   "sourceType": "Original GATE-style",
   "options": [
    "269",
@@ -6096,7 +6096,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "An item priced at ₹500 is discounted by 12%. What is the new price in rupees?",
   "answer": 0,
-  "explanation": "Subtract discount: 500×(1−12/100) = 440.",
+  "explanation": "Method: A 12% discount is 12 parts of each 100 rupees of the original price. Discount = 500 × 12/100 = ₹60. Pay 500 − 60 = ₹440, option A. Other options: B (₹441) subtracts ₹59; C (₹442) subtracts ₹58; D (₹439) subtracts ₹61; none subtracts exactly ₹60. Check: the new price is lower than the original. Common mistake: subtracting 12 rupees instead of 12 percent, or reporting the discount rather than the selling price.",
   "sourceType": "Original GATE-style",
   "options": [
    "440",
@@ -6117,7 +6117,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "An item priced at ₹800 is discounted by 15%. What is the new price in rupees?",
   "answer": 3,
-  "explanation": "Subtract discount: 800×(1−15/100) = 680.",
+  "explanation": "Method: A 15% discount is 15 parts of each 100 rupees of the original price. Discount = 800 × 15/100 = ₹120. Pay 800 − 120 = ₹680, option D. Other options: A (₹681) subtracts ₹119; B (₹682) subtracts ₹118; C (₹679) subtracts ₹121; none subtracts exactly ₹120. Check: the new price is lower than the original. Common mistake: subtracting 15 rupees instead of 15 percent, or reporting the discount rather than the selling price.",
   "sourceType": "Original GATE-style",
   "options": [
    "681",
@@ -6138,7 +6138,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "An item priced at ₹1000 is discounted by 8%. What is the new price in rupees?",
   "answer": 2,
-  "explanation": "Subtract discount: 1000×(1−8/100) = 920.",
+  "explanation": "Method: An 8% discount is 8 parts of each 100 rupees of the original price. Discount = 1000 × 8/100 = ₹80. Pay 1000 − 80 = ₹920, option C. Other options: A (₹922) subtracts ₹78; B (₹919) subtracts ₹81; D (₹921) subtracts ₹79; none subtracts exactly ₹80. Check: the new price is lower than the original. Common mistake: subtracting 8 rupees instead of 8 percent, or reporting the discount rather than the selling price.",
   "sourceType": "Original GATE-style",
   "options": [
    "922",
@@ -6159,7 +6159,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "An item priced at ₹1200 is discounted by 25%. What is the new price in rupees?",
   "answer": 2,
-  "explanation": "Subtract discount: 1200×(1−25/100) = 900.",
+  "explanation": "Method: A 25% discount is 25 parts of each 100 rupees of the original price. Discount = 1200 × 25/100 = ₹300. Pay 1200 − 300 = ₹900, option C. Other options: A (₹902) subtracts ₹298; B (₹899) subtracts ₹301; D (₹901) subtracts ₹299; none subtracts exactly ₹300. Check: the new price is lower than the original. Common mistake: subtracting 25 rupees instead of 25 percent, or reporting the discount rather than the selling price.",
   "sourceType": "Original GATE-style",
   "options": [
    "902",
@@ -6180,7 +6180,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "An item priced at ₹750 is discounted by 20%. What is the new price in rupees?",
   "answer": 1,
-  "explanation": "Subtract discount: 750×(1−20/100) = 600.",
+  "explanation": "Method: A 20% discount is 20 parts of each 100 rupees of the original price. Discount = 750 × 20/100 = ₹150. Pay 750 − 150 = ₹600, option B. Other options: A (₹599) subtracts ₹151; C (₹601) subtracts ₹149; D (₹602) subtracts ₹148; none subtracts exactly ₹150. Check: the new price is lower than the original. Common mistake: subtracting 20 rupees instead of 20 percent, or reporting the discount rather than the selling price.",
   "sourceType": "Original GATE-style",
   "options": [
    "599",
@@ -6201,7 +6201,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "An item priced at ₹600 is discounted by 30%. What is the new price in rupees?",
   "answer": 0,
-  "explanation": "Subtract discount: 600×(1−30/100) = 420.",
+  "explanation": "Method: A 30% discount is 30 parts of each 100 rupees of the original price. Discount = 600 × 30/100 = ₹180. Pay 600 − 180 = ₹420, option A. Other options: B (₹421) subtracts ₹179; C (₹422) subtracts ₹178; D (₹419) subtracts ₹181; none subtracts exactly ₹180. Check: the new price is lower than the original. Common mistake: subtracting 30 rupees instead of 30 percent, or reporting the discount rather than the selling price.",
   "sourceType": "Original GATE-style",
   "options": [
    "420",
@@ -6222,7 +6222,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A worker produces 3 units per hour and another 4 units per hour. Working together for 6 hours, how many units are produced?",
   "answer": 3,
-  "explanation": "Combined rate 7 units/hour; 6 hours gives 42.",
+  "explanation": "Method: In one hour the workers produce 3 + 4 = 7 units. Over 6 hours, the first produces 18 and the second 24. Add these: 18 + 24 = 42 units, option D. Other options: A gives 43; B gives 44; C gives 41; none equals the sum of the two individual outputs. Common mistake: averaging the two rates or adding them without multiplying by the working time.",
   "sourceType": "Original GATE-style",
   "options": [
    "43",
@@ -6243,7 +6243,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A worker produces 4 units per hour and another 5 units per hour. Working together for 6 hours, how many units are produced?",
   "answer": 2,
-  "explanation": "Combined rate 9 units/hour; 6 hours gives 54.",
+  "explanation": "Method: In one hour the workers produce 4 + 5 = 9 units. Over 6 hours, the first produces 24 and the second 30. Add these: 24 + 30 = 54 units, option C. Other options: A gives 56; B gives 53; D gives 55; none equals the sum of the two individual outputs. Common mistake: averaging the two rates or adding them without multiplying by the working time.",
   "sourceType": "Original GATE-style",
   "options": [
    "56",
@@ -6264,7 +6264,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A worker produces 5 units per hour and another 6 units per hour. Working together for 6 hours, how many units are produced?",
   "answer": 1,
-  "explanation": "Combined rate 11 units/hour; 6 hours gives 66.",
+  "explanation": "Method: In one hour the workers produce 5 + 6 = 11 units. Over 6 hours, the first produces 30 and the second 36. Add these: 30 + 36 = 66 units, option B. Other options: A gives 65; C gives 67; D gives 68; none equals the sum of the two individual outputs. Common mistake: averaging the two rates or adding them without multiplying by the working time.",
   "sourceType": "Original GATE-style",
   "options": [
    "65",
@@ -6285,7 +6285,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A worker produces 6 units per hour and another 8 units per hour. Working together for 6 hours, how many units are produced?",
   "answer": 0,
-  "explanation": "Combined rate 14 units/hour; 6 hours gives 84.",
+  "explanation": "Method: In one hour the workers produce 6 + 8 = 14 units. Over 6 hours, the first produces 36 and the second 48. Add these: 36 + 48 = 84 units, option A. Other options: B gives 85; C gives 86; D gives 83; none equals the sum of the two individual outputs. Common mistake: averaging the two rates or adding them without multiplying by the working time.",
   "sourceType": "Original GATE-style",
   "options": [
    "84",
@@ -6306,7 +6306,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A worker produces 8 units per hour and another 9 units per hour. Working together for 6 hours, how many units are produced?",
   "answer": 3,
-  "explanation": "Combined rate 17 units/hour; 6 hours gives 102.",
+  "explanation": "Method: In one hour the workers produce 8 + 9 = 17 units. Over 6 hours, the first produces 48 and the second 54. Add these: 48 + 54 = 102 units, option D. Other options: A gives 103; B gives 104; C gives 101; none equals the sum of the two individual outputs. Common mistake: averaging the two rates or adding them without multiplying by the working time.",
   "sourceType": "Original GATE-style",
   "options": [
    "103",
@@ -6327,7 +6327,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A worker produces 10 units per hour and another 12 units per hour. Working together for 6 hours, how many units are produced?",
   "answer": 2,
-  "explanation": "Combined rate 22 units/hour; 6 hours gives 132.",
+  "explanation": "Method: In one hour the workers produce 10 + 12 = 22 units. Over 6 hours, the first produces 60 and the second 72. Add these: 60 + 72 = 132 units, option C. Other options: A gives 134; B gives 131; D gives 133; none equals the sum of the two individual outputs. Common mistake: averaging the two rates or adding them without multiplying by the working time.",
   "sourceType": "Original GATE-style",
   "options": [
    "134",
@@ -6348,7 +6348,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A cube is painted on all six faces and divided into 3×3×3 equal smaller cubes. How many smaller cubes have no painted face?",
   "answer": 1,
-  "explanation": "Unpainted cubes occupy the interior (3−2)³=1.",
+  "explanation": "Method: A small cube has paint if it touches any outer face. Remove the first and last layers along each of the three axes. The remaining interior measures 1 × 1 × 1 cubes, so there is 1 unpainted cube, option B. Other options: A gives 0; C gives 2; D gives 3; none counts every interior position exactly once. Check: there are 27 cubes in total and 26 touch the surface. Common mistake: subtracting just six cubes or counting surface layers twice at edges.",
   "sourceType": "Original GATE-style",
   "options": [
    "0",
@@ -6369,7 +6369,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A cube is painted on all six faces and divided into 4×4×4 equal smaller cubes. How many smaller cubes have no painted face?",
   "answer": 1,
-  "explanation": "Unpainted cubes occupy the interior (4−2)³=8.",
+  "explanation": "Method: A small cube has paint if it touches any outer face. Remove the first and last layers along each of the three axes. The remaining interior measures 2 × 2 × 2 cubes, so there are 8 unpainted cubes, option B. Other options: A gives 7; C gives 9; D gives 10; none counts every interior position exactly once. Check: there are 64 cubes in total and 56 touch the surface. Common mistake: subtracting just six cubes or counting surface layers twice at edges.",
   "sourceType": "Original GATE-style",
   "options": [
    "7",
@@ -6390,7 +6390,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A cube is painted on all six faces and divided into 5×5×5 equal smaller cubes. How many smaller cubes have no painted face?",
   "answer": 0,
-  "explanation": "Unpainted cubes occupy the interior (5−2)³=27.",
+  "explanation": "Method: A small cube has paint if it touches any outer face. Remove the first and last layers along each of the three axes. The remaining interior measures 3 × 3 × 3 cubes, so there are 27 unpainted cubes, option A. Other options: B gives 28; C gives 29; D gives 26; none counts every interior position exactly once. Check: there are 125 cubes in total and 98 touch the surface. Common mistake: subtracting just six cubes or counting surface layers twice at edges.",
   "sourceType": "Original GATE-style",
   "options": [
    "27",
@@ -6411,7 +6411,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A cube is painted on all six faces and divided into 6×6×6 equal smaller cubes. How many smaller cubes have no painted face?",
   "answer": 3,
-  "explanation": "Unpainted cubes occupy the interior (6−2)³=64.",
+  "explanation": "Method: A small cube has paint if it touches any outer face. Remove the first and last layers along each of the three axes. The remaining interior measures 4 × 4 × 4 cubes, so there are 64 unpainted cubes, option D. Other options: A gives 65; B gives 66; C gives 63; none counts every interior position exactly once. Check: there are 216 cubes in total and 152 touch the surface. Common mistake: subtracting just six cubes or counting surface layers twice at edges.",
   "sourceType": "Original GATE-style",
   "options": [
    "65",
@@ -6432,7 +6432,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A cube is painted on all six faces and divided into 7×7×7 equal smaller cubes. How many smaller cubes have no painted face?",
   "answer": 2,
-  "explanation": "Unpainted cubes occupy the interior (7−2)³=125.",
+  "explanation": "Method: A small cube has paint if it touches any outer face. Remove the first and last layers along each of the three axes. The remaining interior measures 5 × 5 × 5 cubes, so there are 125 unpainted cubes, option C. Other options: A gives 127; B gives 124; D gives 126; none counts every interior position exactly once. Check: there are 343 cubes in total and 218 touch the surface. Common mistake: subtracting just six cubes or counting surface layers twice at edges.",
   "sourceType": "Original GATE-style",
   "options": [
    "127",
@@ -6453,7 +6453,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A cube is painted on all six faces and divided into 8×8×8 equal smaller cubes. How many smaller cubes have no painted face?",
   "answer": 1,
-  "explanation": "Unpainted cubes occupy the interior (8−2)³=216.",
+  "explanation": "Method: A small cube has paint if it touches any outer face. Remove the first and last layers along each of the three axes. The remaining interior measures 6 × 6 × 6 cubes, so there are 216 unpainted cubes, option B. Other options: A gives 215; C gives 217; D gives 218; none counts every interior position exactly once. Check: there are 512 cubes in total and 296 touch the surface. Common mistake: subtracting just six cubes or counting surface layers twice at edges.",
   "sourceType": "Original GATE-style",
   "options": [
    "215",
@@ -8004,7 +8004,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "One tap fills a tank in 30 minutes. Two identical taps run together at constant rates. How many minutes are needed to fill an empty tank?",
   "answer": 15,
-  "explanation": "The combined rate is twice as high, halving the time.",
+  "explanation": "Method: Treat the whole tank as one unit. One tap fills 1/30 tank per minute, so two independent identical taps fill 2/30 = 1/15 per minute. Time = 1 ÷ (1/15) = 15 minutes. Check: each tap fills half a tank in 15 minutes. Common mistake: adding the individual times (60) rather than the rates; this assumes no interference between taps, as stated by constant rates.",
   "sourceType": "Original GATE-style",
   "topicId": "numbers"
  },
@@ -8019,7 +8019,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "From four people, in how many ways can a captain and a different vice-captain be appointed?",
   "answer": 12,
-  "explanation": "Four choices for captain leave three for vice-captain.",
+  "explanation": "Method: The roles are distinct. Choose the captain in 4 ways, then choose the vice-captain from the 3 remaining people. By the multiplication rule, 4 × 3 = 12 appointments. Check: each unordered pair has two role assignments, so 6 × 2 = 12. Common mistake: using 4 choose 2 = 6, which ignores the role order, or 4 × 4, which permits one person to occupy both roles.",
   "sourceType": "Original GATE-style",
   "topicId": "counting"
  },
@@ -8034,7 +8034,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A right triangle has hypotenuse 13 cm and one leg 5 cm. Find the other leg in cm.",
   "answer": 12,
-  "explanation": "Its squared length is 169 − 25 = 144.",
+  "explanation": "Method: In a right triangle the hypotenuse is opposite the right angle. Let the missing leg be x. Pythagoras gives x² + 5² = 13², so x² = 169 − 25 = 144 and x = 12 cm (positive length). Check: 5² + 12² = 13². Common mistake: subtracting lengths 13 − 5 = 8 instead of subtracting their squares.",
   "sourceType": "Original GATE-style",
   "topicId": "geometry"
  },
@@ -8049,7 +8049,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "The mean of five scores is 60. Four scores total 230. What is the fifth score?",
   "answer": 70,
-  "explanation": "Subtract 230 from the total of 300.",
+  "explanation": "Method: Mean = sum ÷ number of scores. The sum of all five scores is 5 × 60 = 300. Four already contribute 230, so the missing score is 300 − 230 = 70. Check: (230 + 70)/5 = 60. Common mistake: treating the mean 60 as the sum or dividing the missing score by five again.",
   "sourceType": "Original GATE-style",
   "topicId": "statistics"
  },
@@ -8064,7 +8064,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Ravi is third from the front in a queue of six. What is his position counted from the back?",
   "answer": 4,
-  "explanation": "Three people are behind him, so he is fourth from the back.",
+  "explanation": "Method: Ravi has 2 people in front. Of 6 people, 6 − 3 = 3 stand behind him. Counting from the back gives those 3, then Ravi, so he is 4th. Formula: front rank + back rank = total + 1, hence 6 + 1 − 3 = 4. Common mistake: forgetting to count Ravi himself.",
   "sourceType": "Original GATE-style",
   "topicId": "reasoning"
  },
@@ -8079,7 +8079,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A chart shows 30 bus commuters among 120 respondents. What percentage travel by bus?",
   "answer": 25,
-  "explanation": "Thirty is one quarter of 120, or 25 percent.",
+  "explanation": "Method: The denominator is all 120 respondents and the numerator is the 30 bus commuters. Share = 30/120 = 1/4. Multiply by 100 to express it as a percentage: 25%. Check: 120 × 0.25 = 30. Common mistake: reporting the count 30 as 30% or reversing numerator and denominator.",
   "sourceType": "Original GATE-style",
   "topicId": "interpret"
  },
@@ -9001,7 +9001,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "\"The library extended its hours in May. Visits rose in June, when examinations were also held.\" Which conclusion is justified?",
  "answer": 1,
- "explanation": "Two changes happened before or with the rise, so the passage shows timing but not which one caused it.",
+ "explanation": "Method: Extract the facts: the hours changed in May; visits rose in June; examinations also occurred in June. B is the only claim supported by these facts. A asserts a sole cause without evidence; C rules out examinations without evidence; D asserts a hypothetical trend the passage never supplies. Common mistake: confusing an event that came earlier with a proven cause of a later event.",
  "sourceType": "Original GATE-style",
  "options": [
   "The longer hours alone caused the rise",
@@ -9022,7 +9022,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "Arrange into a coherent order: P: This delay allowed the error to spread. Q: A clerk typed one wrong digit. R: Nobody checked the entry for a week. S: By then, forty invoices carried it.",
  "answer": 0,
- "explanation": "The error is made (Q), goes unchecked (R), \"this delay\" refers to that week (P), and \"by then\" closes the sequence (S).",
+ "explanation": "Method: Among the offered sequences, start with Q, which introduces the wrong digit. R describes the week without checking. P refers to that interval as “This delay”, and S gives the resulting spread by the end of the week. A (Q-R-P-S) is the most coherent offered sequence. B starts with the entry before introducing it; C starts with an unexplained delay; D says “By then” before establishing the time interval. Common mistake: ordering by sentence length instead of checking references and chronology. Other unoffered orders need not be uniquely impossible.",
  "sourceType": "Original GATE-style",
  "options": [
   "Q-R-P-S",
@@ -9031,6 +9031,279 @@ window.QUESTIONS = [
   "Q-S-R-P"
  ],
  "topicId": "reading"
+},
+{
+ "id": "ga-quality-01",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Grammar: tense, articles & parts of speech",
+ "title": "Grammar: tense, articles & parts of speech",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Mira waited for ___ hour before the bus arrived.",
+ "answer": 1,
+ "explanation": "Method: Hour is a singular countable noun; its initial h is silent, so it starts with a vowel sound. Use an: B. A is for a consonant sound; C and D require a plural noun (hours). Common mistake: choosing articles by the first written letter rather than its sound.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "a",
+  "an",
+  "many",
+  "several"
+ ],
+ "topicId": "grammar"
+},
+{
+ "id": "ga-quality-02",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Grammar: tense, articles & parts of speech",
+ "title": "Grammar: tense, articles & parts of speech",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Each of the boxes ___ a label. Choose the correct completion.",
+ "answer": 2,
+ "explanation": "Method: The subject head is each, which is singular. The phrase “of the boxes” modifies each. The finite present-tense verb is has, option C. A and D use plural agreement; B is a participle without a finite verb. Common mistake: agreeing with boxes because it is closer to the blank.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "have",
+  "having",
+  "has",
+  "are having"
+ ],
+ "topicId": "grammar"
+},
+{
+ "id": "ga-quality-03",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Vocabulary, idioms & phrases",
+ "title": "Vocabulary, idioms & phrases",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "The technician gave a concise update in just two sentences. What does concise mean here?",
+ "answer": 0,
+ "explanation": "Method: The clue “just two sentences” signals short expression without unnecessary detail. A matches concise. B concerns relevance, C describes emotion, and D describes frequency; none conveys brevity. Common mistake: interpreting a short message as rude even though no tone is specified.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "Brief and clear",
+  "Unrelated",
+  "Angry",
+  "Repeated"
+ ],
+ "topicId": "vocabulary"
+},
+{
+ "id": "ga-quality-04",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Vocabulary, idioms & phrases",
+ "title": "Vocabulary, idioms & phrases",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "After finishing the last repair, the team decided to call it a day. What does the phrase mean?",
+ "answer": 3,
+ "explanation": "Method: Read the idiom as a whole. Finishing the repair gives a natural stopping point. D means end work for the present. A is literal and misses the idiom; B reverses the meaning; C adds permanent abandonment, which is not implied. Common mistake: translating each word separately.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "Give the day a name",
+  "Continue overnight",
+  "Cancel every future attempt",
+  "Stop working for now"
+ ],
+ "topicId": "vocabulary"
+},
+{
+ "id": "ga-quality-05",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Reading comprehension & narrative sequencing",
+ "title": "Reading comprehension & narrative sequencing",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A workshop offered free bicycle repairs on Friday. By Thursday evening, all 12 available slots had been booked. Which conclusion necessarily follows?",
+ "answer": 1,
+ "explanation": "Method: Identify only stated facts. All available slots were booked by Thursday, which comes before Friday, so B follows. A concerns outcomes not reported; C confuses slots with demand and unique people; D assumes costs and revenue not given. Common mistake: turning a plausible inference into a necessary conclusion.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "Every repair was successful",
+  "All available slots were reserved before Friday",
+  "Exactly 12 people wanted a repair",
+  "The workshop lost money"
+ ],
+ "topicId": "reading"
+},
+{
+ "id": "ga-quality-06",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Data interpretation: charts, plots, maps & tables",
+ "title": "Data interpretation: charts, plots, maps & tables",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A delivery table records Monday: 18, Tuesday: 24, Wednesday: 30. What fraction of the three-day total was delivered on Tuesday?",
+ "answer": 2,
+ "explanation": "Method: Read the counts in the same units. Total = 18 + 24 + 30 = 72. Tuesday share = 24/72 = 1/3, option C. A would mean 18 deliveries; B means 36; D means 48. Common mistake: dividing by another day’s count rather than the total.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "1/4",
+  "1/2",
+  "1/3",
+  "2/3"
+ ],
+ "topicId": "interpret"
+},
+{
+ "id": "ga-quality-07",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Data interpretation: charts, plots, maps & tables",
+ "title": "Data interpretation: charts, plots, maps & tables",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A table gives daily water use: A = 45 L, B = 60 L, C = 75 L. By what percentage does C exceed A?",
+ "answer": 3,
+ "explanation": "Method: Use A, the comparison base, as denominator. Difference = 75 − 45 = 30 L. Relative increase = (30/45) × 100 = 200/3% = 66 2/3%, option D. A divides by 75; B mistakes 30 L for 30%; C gives 45/75 × 100, not a percentage increase. Common mistake: using the larger value as the base.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "40%",
+  "30%",
+  "60%",
+  "66 2/3%"
+ ],
+ "topicId": "interpret"
+},
+{
+ "id": "ga-quality-08",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Permutations & combinations",
+ "title": "Permutations & combinations",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Six volunteers are available. How many different unordered pairs can be selected?",
+ "answer": 0,
+ "explanation": "Method: Pick a first volunteer in 6 ways and a different second in 5 ways. This gives 30 ordered selections. Each pair appears twice (AB and BA), so 30/2 = 15, option A. B forgets to remove order; C counts only 6 × 2; D includes repeated volunteers and order. Common mistake: using permutations when the order does not matter.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "15",
+  "30",
+  "12",
+  "36"
+ ],
+ "topicId": "counting"
+},
+{
+ "id": "ga-quality-09",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Permutations & combinations",
+ "title": "Permutations & combinations",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A badge is made by choosing exactly one of four colours and exactly one of three symbols. Every colour-symbol combination is allowed. How many distinct badges are possible?",
+ "answer": 1,
+ "explanation": "Method: For each of the 4 colours there are 3 independent symbol choices. List groups of 3, one per colour: 3 + 3 + 3 + 3 = 12, option B. A adds the numbers rather than combining choices; C doubles the valid badges; D uses an exponent that does not represent the two stages. Common mistake: applying the addition rule to simultaneous choices.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "7",
+  "12",
+  "24",
+  "64"
+ ],
+ "topicId": "counting"
+},
+{
+ "id": "ga-quality-10",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Mensuration & geometry",
+ "title": "Mensuration & geometry",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A rectangular garden is 9 m long and 4 m wide. A path entirely inside it occupies 6 square metres. How much area remains for planting, in square metres?",
+ "answer": 2,
+ "explanation": "Method: Rectangle area = length × width = 9 × 4 = 36 square metres. Subtract the non-planting path area: 36 − 6 = 30, option C. A is total area; B is the perimeter 2(9 + 4), measured in metres; D adds length and width, also a length. Common mistake: confusing perimeter with area.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "36",
+  "26",
+  "30",
+  "13"
+ ],
+ "topicId": "geometry"
+},
+{
+ "id": "ga-quality-11",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Mensuration & geometry",
+ "title": "Mensuration & geometry",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Two square tiles have sides 8 cm and 12 cm. What is the ratio of the smaller tile’s area to the larger tile’s area?",
+ "answer": 2,
+ "explanation": "Method: Area scales with the square of the side length. The two areas are 64 and 144 square centimetres. Divide both by 16: 4:9, option C. A reverses the side ratio; B is the side ratio, not area; D reverses the area ratio. Common mistake: assuming area grows linearly with side length.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "3:2",
+  "2:3",
+  "4:9",
+  "9:4"
+ ],
+ "topicId": "geometry"
+},
+{
+ "id": "ga-quality-12",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Elementary statistics & probability",
+ "title": "Elementary statistics & probability",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Five measurements are 22, 3, 12, 5 and 8. What is their median?",
+ "answer": 0,
+ "explanation": "Method: Sort the measurements: 3, 5, 8, 12, 22. With five observations the middle is position (5+1)/2 = 3, which is 8, option A. B averages the middle value and its next neighbour unnecessarily; C is position 4 after sorting (and is the middle of the unsorted list); D is position 2. Common mistake: using the original order rather than sorting.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "8",
+  "10",
+  "12",
+  "5"
+ ],
+ "topicId": "statistics"
+},
+{
+ "id": "ga-quality-13",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Elementary statistics & probability",
+ "title": "Elementary statistics & probability",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A bag contains five blue balls and three red balls. One ball is chosen uniformly at random. What is the probability that it is blue?",
+ "answer": 1,
+ "explanation": "Method: The equally likely outcomes are the 8 individual balls. Five outcomes are favourable, so P(blue) = 5/(5+3) = 5/8, option B. A is the probability of red; C divides by the red count and exceeds 1; D assumes the two colours are equally likely despite their different counts. Common mistake: counting colours instead of individual balls.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "3/8",
+  "5/8",
+  "5/3",
+  "1/2"
+ ],
+ "topicId": "statistics"
 }
 ];
 

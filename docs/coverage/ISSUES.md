@@ -688,25 +688,25 @@ Review missing diagram, simulator. Existing practice items — 1. Use the key `d
 
 **General Aptitude · Grammar: tense, articles & parts of speech**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `ga/grammar`.
+Review missing diagram, simulator. Existing practice items — 3. Use the key `ga/grammar`.
 
 ## ga-vocabulary
 
 **General Aptitude · Vocabulary, idioms & phrases**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `ga/vocabulary`.
+Review missing diagram, simulator. Existing practice items — 3. Use the key `ga/vocabulary`.
 
 ## ga-reading
 
 **General Aptitude · Reading comprehension & narrative sequencing**
 
-Review missing diagram, simulator. Existing practice items — 2. Use the key `ga/reading`.
+Review missing diagram, simulator. Existing practice items — 3. Use the key `ga/reading`.
 
 ## ga-interpret
 
 **General Aptitude · Data interpretation: charts, plots, maps & tables**
 
-Review missing diagram. Existing practice items — 1. Use the key `ga/interpret`.
+Review missing diagram. Existing practice items — 3. Use the key `ga/interpret`.
 
 ## ga-numbers
 
@@ -718,19 +718,19 @@ Review missing diagram. Existing practice items — 15. Use the key `ga/numbers`
 
 **General Aptitude · Permutations & combinations**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `ga/counting`.
+Review missing diagram, simulator. Existing practice items — 3. Use the key `ga/counting`.
 
 ## ga-geometry
 
 **General Aptitude · Mensuration & geometry**
 
-Review missing diagram. Existing practice items — 1. Use the key `ga/geometry`.
+Review missing diagram. Existing practice items — 3. Use the key `ga/geometry`.
 
 ## ga-statistics
 
 **General Aptitude · Elementary statistics & probability**
 
-Review missing diagram. Existing practice items — 1. Use the key `ga/statistics`.
+Review missing diagram. Existing practice items — 3. Use the key `ga/statistics`.
 
 ## ga-reasoning
 

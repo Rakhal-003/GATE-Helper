@@ -21,7 +21,7 @@ The current milestone is 12 distinct prompt templates in every subject. The long
 | da-db | 10 | 16 | 12 | 28 | 24 |
 | da-ml | 18 | 24 | 11 | 35 | 16 |
 | da-ai | 7 | 13 | 12 | 25 | 27 |
-| ga | 9 | 15 | 17 | 32 | 25 |
+| ga | 22 | 28 | 17 | 45 | 12 |
 
 ## Independent review
 
@@ -528,3 +528,16 @@ Solve without consulting the stored answer. Compare the result and any tolerance
 | da-ml-gap-10 | ☐ | ☐ | ☐ | Pending |
 | ga-gap-01 | ☐ | ☐ | ☐ | Pending |
 | ga-gap-02 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-01 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-02 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-03 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-04 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-05 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-06 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-07 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-08 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-09 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-10 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-11 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-12 | ☐ | ☐ | ☐ | Pending |
+| ga-quality-13 | ☐ | ☐ | ☐ | Pending |

@@ -72,20 +72,25 @@ def exercise(browser, url):
     expect(control("check", lesson)).to_be_checked()
     # A separate practice task must select the precise topic and record a real attempt.
     practice = next(k for k in tasks() if k.startswith("practice:") and not control("check", k).is_checked())
-    question = page.evaluate("""key => QUESTIONS.find(q => q.subject + '/' + q.topicId === key)""",
-                             practice.split(":")[1])
-    control("open", practice).click()
-    page.wait_for_function("GD.page === 'practice'")
-    expect(loc("#main")).to_contain_text(question["prompt"])
-    if question["type"] == "NAT":
-        loc(".as-nat").fill(str(question["answer"]))
-    else:
-        options = question["answer"] if question["type"] == "MSQ" else [question["answer"]]
-        for option in options:
-            loc(f'[data-option="{option}"]').click()
-    loc("#as-check").click()
-    assert page.evaluate("GD.state.attempts.at(-1).correct") is True
-    roadmap()
+    pool = page.evaluate("""key => QUESTIONS.filter(q => q.subject + '/' + q.topicId === key)""",
+                         practice.split(":")[1])
+    needed = min(3, len(pool))
+    # Practice completes only after enough different questions are solved.
+    for number, question in enumerate(pool[:needed], 1):
+        control("open", practice).click()
+        page.wait_for_function("GD.page === 'practice'")
+        expect(loc("#main")).to_contain_text(question["prompt"])
+        if question["type"] == "NAT":
+            loc(".as-nat").fill(str(question["answer"]))
+        else:
+            options = question["answer"] if question["type"] == "MSQ" else [question["answer"]]
+            for option in options:
+                loc(f'[data-option="{option}"]').click()
+        loc("#as-check").click()
+        assert page.evaluate("GD.state.attempts.at(-1).correct") is True
+        roadmap()
+        if number < needed:
+            expect(control("check", practice)).not_to_be_checked()
     expect(control("check", practice)).to_be_checked()
     expect(control("check", practice.replace("practice:", "lesson:"))).not_to_be_checked()
     loc("#rm-milestones").click()

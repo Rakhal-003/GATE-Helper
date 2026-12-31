@@ -4,7 +4,7 @@ Across 18 subjects, 152 of 152 topic rows have notes, 51 have a linked diagram n
 
 Open Study Library (#library) for the named subject and its diagram. Diagram cells identify a related node in the subject overview, not a dedicated illustration. A lab covers at least one concept in its row. For example, Graph traversal covers BFS and DFS, and the separate Dijkstra lab covers nonnegative weighted paths. A dash means no mapped resource of that kind. Practice counts include variants and do not establish quality or exam frequency.
 
-The generator matches each note by title and nonempty body, and all 499 questions by subject and topic ID. Shared topics have separate CS and DA entries. Diagram links are curated in [the generator](../../scripts/coverage.mjs); simulation links come from the runtime catalogue. See [local issue drafts](ISSUES.md) for missing resources. No per-topic marks were supplied.
+The generator matches each note by title and nonempty body, and all 512 questions by subject and topic ID. Shared topics have separate CS and DA entries. Diagram links are curated in [the generator](../../scripts/coverage.mjs); simulation links come from the runtime catalogue. See [local issue drafts](ISSUES.md) for missing resources. No per-topic marks were supplied.
 
 From the project root, run `node scripts/coverage.mjs` to regenerate both documents or `node scripts/coverage.mjs --check` to detect drift.
 
@@ -275,13 +275,13 @@ Subject diagram — Aptitude practice
 
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
-| Grammar: tense, articles & parts of speech | Yes | — | — | 1 | [Open](ISSUES.md#ga-grammar) |
-| Vocabulary, idioms & phrases | Yes | — | — | 1 | [Open](ISSUES.md#ga-vocabulary) |
-| Reading comprehension & narrative sequencing | Yes | — | — | 2 | [Open](ISSUES.md#ga-reading) |
-| Data interpretation: charts, plots, maps & tables | Yes | — | Read a bar chart | 1 | [Open](ISSUES.md#ga-interpret) |
+| Grammar: tense, articles & parts of speech | Yes | — | — | 3 | [Open](ISSUES.md#ga-grammar) |
+| Vocabulary, idioms & phrases | Yes | — | — | 3 | [Open](ISSUES.md#ga-vocabulary) |
+| Reading comprehension & narrative sequencing | Yes | — | — | 3 | [Open](ISSUES.md#ga-reading) |
+| Data interpretation: charts, plots, maps & tables | Yes | — | Read a bar chart | 3 | [Open](ISSUES.md#ga-interpret) |
 | Ratios, percentages, exponents, logarithms & series | Yes | — | Successive percentages | 15 | [Open](ISSUES.md#ga-numbers) |
-| Permutations & combinations | Yes | — | — | 1 | [Open](ISSUES.md#ga-counting) |
-| Mensuration & geometry | Yes | — | Area and height | 1 | [Open](ISSUES.md#ga-geometry) |
-| Elementary statistics & probability | Yes | — | Read a bar chart | 1 | [Open](ISSUES.md#ga-statistics) |
+| Permutations & combinations | Yes | — | — | 3 | [Open](ISSUES.md#ga-counting) |
+| Mensuration & geometry | Yes | — | Area and height | 3 | [Open](ISSUES.md#ga-geometry) |
+| Elementary statistics & probability | Yes | — | Read a bar chart | 3 | [Open](ISSUES.md#ga-statistics) |
 | Deduction, induction, analogy & numerical relations | Yes | — | — | 3 | [Open](ISSUES.md#ga-reasoning) |
 | Spatial aptitude: transformations, assembly, folding & cutting | Yes | — | Spatial transformations | 6 | [Open](ISSUES.md#ga-spatial) |
