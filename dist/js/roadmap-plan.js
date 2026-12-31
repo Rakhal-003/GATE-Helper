@@ -24,14 +24,15 @@
         completed:0, total:s.topics.length}))
       .sort((a,b) => b.marks - a.marks);
 
-    const byQuestion = new Map(), byTopic = new Map();
+    const byQuestion = new Map(), byTopic = new Map(), retiredByTopic = new Map();
     for (const q of [...questions, ...(state.customQuestions || [])]) {
       if (!q || byQuestion.has(q.id) || ![track,'GA'].includes(q.track)) continue;
       byQuestion.set(q.id, q);
       if (!q.topicId) continue;
       const key = q.subject + '/' + q.topicId;
-      if (!byTopic.has(key)) byTopic.set(key, []);
-      byTopic.get(key).push(q.id);
+      const target = q.retired ? retiredByTopic : byTopic;
+      if (!target.has(key)) target.set(key, []);
+      target.get(key).push(q.id);
     }
     const solved = new Set((state.attempts || []).filter(correct).map(a => a.id || a.questionId));
     const records = new Map(), tasksById = new Map(), reviews = [];
@@ -61,7 +62,8 @@
         const known = knownSubjects.includes(subject.id) || ['practiced','mastered'].includes(progress.status);
         const lessonDone = known || ['learning','needs-revision'].includes(progress.status);
         const required = Math.min(3,pool.length);
-        const correctCount = pool.filter(id => solved.has(id)).length;
+        // Historical correct attempts retain credit even though those IDs are no longer assigned.
+        const correctCount = [...pool, ...(retiredByTopic.get(key)||[])].filter(id => solved.has(id)).length;
         const hours = estimates[key] ?? topicHours;
         const info = {subject:subject.id, topic:t.id, title:t.title};
         const steps = [task('lesson:' + key, {...info,kind:'lesson',hours:pool.length ? hours/2 : hours}, lessonDone)];

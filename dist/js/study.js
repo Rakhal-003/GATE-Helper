@@ -61,7 +61,7 @@
   function practiceTopicMatch(subjectId,t) {
     if(!t) return "";
     const normalize=x=>String(x||"").toLowerCase().trim();
-    const bank=arr(window.QUESTIONS).filter(q=>q.subject===subjectId);
+    const bank=arr(window.QUESTIONS).filter(q=>!q.retired&&q.subject===subjectId);
     const q=bank.find(q=>q.topicId===t.id) || bank.find(q=>q.topic&&(normalize(q.topic)===normalize(t.title)||normalize(q.topic)===normalize(t.id)));
     return q?(q.topic||q.title||"Other"):"";
   }

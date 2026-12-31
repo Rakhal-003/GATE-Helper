@@ -1,6 +1,6 @@
 # Practice bank and review ledger
 
-The current milestone is 12 distinct prompt templates in every subject. The longer-term target is 40 per subject. Counts use the text after replacing each run of ASCII digits with #. Variants count additional rows beyond the first occurrence. This heuristic can miss paraphrases. The original v4 bank contains 337 items. Concept IDs identify newly written numerical questions.
+The current milestone is 12 distinct prompt templates in every subject. The longer-term target is 40 per subject. Counts use the text after replacing each run of ASCII digits with #. Variants count additional rows beyond the first occurrence. This heuristic can miss paraphrases. The original v4 bank contains 337 items. Concept IDs identify newly written numerical questions. Counts exclude retired items retained solely for historical review.
 
 | Subject | v4 templates | Now | Variants | Items | To reach 40 |
 |---|---:|---:|---:|---:|---:|
@@ -21,7 +21,7 @@ The current milestone is 12 distinct prompt templates in every subject. The long
 | da-db | 10 | 16 | 12 | 28 | 24 |
 | da-ml | 18 | 24 | 11 | 35 | 16 |
 | da-ai | 7 | 13 | 12 | 25 | 27 |
-| ga | 22 | 28 | 17 | 45 | 12 |
+| ga | 39 | 45 | 0 | 45 | 0 |
 
 ## Independent review
 
@@ -346,26 +346,26 @@ Solve without consulting the stored answer. Compare the result and any tolerance
 | ga-002 | ☐ | ☐ | ☐ | Pending |
 | ga-003 | ☐ | ☐ | ☐ | Pending |
 | ga-004 | ☐ | ☐ | ☐ | Pending |
-| ga-005 | ☐ | ☐ | ☐ | Pending |
-| ga-006 | ☐ | ☐ | ☐ | Pending |
-| ga-007 | ☐ | ☐ | ☐ | Pending |
-| ga-008 | ☐ | ☐ | ☐ | Pending |
-| ga-009 | ☐ | ☐ | ☐ | Pending |
-| ga-010 | ☐ | ☐ | ☐ | Pending |
-| ga-011 | ☐ | ☐ | ☐ | Pending |
-| ga-012 | ☐ | ☐ | ☐ | Pending |
-| ga-013 | ☐ | ☐ | ☐ | Pending |
-| ga-014 | ☐ | ☐ | ☐ | Pending |
-| ga-015 | ☐ | ☐ | ☐ | Pending |
-| ga-016 | ☐ | ☐ | ☐ | Pending |
-| ga-017 | ☐ | ☐ | ☐ | Pending |
-| ga-018 | ☐ | ☐ | ☐ | Pending |
-| ga-019 | ☐ | ☐ | ☐ | Pending |
-| ga-020 | ☐ | ☐ | ☐ | Pending |
-| ga-021 | ☐ | ☐ | ☐ | Pending |
-| ga-022 | ☐ | ☐ | ☐ | Pending |
-| ga-023 | ☐ | ☐ | ☐ | Pending |
-| ga-024 | ☐ | ☐ | ☐ | Pending |
+| ga-005 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-006 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-007 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-008 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-009 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-010 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-011 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-012 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-013 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-014 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-015 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-016 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-017 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-018 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-019 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-020 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-021 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-022 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-023 | ☐ | ☐ | ☐ | Archived · pending |
+| ga-024 | ☐ | ☐ | ☐ | Archived · pending |
 | cs-math-concept-01 | ☐ | ☐ | ☐ | Pending |
 | cs-math-concept-02 | ☐ | ☐ | ☐ | Pending |
 | cs-math-concept-03 | ☐ | ☐ | ☐ | Pending |
@@ -541,3 +541,23 @@ Solve without consulting the stored answer. Compare the result and any tolerance
 | ga-quality-11 | ☐ | ☐ | ☐ | Pending |
 | ga-quality-12 | ☐ | ☐ | ☐ | Pending |
 | ga-quality-13 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-01 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-02 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-03 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-04 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-05 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-06 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-07 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-08 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-09 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-10 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-11 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-12 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-13 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-14 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-15 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-16 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-17 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-18 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-19 | ☐ | ☐ | ☐ | Pending |
+| ga-reasoned-20 | ☐ | ☐ | ☐ | Pending |

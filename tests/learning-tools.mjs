@@ -77,3 +77,14 @@ test('Explicit skip counts as today’s decision, not a prior answered attempt o
  const row=L.report(st,Q,S).find(r=>r.questionId===first.id);
  assert.equal(row.skipped,1);assert.equal(row.incorrect,0);assert.equal(row.accuracy,null);assert.equal(row.lost,0);assert.equal(row.average,null);
 });
+
+test('retired GA variants are never new daily assignments, but historical mistakes remain reviewable',()=>{
+ const archived=Q.find(q=>q.retired),active=Q.find(q=>q.subject==='ga'&&!q.retired);
+ const s=state();
+ s.mistakes=[{id:archived.id,nextRevision:'2026-12-28'}];
+ s.attempts=[{id:archived.id,correct:true,seconds:30}];
+ const r=L.queue(rows,s,[archived,active],'2026-12-28','GA');
+ assert.deepEqual(Array.from(r.newQuestions,q=>q.id),[active.id]);
+ assert.deepEqual(Array.from(r.mistakes,m=>m.id),[archived.id]);
+ assert.equal(L.report(s,Q,S,'GA').find(r=>r.topicId===archived.topicId).correct,1);
+});

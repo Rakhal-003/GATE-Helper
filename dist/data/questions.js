@@ -5967,7 +5967,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Choose the grammatically correct sentence.",
   "answer": 2,
-  "explanation": "Method: Identify the subject, then form the present perfect using has/have + past participle. She is third-person singular, so use has; finished is the past participle. C is correct. A uses have with she; B uses has with plural they; D lacks a finite auxiliary (is or has). Common mistake: matching the verb with the object report instead of the subject.",
+  "explanation": "Method: Identify the subject, then use has/have + past participle. She is third-person singular, so C is correct: has finished. A — Mistake: using the plural auxiliary have with she. B — Mistake: using the singular auxiliary has with they. D — Mistake: dropping the finite auxiliary before a participle. Common mistake: matching agreement with the object report rather than the subject.",
   "sourceType": "Original GATE-style",
   "options": [
    "She have finished the report.",
@@ -5988,7 +5988,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Choose the closest meaning of “meticulous”.",
   "answer": 1,
-  "explanation": "Method: Substitute each meaning in “a meticulous inspection”. A meticulous inspector checks even small details. B (careful about details) preserves that meaning. A (careless) is the opposite; C (rapid) describes speed, not precision; D (uncertain) describes doubt. Common mistake: selecting a word associated with the activity rather than a synonym.",
+  "explanation": "Method: Substitute each candidate into “a meticulous inspection.” B means careful about details, preserving the sense of precision. A — Mistake: choosing the antonym careless instead of a synonym. C — Mistake: confusing speed of work with accuracy of work. D — Mistake: interpreting close checking as doubt or uncertainty rather than care. Common mistake: selecting an associated quality rather than the actual word meaning.",
   "sourceType": "Original GATE-style",
   "options": [
    "Careless",
@@ -6009,7 +6009,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "All coders are learners. Some learners are athletes. Which conclusion must follow?",
   "answer": 3,
-  "explanation": "Method: Draw a circle L for learners and a smaller circle C wholly inside L. Draw an athlete circle A intersecting L. C can lie inside the overlap, outside it, or partly in it. Thus all, some or no coders could be athletes depending on the arrangement. Options A, B and C each assert a relationship not forced by the premises. D is correct. Common mistake: treating “some learners” as if it meant “all learners” or specifically coders.",
+  "explanation": "Method: Draw coders entirely within learners; athletes overlap learners. Coders may be inside, outside or partly inside that overlap. D is the only necessary conclusion. A — Mistake: generalising some learners into all coders. B — Mistake: assuming two subsets of learners must intersect. C — Mistake: assuming the two subsets must be disjoint. Common mistake: turning possible set relationships into necessary ones.",
   "sourceType": "Original GATE-style",
   "options": [
    "All coders are athletes",
@@ -6033,7 +6033,7 @@ window.QUESTIONS = [
    0,
    2
   ],
-  "explanation": "Method: Write P = rain and Q = wet road. The implication P → Q is false only when P is true and Q false. A is ¬Q → ¬P, which fails in exactly the same case; C restates P → Q. Both are correct. B is the converse Q → P and D is the inverse ¬P → ¬Q: a sprinkler can wet the road without rain, satisfying the original but falsifying both. Common mistake: assuming implications run in both directions.",
+  "explanation": "Method: Let P mean rain and Q mean wet road. P → Q is false only for true P and false Q. A (¬Q → ¬P) is its contrapositive; C restates P → Q. B — Mistake: affirming the consequent, i.e. reversing the implication to Q → P. D — Mistake: denying the antecedent, i.e. treating its inverse ¬P → ¬Q as equivalent. A sprinkler can wet the road without rain, contradicting B and D but not the original implication. Common mistake: assuming an implication is a biconditional.",
   "sourceType": "Original GATE-style",
   "options": [
    "If the road is not wet, it has not rained",
@@ -6045,6 +6045,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-005",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Quantitative aptitude",
@@ -6066,6 +6067,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-006",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Quantitative aptitude",
@@ -6087,6 +6089,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-007",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Quantitative aptitude",
@@ -6108,6 +6111,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-008",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Quantitative aptitude",
@@ -6129,6 +6133,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-009",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Quantitative aptitude",
@@ -6150,6 +6155,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-010",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Quantitative aptitude",
@@ -6171,6 +6177,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-011",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Quantitative aptitude",
@@ -6192,6 +6199,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-012",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Quantitative aptitude",
@@ -6213,6 +6221,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-013",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Time and work",
@@ -6234,6 +6243,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-014",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Time and work",
@@ -6255,6 +6265,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-015",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Time and work",
@@ -6276,6 +6287,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-016",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Time and work",
@@ -6297,6 +6309,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-017",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Time and work",
@@ -6318,6 +6331,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-018",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Time and work",
@@ -6339,6 +6353,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-019",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Spatial aptitude",
@@ -6360,6 +6375,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-020",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Spatial aptitude",
@@ -6381,6 +6397,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-021",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Spatial aptitude",
@@ -6402,6 +6419,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-022",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Spatial aptitude",
@@ -6423,6 +6441,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-023",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Spatial aptitude",
@@ -6444,6 +6463,7 @@ window.QUESTIONS = [
  },
  {
   "id": "ga-024",
+  "retired": true,
   "track": "GA",
   "subject": "ga",
   "topic": "Spatial aptitude",
@@ -9001,7 +9021,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "\"The library extended its hours in May. Visits rose in June, when examinations were also held.\" Which conclusion is justified?",
  "answer": 1,
- "explanation": "Method: Extract the facts: the hours changed in May; visits rose in June; examinations also occurred in June. B is the only claim supported by these facts. A asserts a sole cause without evidence; C rules out examinations without evidence; D asserts a hypothetical trend the passage never supplies. Common mistake: confusing an event that came earlier with a proven cause of a later event.",
+ "explanation": "Method: Hours changed in May; visits rose in June; exams occurred in June too. Only B stays within the evidence. A — Mistake: confusing chronological order with proof of a single cause. C — Mistake: excluding a potential confounding factor without evidence. D — Mistake: asserting an unsupported counterfactual about what would happen without the extension. Common mistake: correlation alone cannot establish causation.",
  "sourceType": "Original GATE-style",
  "options": [
   "The longer hours alone caused the rise",
@@ -9022,7 +9042,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "Arrange into a coherent order: P: This delay allowed the error to spread. Q: A clerk typed one wrong digit. R: Nobody checked the entry for a week. S: By then, forty invoices carried it.",
  "answer": 0,
- "explanation": "Method: Among the offered sequences, start with Q, which introduces the wrong digit. R describes the week without checking. P refers to that interval as “This delay”, and S gives the resulting spread by the end of the week. A (Q-R-P-S) is the most coherent offered sequence. B starts with the entry before introducing it; C starts with an unexplained delay; D says “By then” before establishing the time interval. Common mistake: ordering by sentence length instead of checking references and chronology. Other unoffered orders need not be uniquely impossible.",
+ "explanation": "Method: Among the offered sequences, Q introduces the digit, R establishes the week-long delay, P explains the delay’s effect, and S gives the result. A is the most coherent offered order. B — Mistake: placing the definite reference “the entry” before the entry is introduced. C — Mistake: opening with the demonstrative “This delay” before its antecedent. D — Mistake: using “By then” before establishing the time interval. Common mistake: ignoring referential and chronological clues. Other unoffered orders need not be uniquely impossible.",
  "sourceType": "Original GATE-style",
  "options": [
   "Q-R-P-S",
@@ -9043,7 +9063,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "Mira waited for ___ hour before the bus arrived.",
  "answer": 1,
- "explanation": "Method: Hour is a singular countable noun; its initial h is silent, so it starts with a vowel sound. Use an: B. A is for a consonant sound; C and D require a plural noun (hours). Common mistake: choosing articles by the first written letter rather than its sound.",
+ "explanation": "Method: Hour starts with a vowel sound because h is silent; it is singular and countable. B (an) is correct. A — Mistake: selecting the article by written letter rather than spoken sound. C — Mistake: using the plural quantifier many with a singular noun. D — Mistake: using several without pluralising hour. Common mistake: check both sound and number.",
  "sourceType": "Original GATE-style",
  "options": [
   "a",
@@ -9064,7 +9084,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "Each of the boxes ___ a label. Choose the correct completion.",
  "answer": 2,
- "explanation": "Method: The subject head is each, which is singular. The phrase “of the boxes” modifies each. The finite present-tense verb is has, option C. A and D use plural agreement; B is a participle without a finite verb. Common mistake: agreeing with boxes because it is closer to the blank.",
+ "explanation": "Method: Each is the singular subject; “of the boxes” is a modifying phrase. C (has) is correct. A — Mistake: making the verb agree with the nearby plural boxes instead of each. B — Mistake: using a non-finite participle as the only predicate verb. D — Mistake: using plural agreement and a progressive form for the stative possession verb. Common mistake: distinguish the subject head from a noun inside a modifier.",
  "sourceType": "Original GATE-style",
  "options": [
   "have",
@@ -9085,7 +9105,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "The technician gave a concise update in just two sentences. What does concise mean here?",
  "answer": 0,
- "explanation": "Method: The clue “just two sentences” signals short expression without unnecessary detail. A matches concise. B concerns relevance, C describes emotion, and D describes frequency; none conveys brevity. Common mistake: interpreting a short message as rude even though no tone is specified.",
+ "explanation": "Method: “Just two sentences” suggests an update that communicates efficiently. A (brief and clear) is correct. B — Mistake: confusing omission of unnecessary detail with lack of relevance. C — Mistake: treating brevity as evidence of anger, though tone is not stated. D — Mistake: confusing concision with repetition of a message. Common mistake: infer meaning from the actual contextual clue, not imagined tone.",
  "sourceType": "Original GATE-style",
  "options": [
   "Brief and clear",
@@ -9106,7 +9126,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "After finishing the last repair, the team decided to call it a day. What does the phrase mean?",
  "answer": 3,
- "explanation": "Method: Read the idiom as a whole. Finishing the repair gives a natural stopping point. D means end work for the present. A is literal and misses the idiom; B reverses the meaning; C adds permanent abandonment, which is not implied. Common mistake: translating each word separately.",
+ "explanation": "Method: After the last repair, the phrase describes stopping work for the present; D is correct. A — Mistake: translating each word literally and missing the idiom. B — Mistake: reversing the meaning and treating a stopping point as a decision to continue. C — Mistake: overgeneralising a temporary stop to the abandonment of all future work. Common mistake: idioms must be interpreted in context.",
  "sourceType": "Original GATE-style",
  "options": [
   "Give the day a name",
@@ -9127,7 +9147,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "A workshop offered free bicycle repairs on Friday. By Thursday evening, all 12 available slots had been booked. Which conclusion necessarily follows?",
  "answer": 1,
- "explanation": "Method: Identify only stated facts. All available slots were booked by Thursday, which comes before Friday, so B follows. A concerns outcomes not reported; C confuses slots with demand and unique people; D assumes costs and revenue not given. Common mistake: turning a plausible inference into a necessary conclusion.",
+ "explanation": "Method: The fact that all slots had been booked by Thursday directly establishes B. A — Mistake: treating reservations as proof of successful outcomes. C — Mistake: equating capacity with total demand and unique customers. D — Mistake: assuming free repairs imply a financial loss without information on funding or costs. Common mistake: restrict necessary inferences to stated facts.",
  "sourceType": "Original GATE-style",
  "options": [
   "Every repair was successful",
@@ -9148,7 +9168,7 @@ window.QUESTIONS = [
  "marks": 2,
  "prompt": "A delivery table records Monday: 18, Tuesday: 24, Wednesday: 30. What fraction of the three-day total was delivered on Tuesday?",
  "answer": 2,
- "explanation": "Method: Read the counts in the same units. Total = 18 + 24 + 30 = 72. Tuesday share = 24/72 = 1/3, option C. A would mean 18 deliveries; B means 36; D means 48. Common mistake: dividing by another day’s count rather than the total.",
+ "explanation": "Method: Total deliveries = 18+24+30 = 72. Tuesday share = 24/72 = 1/3, option C. A — Mistake: using Monday’s count for the numerator (18/72=1/4). B — Mistake: comparing Tuesday with the other two days only, 24/(18+30)=1/2. D — Mistake: computing the complement, (18+30)/72=2/3. Common mistake: identify the requested category and the whole.",
  "sourceType": "Original GATE-style",
  "options": [
   "1/4",
@@ -9169,7 +9189,7 @@ window.QUESTIONS = [
  "marks": 2,
  "prompt": "A table gives daily water use: A = 45 L, B = 60 L, C = 75 L. By what percentage does C exceed A?",
  "answer": 3,
- "explanation": "Method: Use A, the comparison base, as denominator. Difference = 75 − 45 = 30 L. Relative increase = (30/45) × 100 = 200/3% = 66 2/3%, option D. A divides by 75; B mistakes 30 L for 30%; C gives 45/75 × 100, not a percentage increase. Common mistake: using the larger value as the base.",
+ "explanation": "Method: Difference = 75−45=30 L; A is the base. (30/45)×100=66 2/3%, option D. A — Mistake: dividing by the final value 75 instead of the original comparison base 45. B — Mistake: treating an absolute change of 30 L as a percentage. C — Mistake: calculating A as a percentage of C (45/75×100) instead of percentage increase. Common mistake: the phrase “exceeds A” sets A as the denominator.",
  "sourceType": "Original GATE-style",
  "options": [
   "40%",
@@ -9190,7 +9210,7 @@ window.QUESTIONS = [
  "marks": 2,
  "prompt": "Six volunteers are available. How many different unordered pairs can be selected?",
  "answer": 0,
- "explanation": "Method: Pick a first volunteer in 6 ways and a different second in 5 ways. This gives 30 ordered selections. Each pair appears twice (AB and BA), so 30/2 = 15, option A. B forgets to remove order; C counts only 6 × 2; D includes repeated volunteers and order. Common mistake: using permutations when the order does not matter.",
+ "explanation": "Method: Choose two distinct volunteers in order: 6×5=30. Divide by 2 because AB and BA are the same unordered pair. A = 15. B — Mistake: counting permutations as combinations. C — Mistake: using the number of positions (2) as the number of possible partners for each volunteer, 6×2. D — Mistake: allowing repeated volunteers and counting ordered pairs, 6×6. Common mistake: first determine whether order matters and repetition is allowed.",
  "sourceType": "Original GATE-style",
  "options": [
   "15",
@@ -9211,7 +9231,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "A badge is made by choosing exactly one of four colours and exactly one of three symbols. Every colour-symbol combination is allowed. How many distinct badges are possible?",
  "answer": 1,
- "explanation": "Method: For each of the 4 colours there are 3 independent symbol choices. List groups of 3, one per colour: 3 + 3 + 3 + 3 = 12, option B. A adds the numbers rather than combining choices; C doubles the valid badges; D uses an exponent that does not represent the two stages. Common mistake: applying the addition rule to simultaneous choices.",
+ "explanation": "Method: Each of four colours can be combined with any of three symbols, so 4×3=12, option B. A — Mistake: adding choices as though they were alternatives rather than simultaneous selections. C — Mistake: counting colour-first and symbol-first as different badges, multiplying by 2! unnecessarily. D — Mistake: treating the three symbols as three slots each receiving a colour, 4³, instead of picking one symbol. Common mistake: count the actual independent stages, not artificial orderings.",
  "sourceType": "Original GATE-style",
  "options": [
   "7",
@@ -9232,7 +9252,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "A rectangular garden is 9 m long and 4 m wide. A path entirely inside it occupies 6 square metres. How much area remains for planting, in square metres?",
  "answer": 2,
- "explanation": "Method: Rectangle area = length × width = 9 × 4 = 36 square metres. Subtract the non-planting path area: 36 − 6 = 30, option C. A is total area; B is the perimeter 2(9 + 4), measured in metres; D adds length and width, also a length. Common mistake: confusing perimeter with area.",
+ "explanation": "Method: Area = 9×4=36 square metres; subtract the path 6 to get 30, option C. A — Mistake: forgetting to exclude the path. B — Mistake: computing perimeter 2(9+4)=26, a length rather than area. D — Mistake: adding the two side lengths instead of multiplying them, giving 13 metres. Common mistake: distinguish area from perimeter and account for excluded parts.",
  "sourceType": "Original GATE-style",
  "options": [
   "36",
@@ -9253,7 +9273,7 @@ window.QUESTIONS = [
  "marks": 2,
  "prompt": "Two square tiles have sides 8 cm and 12 cm. What is the ratio of the smaller tile’s area to the larger tile’s area?",
  "answer": 2,
- "explanation": "Method: Area scales with the square of the side length. The two areas are 64 and 144 square centimetres. Divide both by 16: 4:9, option C. A reverses the side ratio; B is the side ratio, not area; D reverses the area ratio. Common mistake: assuming area grows linearly with side length.",
+ "explanation": "Method: The areas are 8²=64 and 12²=144; 64:144=4:9, option C. A — Mistake: reversing the side ratio and failing to square it, 12:8. B — Mistake: using linear side lengths rather than area, 8:12. D — Mistake: reversing the requested area ratio, 144:64. Common mistake: areas scale by the square of the linear factor.",
  "sourceType": "Original GATE-style",
  "options": [
   "3:2",
@@ -9274,7 +9294,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "Five measurements are 22, 3, 12, 5 and 8. What is their median?",
  "answer": 0,
- "explanation": "Method: Sort the measurements: 3, 5, 8, 12, 22. With five observations the middle is position (5+1)/2 = 3, which is 8, option A. B averages the middle value and its next neighbour unnecessarily; C is position 4 after sorting (and is the middle of the unsorted list); D is position 2. Common mistake: using the original order rather than sorting.",
+ "explanation": "Method: Sort: 3,5,8,12,22. The middle (third) value is 8, option A. B — Mistake: applying the even-sample rule to an odd number of data points by averaging 8 and 12. C — Mistake: taking the middle of the original unsorted list, 12. D — Mistake: using floor(5/2)=2 as a one-based position rather than position 3. Common mistake: sort first, then use the correct index convention.",
  "sourceType": "Original GATE-style",
  "options": [
   "8",
@@ -9295,7 +9315,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "A bag contains five blue balls and three red balls. One ball is chosen uniformly at random. What is the probability that it is blue?",
  "answer": 1,
- "explanation": "Method: The equally likely outcomes are the 8 individual balls. Five outcomes are favourable, so P(blue) = 5/(5+3) = 5/8, option B. A is the probability of red; C divides by the red count and exceeds 1; D assumes the two colours are equally likely despite their different counts. Common mistake: counting colours instead of individual balls.",
+ "explanation": "Method: Eight balls are equally likely individual outcomes; five are blue, so 5/8, option B. A — Mistake: calculating the complementary event (red) rather than blue. C — Mistake: dividing by the red count instead of the total, yielding an impossible probability greater than 1. D — Mistake: assuming equally likely colours even though there are different counts of each. Common mistake: count equally likely elementary outcomes, not just possible colour names.",
  "sourceType": "Original GATE-style",
  "options": [
   "3/8",
@@ -9304,6 +9324,426 @@ window.QUESTIONS = [
   "1/2"
  ],
  "topicId": "statistics"
+},
+{
+ "id": "ga-reasoned-01",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A bag costing ₹240 is offered at a 15% discount. What is the selling price?",
+ "answer": 0,
+ "explanation": "Method: First calculate the reduction: 240 × 15/100 = ₹36. Subtract ₹36 from the original price: 240 − 36 = ₹204. Correct answer: A (₹204). B — Mistake: Subtracting the percentage number as a rupee amount: 240 − 15 = 225. C — Mistake: Reporting the discount amount, 36, instead of the price after the discount. D — Mistake: Treating a discount as a price increase: 240 + 36 = 276. Common mistake: Identify the base amount and whether the percentage is an increase or decrease.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "₹204",
+  "₹225",
+  "₹36",
+  "₹276"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-02",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A price of ₹1,000 rises by 20% and then falls by 20% of the new price. What is the final price?",
+ "answer": 1,
+ "explanation": "Method: After the rise: 1000 × 1.20 = 1200. The second change uses 1200 as the base, so 1200 × 0.80 = 960. Correct answer: B (₹960). A — Mistake: Cancelling equal percentages even though they use different bases (adding 20 and subtracting 20). C — Mistake: Applying only the 20% fall to the initial price: 1000 × 0.8. D — Mistake: Applying the rise but ignoring the subsequent fall. Common mistake: Successive percentage changes multiply, not add.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "₹1,000",
+  "₹960",
+  "₹800",
+  "₹1,200"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-03",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "After a shop reduces the original price by 25%, an item costs ₹450. What was the original price?",
+ "answer": 2,
+ "explanation": "Method: Let the original be P. Payment is 75% of P, so 0.75P = 450. Divide: P = 450/0.75 = 600. Correct answer: C (₹600). A — Mistake: Applying another 25% discount to the final price: 450 × 0.75. B — Mistake: Adding 25% of the reduced price to reverse the discount: 450 × 1.25, which uses the wrong base. D — Mistake: Treating the final price as a 25% increase instead of a reduction: 450/1.25. Common mistake: Undo a percentage multiplier by dividing by that multiplier.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "₹337.50",
+  "₹562.50",
+  "₹600",
+  "₹360"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-04",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "The ratio of red to blue beads is 3:5. A jar contains 64 beads, all red or blue. How many are blue?",
+ "answer": 3,
+ "explanation": "Method: Total ratio parts = 3 + 5 = 8. One part = 64/8 = 8 beads. Blue has 5 parts, giving 40. Correct answer: D (40). A — Mistake: Finding the red count (3 × 8) instead of the blue count. B — Mistake: Using red-to-blue ratio 3/5 as a fraction of the total: 64 × 3/5. C — Mistake: Dividing the entire total by blue parts alone (64/5), ignoring the red parts. Common mistake: A ratio between categories is not the fraction of the combined total.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "24",
+  "38.4",
+  "12.8",
+  "40"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-05",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Evaluate (2^5 × 2^3) ÷ 2^4.",
+ "answer": 0,
+ "explanation": "Method: For powers of the same base, add exponents when multiplying and subtract when dividing. The exponent is 5 + 3 − 4 = 4; 2^4 = 16. Correct answer: A (16). B — Mistake: Adding the denominator exponent instead of subtracting: 2^(5+3+4). C — Mistake: Multiplying the numerator exponents as if it were a power of a power: 2^(5×3−4). D — Mistake: Dividing exponents instead of subtracting them: 2^((5+3)/4). Common mistake: The exponent rules depend on whether bases or powers are being combined.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "16",
+  "4096",
+  "2048",
+  "4"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-06",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "What is log base 2 of 8 plus log base 2 of 4?",
+ "answer": 1,
+ "explanation": "Method: Since 2^3 = 8 and 2^2 = 4, the two logarithms are 3 and 2. Their sum is 5. Equivalently, log base 2 of 32 is 5. Correct answer: B (5). A — Mistake: Multiplying the two logarithm values (3 × 2) rather than adding them. C — Mistake: Adding the arguments inside one logarithm, using the incorrect rule log(x)+log(y)=log(x+y). D — Mistake: Using the quotient rule for subtraction: log base 2 of (8/4)=1. Common mistake: A sum of logarithms corresponds to a product of their arguments.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "6",
+  "5",
+  "log base 2 of 12",
+  "1"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-07",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "An arithmetic sequence begins 4, 7, 10, ... . What is the sum of the first 10 terms?",
+ "answer": 2,
+ "explanation": "Method: The common difference is 3. The tenth term is 4+(10−1)×3=31. Pair first with last: each pair sums to 35, and there are 5 pairs. Total = 175. Correct answer: C (175). A — Mistake: Finding only the tenth term, rather than the sum of ten terms. B — Mistake: Using n×last/2 instead of n×(first+last)/2: 10×31/2. D — Mistake: Counting ten increments instead of nine: the assumed last term becomes 34, so 10×(4+34)/2=190. Common mistake: The first term does not require an increment; the nth term uses n−1 increments.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "31",
+  "155",
+  "175",
+  "190"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-08",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A geometric sequence starts 3, 6, 12, ... . What is its sixth term?",
+ "answer": 3,
+ "explanation": "Method: Each term doubles. The sixth term is 3×2^5 = 96. Listing the terms gives 3, 6, 12, 24, 48, 96. Correct answer: D (96). A — Mistake: Using n rather than n−1 in the exponent: 3×2^6. B — Mistake: Replacing repeated multiplication by linear multiplication: 3×2×5. C — Mistake: Calculating the sum of the first six terms, 3+6+12+24+48+96, instead of the sixth term. Common mistake: Distinguish an individual term from a partial sum.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "192",
+  "30",
+  "189",
+  "96"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-09",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A cyclist rides 60 km at 30 km/h and returns the same 60 km at 60 km/h. What is the average speed for the full trip?",
+ "answer": 0,
+ "explanation": "Method: Outward time = 60/30=2 h; return time = 60/60=1 h. Average speed = total distance / total time = 120/3 = 40 km/h. Correct answer: A (40 km/h). B — Mistake: Taking the arithmetic mean of speeds, which assumes equal time at each speed. C — Mistake: Dividing one-way distance by total trip time: 60/3. D — Mistake: Adding the two speeds without accounting for time. Common mistake: Average speed is total distance divided by total time, not always the mean of speeds.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "40 km/h",
+  "45 km/h",
+  "20 km/h",
+  "90 km/h"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-10",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Worker A alone finishes a job in 12 days; B alone finishes it in 18 days. If both work at constant rates together, how many days do they need?",
+ "answer": 1,
+ "explanation": "Method: Rates are 1/12 and 1/18 job per day. Their sum is 5/36. Time for one job is 36/5 = 7.2 days. Correct answer: B (7.2). A — Mistake: Averaging completion times instead of adding work rates. C — Mistake: Assuming both workers have the faster rate (12/2), ignoring B’s slower rate. D — Mistake: Adding the individual completion times as though the workers perform the job one after the other. Common mistake: Add rates, then take the reciprocal for the time of one complete job.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "15",
+  "7.2",
+  "6",
+  "30"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-11",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Convert 72 kilometres per hour to metres per second.",
+ "answer": 2,
+ "explanation": "Method: One kilometre = 1000 m and one hour = 3600 s. Thus 72×1000/3600 = 20 m/s. Correct answer: C (20). A — Mistake: Using the m/s-to-km/h multiplier 3.6 in the opposite conversion direction: 72×3.6. B — Mistake: Keeping the number unchanged even though both units change. D — Mistake: Converting hours to seconds without converting kilometres to metres: 72/3600. Common mistake: Write unit conversion factors and cancel the original units.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "259.2",
+  "72",
+  "20",
+  "0.02"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-12",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A warehouse must pack 157 items into boxes that hold at most 12 items each. What is the minimum number of boxes needed?",
+ "answer": 3,
+ "explanation": "Method: 157 = 13×12 + 1. Thirteen full boxes hold 156 items; the remaining item requires one more box. Minimum = 14. Correct answer: D (14). A — Mistake: Rounding the quotient down and leaving the last item unpacked. B — Mistake: Reporting the remainder rather than the number of boxes. C — Mistake: Confusing capacity per box with number of boxes. Common mistake: For minimum containers with leftover items, round the quotient up.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "13",
+  "1",
+  "12",
+  "14"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-13",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Two bells ring together now. One rings every 12 minutes and the other every 18 minutes. After how many minutes will they next ring together?",
+ "answer": 0,
+ "explanation": "Method: Multiples of 12 are 12,24,36,...; multiples of 18 are 18,36,... . The smallest positive common multiple is 36. Correct answer: A (36). B — Mistake: Using the greatest common divisor of 12 and 18 instead of the least common multiple. C — Mistake: Adding their intervals rather than finding a time divisible by both. D — Mistake: Multiplying the intervals without dividing by their common factor: 12×18. Common mistake: The first simultaneous repeat is the LCM, not the GCD.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "36",
+  "6",
+  "30",
+  "216"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-14",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Ratios, percentages, exponents, logarithms & series",
+ "title": "Ratios, percentages, exponents, logarithms & series",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Which estimate is closest to (0.0049 × 2010) ÷ 0.098?",
+ "answer": 1,
+ "explanation": "Method: Round the numbers to 0.005, 2000 and 0.1. The numerator is about 10; dividing by 0.1 gives about 100. The exact value is 100.5. Correct answer: B (100). A — Mistake: Estimating only the numerator (0.005×2000) and forgetting the denominator. C — Mistake: Dropping the three trailing thousands in 2000: 0.005×2/0.1. D — Mistake: Rounding 0.098 to 0.01, which is an order of magnitude too small: 10/0.01. Common mistake: Check the order of magnitude before manipulating decimal places.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "10",
+  "100",
+  "0.1",
+  "1000"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "ga-reasoned-15",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "title": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A wooden cube is painted on all six outer faces and cut into 5×5×5 equal small cubes. How many small cubes have no paint?",
+ "answer": 2,
+ "explanation": "Method: A cube remains unpainted only when its coordinates avoid both outer layers in each direction. The interior is 3×3×3, giving 27. Correct answer: C (27). A — Mistake: Counting all 5³ cubes, including the painted surface. B — Mistake: Counting the painted cubes instead: 125−27. D — Mistake: Removing only one outer layer on each axis: 4³. Common mistake: Remove both boundary layers in every dimension to find the interior.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "125",
+  "98",
+  "27",
+  "64"
+ ],
+ "topicId": "spatial"
+},
+{
+ "id": "ga-reasoned-16",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "title": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Point P=(2,3) is rotated 90° clockwise about the origin. What are the new coordinates?",
+ "answer": 3,
+ "explanation": "Method: A clockwise quarter-turn sends (x,y) to (y,−x). Substitute x=2 and y=3: (3,−2). The point moves from quadrant I to quadrant IV. Correct answer: D ((3,−2)). A — Mistake: Using the counterclockwise quarter-turn rule (−y,x). B — Mistake: Rotating by 180° instead of 90°, negating both coordinates. C — Mistake: Reflecting across the y-axis instead of rotating. Common mistake: Check the direction of the turn and the destination quadrant.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "(−3,2)",
+  "(−2,−3)",
+  "(−2,3)",
+  "(3,−2)"
+ ],
+ "topicId": "spatial"
+},
+{
+ "id": "ga-reasoned-17",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "title": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A point at (−2,5) is reflected across the line y=x. Where does it move?",
+ "answer": 0,
+ "explanation": "Method: Reflection in y=x swaps the horizontal and vertical coordinates. Therefore (−2,5) becomes (5,−2). Correct answer: A ((5,−2)). B — Mistake: Reflecting across the other diagonal y=−x, which swaps and negates. C — Mistake: Reflecting across the y-axis, which negates x only. D — Mistake: Reflecting across the x-axis, which negates y only. Common mistake: Identify the actual mirror line before applying a coordinate rule.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "(5,−2)",
+  "(−5,2)",
+  "(2,5)",
+  "(−2,−5)"
+ ],
+ "topicId": "spatial"
+},
+{
+ "id": "ga-reasoned-18",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "title": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Six unit-square tiles form a 3-by-2 rectangle. One corner tile is removed. What is the perimeter of the remaining connected shape, in units?",
+ "answer": 1,
+ "explanation": "Method: The original rectangle has perimeter 2(3+2)=10. Removing the corner eliminates two exterior edges but exposes two previously internal neighbour edges. Net change = 0, so the perimeter stays 10. Correct answer: B (10). A — Mistake: Subtracting the two lost exterior edges without counting the newly exposed edges. C — Mistake: Counting the two newly exposed edges but not subtracting the removed tile’s exterior edges. D — Mistake: Counting all four edges of five tiles, including shared internal edges: 5×4. Common mistake: A shared edge contributes to perimeter only if the neighbouring tile is absent.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "8",
+  "10",
+  "12",
+  "20"
+ ],
+ "topicId": "spatial"
+},
+{
+ "id": "ga-reasoned-19",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "title": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A square sheet is folded in half vertically, then the resulting rectangle is folded in half horizontally. One small hole is punched through all layers, away from every fold and edge. How many holes appear when the sheet is fully unfolded?",
+ "answer": 2,
+ "explanation": "Method: The first fold makes two layers; the perpendicular second fold doubles them to four. A hole away from the folds maps to four distinct positions upon unfolding. Correct answer: C (4). A — Mistake: Counting only the punch location and ignoring the folded layers. B — Mistake: Unfolding only one of the two folds, counting two copies. D — Mistake: Doubling three times even though there are exactly two folds. Common mistake: Track the number of folds and whether the hole lies on a symmetry line.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "1",
+  "2",
+  "4",
+  "8"
+ ],
+ "topicId": "spatial"
+},
+{
+ "id": "ga-reasoned-20",
+ "track": "GA",
+ "subject": "ga",
+ "topic": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "title": "Spatial aptitude: transformations, assembly, folding & cutting",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A cube net has square F in the centre, squares N, S, E and W directly north, south, east and west of F, and a sixth square T directly north of N. When folded into a cube, which face is opposite F?",
+ "answer": 3,
+ "explanation": "Method: N, S, E and W all share a full edge with F, so they remain adjacent to F after folding. T is the only remaining face and closes the cube opposite F. Correct answer: D (T). A — Mistake: Mistaking the north neighbour of F for an opposite face; their shared edge makes them adjacent. B — Mistake: Reading the south position in the flat net as the opposite face in three dimensions. C — Mistake: Confusing sideways folding of the east neighbour with a face directly across the cube; E still shares an edge with F. Common mistake: Opposite faces cannot share an edge in a valid cube net.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "N",
+  "S",
+  "E",
+  "T"
+ ],
+ "topicId": "spatial"
 }
 ];
 

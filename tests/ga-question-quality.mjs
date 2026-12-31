@@ -5,8 +5,9 @@ import {runInNewContext} from 'node:vm'
 const window={}
 for(const file of ['data/syllabus.js','data/questions.js','js/assessment.js'])
  runInNewContext(readFileSync(new URL('../dist/'+file,import.meta.url),'utf8'),{window})
-const ga=window.QUESTIONS.filter(q=>q.subject==='ga')
-const questions=new Map(ga.map(q=>[q.id,q]))
+const allGA=window.QUESTIONS.filter(q=>q.subject==='ga')
+const ga=allGA.filter(q=>!q.retired)
+const questions=new Map(allGA.map(q=>[q.id,q]))
 const topics=window.SYLLABUS.find(s=>s.id==='ga').topics
 const question=id=>{const q=questions.get(id);assert.ok(q,id);return q}
 const result=q=>q.type==='NAT'?q.answer:q.options[q.answer]
@@ -14,7 +15,9 @@ const numeric=(id,value)=>assert.equal(Number(result(question(id))),value,id)
 const integers=q=>[...q.prompt.matchAll(/\d+/g)].map(m=>Number(m[0]))
 test('GA topics all have at least three original practice questions and remain pending human review',()=>{
  assert.equal(ga.length,45)
- assert.equal(questions.size,ga.length)
+ assert.equal(questions.size,allGA.length)
+ assert.equal(allGA.filter(q=>q.retired).length,20)
+ assert.equal(new Set(ga.map(q=>q.prompt.replace(/[0-9]+/g,'#'))).size,ga.length,'No number-only variants in active GA')
  for(const topic of topics)assert.ok(ga.filter(q=>q.topicId===topic.id).length>=3,topic.id)
  for(const q of ga){
   assert.equal(q.track,'GA',q.id)
@@ -26,6 +29,7 @@ test('GA topics all have at least three original practice questions and remain p
   if(q.type!=='NAT'){
    assert.equal(new Set(q.options).size,q.options.length,q.id)
    for(const i of [].concat(q.answer))assert.ok(Number.isInteger(i)&&i>=0&&i<q.options.length,q.id)
+   for(const [i] of q.options.entries())if(![].concat(q.answer).includes(i))assert.ok(q.explanation.includes(String.fromCharCode(65+i)+' — Mistake:'),q.id+' missing mistake for option '+i)
   }
  }
 })
@@ -91,4 +95,39 @@ test('stored verbal and logical keys match reviewed choices',()=>{
  for(const [id,index] of Object.entries({'ga-001':2,'ga-002':1,'ga-003':3,'ga-gap-01':1,'ga-gap-02':0,'ga-quality-01':1,'ga-quality-02':2,'ga-quality-03':0,'ga-quality-04':3,'ga-quality-05':1}))
   assert.equal(question(id).answer,index,id)
  assert.equal(JSON.stringify(question('ga-004').answer),'[0,2]')
+})
+
+test('new GA questions solve distinct tasks with recomputed answer keys',()=>{
+ const correctAnswerText=[
+  '₹'+(240-240*15/100),
+  '₹'+1000*1.2*.8,
+  '₹'+450/.75,
+  String(64*5/(3+5)),
+  String(2**5*2**3/2**4),
+  String(Math.log2(8)+Math.log2(4)),
+  String(Array.from({length:10},(_,i)=>4+3*i).reduce((a,b)=>a+b,0)),
+  String(3*2**5),
+  String(120/(60/30+60/60))+' km/h',
+  String((12*18)/(12+18)),
+  String(72*1000/3600),
+  String(Math.ceil(157/12)),
+  String(Array.from({length:216},(_,i)=>i+1).find(i=>i%12===0&&i%18===0)),
+  String(Math.round((.0049*2010/.098)/10)*10),
+  String(Array.from({length:125},(_,i)=>[Math.floor(i/25),Math.floor(i/5)%5,i%5]).filter(a=>a.every(x=>x>0&&x<4)).length),
+  '(3,−2)', '(5,−2)',
+  String([[0,0],[1,0],[2,0],[0,1],[1,1]].reduce((n,[x,y],_,tiles)=>n+[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>!tiles.some(([a,b])=>a===x+dx&&b===y+dy)).length,0)),
+  String(2**2), 'T'
+ ]
+ for(const [i,expected] of correctAnswerText.entries()){
+  const id='ga-reasoned-'+String(i+1).padStart(2,'0')
+  const q=question(id)
+  assert.equal(result(q),expected,id)
+  assert.ok(window.GD_EXAM.isCorrect(q,q.answer),id)
+ }
+ for(const track of ['CS','DA'])for(let i=0;i<10;i++){
+  const mock=window.GD_EXAM.buildMock(track)
+  assert.equal(mock.length,65)
+  assert.ok(mock.every(q=>!q.retired))
+ }
+ for(const q of allGA.filter(q=>q.retired))assert.ok(window.GD_EXAM.isCorrect(q,q.answer),q.id)
 })

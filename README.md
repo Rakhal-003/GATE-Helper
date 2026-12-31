@@ -49,7 +49,7 @@ Use #dashboard, #studio, #syllabus, #library, #visuals, #practice, #mock, #mista
 - Expand **Previous-year question tracker** in Resources. Track each attempt by paper, year, session, question and subject. Papers stay on the official archive. There is no sourced weightage table yet.
 - **Due today** includes overdue topics and mistakes. Review intervals are 1, 3, 7, 14, 30 and 60 local calendar days, repeating 60 thereafter. A new mistake restarts its schedule. Resolved mistakes leave the queue.
 - **Settings & backup** exports a version 2 JSON file. Optionally include code, input and full checks. Imports accept version 1 study backups. Restoring replaces study records on confirmation. Studio restore separately replaces matching entries and leaves unrelated drafts alone. Active mocks are excluded. Make a backup first. This is manual transfer in plain text. Treat the file as private.
-- The app includes 512 practice questions. Review flags identify items awaiting independent review.
+- The app includes 512 active practice questions (45 General Aptitude). 20 retired GA variants are retained for historical review, not new mocks or new practice assignments. Review flags identify items awaiting independent review.
 
 ## Learning tools
 

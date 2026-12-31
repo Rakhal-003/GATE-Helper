@@ -72,7 +72,7 @@ def exercise(browser, url):
     expect(control("check", lesson)).to_be_checked()
     # A separate practice task must select the precise topic and record a real attempt.
     practice = next(k for k in tasks() if k.startswith("practice:") and not control("check", k).is_checked())
-    pool = page.evaluate("""key => QUESTIONS.filter(q => q.subject + '/' + q.topicId === key)""",
+    pool = page.evaluate("""key => QUESTIONS.filter(q => !q.retired && q.subject + '/' + q.topicId === key)""",
                          practice.split(":")[1])
     needed = min(3, len(pool))
     # Practice completes only after enough different questions are solved.

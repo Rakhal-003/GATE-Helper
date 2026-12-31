@@ -21,7 +21,7 @@ function queue(rows,state,questions,today,track='All'){
  for(const h of arr(state.history))for(const d of arr(h.questions))if(d.status==='correct'||d.status==='incorrect'||(!d.status&&typeof d.correct==='boolean'))mark(d.id,h.date);
  // Select a stable cohort from questions not attempted before today. Do not
  // replace a completed daily item with an unlimited stream of new questions.
- const newQuestions=questions.filter(q=>paperMatch(track,q)&&!prior.has(q.id));
+ const newQuestions=questions.filter(q=>!q.retired&&paperMatch(track,q)&&!prior.has(q.id));
  // Mix subjects rather than repeatedly assigning adjacent variants from the same subject.
  const selected=[],subjects=new Set();
  for(const q of newQuestions)if(!subjects.has(q.subject)&&selected.length<3){selected.push(q);subjects.add(q.subject)}

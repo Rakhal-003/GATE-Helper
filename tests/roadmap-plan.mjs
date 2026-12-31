@@ -207,3 +207,17 @@ test('both tracks mix lessons across subjects even with a saved single-subject w
     assert.ok(p.weeklyHours<=5);
   }
 });
+
+test('retired GA questions retain correct-attempt credit but are never assigned as new practice',()=>{
+ const old=QUESTIONS.filter(q=>q.retired&&q.topicId==='numbers').slice(0,3);
+ const settings={knownSubjects:knownSubjects.filter(id=>id!=='ga'),hoursPerWeek:100,topicHours:.25,graph:{}};
+ const progress={'ga:numbers':{status:'learning'}};
+ const before=run(settings,{progress,attempts:old.slice(0,2).map(q=>({id:q.id,correct:true}))});
+ const task=before.tasks.find(t=>t.id==='practice:ga/numbers');
+ assert.ok(task);
+ assert.equal(task.correctCount,2);
+ assert.equal(task.done,false);
+ assert.ok(QUESTIONS.some(q=>q.id===task.questionId&&!q.retired));
+ const after=run({...settings,weeklyTasks:ids(before)},{progress,attempts:old.map(q=>({id:q.id,correct:true}))});
+ assert.equal(after.tasks.find(t=>t.id==='practice:ga/numbers').done,true);
+});

@@ -10,7 +10,7 @@ for(const file of ['syllabus','questions']){
   runInNewContext(text('dist/data/'+file+'.js'),{window})
 }
 const subjects = window.SYLLABUS
-const questions = window.QUESTIONS
+const questions = window.QUESTIONS.filter(q=>!q.retired)
 
 // These are editorial links to specific concepts, not a keyword search.
 // Node labels are checked against the actual subject diagram. An overview
