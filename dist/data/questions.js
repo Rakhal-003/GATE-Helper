@@ -11,7 +11,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "What is the cardinality of the power set of a 5-element set?",
   "answer": 3,
-  "explanation": "Every element can be present or absent independently: 2⁵=32.",
+  "explanation": "Concept and method: A subset is determined by a yes/no decision for each of the five distinct elements. The product rule gives 2×2×2×2×2=32 subsets, including the empty set and the whole set. D is correct. A — Mistake: Counting the elements of the original set, not the subsets. B — Mistake: Counting only the two-element subsets, C(5,2)=10. C — Mistake: Counting ordered pairs of elements, 5², rather than independent inclusion choices. Common mistake: Do not count only the original elements or subsets of one fixed size.",
   "sourceType": "Original GATE-style",
   "options": [
    "5",
@@ -36,7 +36,7 @@ window.QUESTIONS = [
    1,
    2
   ],
-  "explanation": "Equivalence relations are reflexive, symmetric and transitive; antisymmetry is not required.",
+  "explanation": "Concept and method: An equivalence relation groups elements into classes. Reflexivity means aRa; symmetry means aRb implies bRa; transitivity means aRb and bRc imply aRc. A, B and C are required. For equal parity, 1R3 and 3R1 even though 1≠3, so antisymmetry is not required. D — Mistake: Importing antisymmetry from the definition of a partial order. Common mistake: Do not confuse equivalence relations with partial orders.",
   "sourceType": "Original GATE-style",
   "options": [
    "Reflexive",
@@ -57,7 +57,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Which statement is true of every finite undirected tree with n≥1 vertices?",
   "answer": 1,
-  "explanation": "A connected acyclic graph with n vertices has n−1 edges.",
+  "explanation": "Concept and method: A tree is connected and acyclic. For n=1 it has zero edges. For n>1, remove a leaf and its incident edge; the smaller tree has n−1 vertices and n−2 edges by induction. Putting the leaf back gives n−1 edges. B is correct. A — Mistake: Assuming the number of vertices and edges is equal, as happens in a connected graph with exactly one cycle. C — Mistake: Confusing a tree with a general connected graph; a tree has no cycle. D — Mistake: Counting only one end of a path or confusing a root with a leaf; even the two-vertex tree has two degree-one vertices. Common mistake: Connectivity alone does not make a graph a tree.",
   "sourceType": "Original GATE-style",
   "options": [
    "It has n edges",
@@ -78,7 +78,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A square matrix is invertible exactly when:",
   "answer": 2,
-  "explanation": "Nonsingularity is equivalent to a nonzero determinant and full rank.",
+  "explanation": "Concept and method: For an n×n matrix, det(A)≠0 implies full rank n, so Ax=b has a unique solution for every b. When det(A)=0 the columns are dependent and inverse does not exist. C is correct. A — Mistake: Reversing the nonsingularity test; zero determinant means singular. B — Mistake: Confusing nonzero rank with full rank; rank 1 is insufficient when n>1, and invertible matrices can have rank n>1. D — Mistake: Treating a positive trace as sufficient; diag(1,0) has trace 1 but is singular. Common mistake: Invertibility requires full rank, not a condition on the trace.",
   "sourceType": "Original GATE-style",
   "options": [
    "Its determinant is 0",
@@ -103,7 +103,7 @@ window.QUESTIONS = [
    1,
    3
   ],
-  "explanation": "Union bound, monotonicity and complement apply. Conditional probabilities need not be equal.",
+  "explanation": "Concept and method: Inclusion-exclusion gives P(A∪B)=P(A)+P(B)−P(A∩B), implying A. The intersection is a subset of A, proving B. A and Aᶜ partition the sample space, proving D. For a fair die, let A={2,4,6}, B={6}. P(A|B)=1 while P(B|A)=1/3. Both are defined, yet unequal. C — Mistake: Interchanging the conditioning event; the same intersection is divided by different base probabilities. Common mistake: Check the event in the denominator and ensure its probability is positive.",
   "sourceType": "Original GATE-style",
   "options": [
    "P(A∪B)≤P(A)+P(B)",
@@ -124,13 +124,13 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "How many k-element subsets, k=2, does a set with 6 elements have?",
   "answer": 0,
-  "explanation": "Use C(6,2) = 6!/(2!(4)!) = 15.",
+  "explanation": "Concept and method: Select 2 distinct elements from 6; order does not matter. The ordered count is 6!/(4!)=30; each subset is counted 2!=2 times, so C(6,2)=30/2=15. A is correct. B — Mistake: Counting ordered selections, P(6,2)=30, without dividing by 2!. C — Mistake: Allowing both order and repeated elements: 6^2=36. D — Mistake: Allowing repetition while ignoring order: combinations with repetition C(7,2)=21. Common mistake: First decide whether order or repetition is allowed.",
   "sourceType": "Original GATE-style",
   "options": [
    "15",
-   "16",
-   "17",
-   "14"
+   "30",
+   "36",
+   "21"
   ],
   "topicId": "combinatorics"
  },
@@ -145,10 +145,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "How many k-element subsets, k=3, does a set with 7 elements have?",
   "answer": 35,
-  "explanation": "Use C(7,3) = 7!/(3!(4)!) = 35.",
+  "explanation": "Concept and method: Select 3 distinct elements from 7; order does not matter. The ordered count is 7!/(4!)=210; each subset is counted 3!=6 times, so C(7,3)=210/6=35. Common mistake: Using permutations counts each unordered subset multiple times; allowing repeated elements also changes the sample space.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "combinatorics"
+  "topicId": "combinatorics",
+  "retired": true
  },
  {
   "id": "cs-math-008",
@@ -161,15 +162,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "How many k-element subsets, k=2, does a set with 8 elements have?",
   "answer": 2,
-  "explanation": "Use C(8,2) = 8!/(2!(6)!) = 28.",
+  "explanation": "Concept and method: Select 2 distinct elements from 8; order does not matter. The ordered count is 8!/(6!)=56; each subset is counted 2!=2 times, so C(8,2)=56/2=28. C is correct. A — Mistake: Counting ordered selections, P(8,2)=56, without dividing by 2!. B — Mistake: Allowing both order and repeated elements: 8^2=64. D — Mistake: Allowing repetition while ignoring order: combinations with repetition C(9,2)=36. Common mistake: First decide whether order or repetition is allowed.",
   "sourceType": "Original GATE-style",
   "options": [
-   "30",
-   "27",
+   "56",
+   "64",
    "28",
-   "29"
+   "36"
   ],
-  "topicId": "combinatorics"
+  "topicId": "combinatorics",
+  "retired": true
  },
  {
   "id": "cs-math-009",
@@ -182,10 +184,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "How many k-element subsets, k=4, does a set with 9 elements have?",
   "answer": 126,
-  "explanation": "Use C(9,4) = 9!/(4!(5)!) = 126.",
+  "explanation": "Concept and method: Select 4 distinct elements from 9; order does not matter. The ordered count is 9!/(5!)=3024; each subset is counted 4!=24 times, so C(9,4)=3024/24=126. Common mistake: Using permutations counts each unordered subset multiple times; allowing repeated elements also changes the sample space.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "combinatorics"
+  "topicId": "combinatorics",
+  "retired": true
  },
  {
   "id": "cs-math-010",
@@ -198,10 +201,11 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "How many k-element subsets, k=3, does a set with 10 elements have?",
   "answer": 120,
-  "explanation": "Use C(10,3) = 10!/(3!(7)!) = 120.",
+  "explanation": "Concept and method: Select 3 distinct elements from 10; order does not matter. The ordered count is 10!/(7!)=720; each subset is counted 3!=6 times, so C(10,3)=720/6=120. Common mistake: Using permutations counts each unordered subset multiple times; allowing repeated elements also changes the sample space.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "combinatorics"
+  "topicId": "combinatorics",
+  "retired": true
  },
  {
   "id": "cs-math-011",
@@ -214,15 +218,16 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "How many k-element subsets, k=2, does a set with 11 elements have?",
   "answer": 0,
-  "explanation": "Use C(11,2) = 11!/(2!(9)!) = 55.",
+  "explanation": "Concept and method: Select 2 distinct elements from 11; order does not matter. The ordered count is 11!/(9!)=110; each subset is counted 2!=2 times, so C(11,2)=110/2=55. A is correct. B — Mistake: Counting ordered selections, P(11,2)=110, without dividing by 2!. C — Mistake: Allowing both order and repeated elements: 11^2=121. D — Mistake: Allowing repetition while ignoring order: combinations with repetition C(12,2)=66. Common mistake: First decide whether order or repetition is allowed.",
   "sourceType": "Original GATE-style",
   "options": [
    "55",
-   "56",
-   "57",
-   "54"
+   "110",
+   "121",
+   "66"
   ],
-  "topicId": "combinatorics"
+  "topicId": "combinatorics",
+  "retired": true
  },
  {
   "id": "cs-math-012",
@@ -235,15 +240,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "How many k-element subsets, k=4, does a set with 12 elements have?",
   "answer": 3,
-  "explanation": "Use C(12,4) = 12!/(4!(8)!) = 495.",
+  "explanation": "Concept and method: Select 4 distinct elements from 12; order does not matter. The ordered count is 12!/(8!)=11880; each subset is counted 4!=24 times, so C(12,4)=11880/24=495. D is correct. A — Mistake: Counting ordered selections, P(12,4)=11880, without dividing by 4!. B — Mistake: Allowing both order and repeated elements: 12^4=20736. C — Mistake: Allowing repetition while ignoring order: combinations with repetition C(15,4)=1365. Common mistake: First decide whether order or repetition is allowed.",
   "sourceType": "Original GATE-style",
   "options": [
-   "496",
-   "497",
-   "494",
+   "11880",
+   "20736",
+   "1365",
    "495"
   ],
-  "topicId": "combinatorics"
+  "topicId": "combinatorics",
+  "retired": true
  },
  {
   "id": "cs-math-013",
@@ -256,10 +262,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "How many k-element subsets, k=3, does a set with 13 elements have?",
   "answer": 286,
-  "explanation": "Use C(13,3) = 13!/(3!(10)!) = 286.",
+  "explanation": "Concept and method: Select 3 distinct elements from 13; order does not matter. The ordered count is 13!/(10!)=1716; each subset is counted 3!=6 times, so C(13,3)=1716/6=286. Common mistake: Using permutations counts each unordered subset multiple times; allowing repeated elements also changes the sample space.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "combinatorics"
+  "topicId": "combinatorics",
+  "retired": true
  },
  {
   "id": "cs-math-014",
@@ -272,13 +279,13 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Find the determinant of the matrix [[2, 3], [1, 4]].",
   "answer": 1,
-  "explanation": "Determinant = ad−bc = 8−3 = 5.",
+  "explanation": "Concept and method: The determinant of [[a,b],[c,d]] is ad−bc: subtract the off-diagonal product from the main-diagonal product. Here ad=2×4=8 and bc=3×1=3, so det=8−3=5. B is correct. A — Mistake: Adding diagonal products (ad+bc) instead of subtracting. C — Mistake: Reversing the determinant sign (bc−ad). D — Mistake: Ignoring the off-diagonal product and using ad alone. Common mistake: Pay attention to the order of subtraction and include both diagonal products.",
   "sourceType": "Original GATE-style",
   "options": [
-   "4",
+   "11",
    "5",
-   "6",
-   "7"
+   "-5",
+   "8"
   ],
   "topicId": "matrices"
  },
@@ -293,10 +300,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Find the determinant of the matrix [[3, 5], [2, 7]].",
   "answer": 11,
-  "explanation": "Determinant = ad−bc = 21−10 = 11.",
+  "explanation": "Concept and method: The determinant of [[a,b],[c,d]] is ad−bc: subtract the off-diagonal product from the main-diagonal product. Here ad=3×7=21 and bc=5×2=10, so det=21−10=11. Common mistake: A determinant can be negative. Do not take its absolute value or swap the products.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "matrices"
+  "topicId": "matrices",
+  "retired": true
  },
  {
   "id": "cs-math-016",
@@ -309,10 +317,11 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Find the determinant of the matrix [[4, 1], [3, 2]].",
   "answer": 5,
-  "explanation": "Determinant = ad−bc = 8−3 = 5.",
+  "explanation": "Concept and method: The determinant of [[a,b],[c,d]] is ad−bc: subtract the off-diagonal product from the main-diagonal product. Here ad=4×2=8 and bc=1×3=3, so det=8−3=5. Common mistake: A determinant can be negative. Do not take its absolute value or swap the products.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "matrices"
+  "topicId": "matrices",
+  "retired": true
  },
  {
   "id": "cs-math-017",
@@ -325,10 +334,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Find the determinant of the matrix [[5, 2], [4, 3]].",
   "answer": 7,
-  "explanation": "Determinant = ad−bc = 15−8 = 7.",
+  "explanation": "Concept and method: The determinant of [[a,b],[c,d]] is ad−bc: subtract the off-diagonal product from the main-diagonal product. Here ad=5×3=15 and bc=2×4=8, so det=15−8=7. Common mistake: A determinant can be negative. Do not take its absolute value or swap the products.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "matrices"
+  "topicId": "matrices",
+  "retired": true
  },
  {
   "id": "cs-math-018",
@@ -341,15 +351,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Find the determinant of the matrix [[7, 1], [5, 2]].",
   "answer": 1,
-  "explanation": "Determinant = ad−bc = 14−5 = 9.",
+  "explanation": "Concept and method: The determinant of [[a,b],[c,d]] is ad−bc: subtract the off-diagonal product from the main-diagonal product. Here ad=7×2=14 and bc=1×5=5, so det=14−5=9. B is correct. A — Mistake: Adding diagonal products (ad+bc) instead of subtracting. C — Mistake: Reversing the determinant sign (bc−ad). D — Mistake: Ignoring the off-diagonal product and using ad alone. Common mistake: Pay attention to the order of subtraction and include both diagonal products.",
   "sourceType": "Original GATE-style",
   "options": [
-   "8",
+   "19",
    "9",
-   "10",
-   "11"
+   "-9",
+   "14"
   ],
-  "topicId": "matrices"
+  "topicId": "matrices",
+  "retired": true
  },
  {
   "id": "cs-math-019",
@@ -362,10 +373,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Find the determinant of the matrix [[2, 5], [3, 4]].",
   "answer": -7,
-  "explanation": "Determinant = ad−bc = 8−15 = -7.",
+  "explanation": "Concept and method: The determinant of [[a,b],[c,d]] is ad−bc: subtract the off-diagonal product from the main-diagonal product. Here ad=2×4=8 and bc=5×3=15, so det=8−15=-7. Common mistake: A determinant can be negative. Do not take its absolute value or swap the products.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "matrices"
+  "topicId": "matrices",
+  "retired": true
  },
  {
   "id": "cs-dl-001",
@@ -378,7 +390,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "The expression X+XY simplifies to:",
   "answer": 0,
-  "explanation": "Absorption: X+XY=X(1+Y)=X.",
+  "explanation": "Concept and method: Boolean + means OR, and juxtaposition means AND. Factor X: X+XY=X(1+Y)=X·1=X. This is absorption: if X is 1 the whole expression is 1; if X is 0 both terms are 0. A is correct. B — Mistake: Reversing absorption: treating X+XY as if it were Y+XY=Y. C — Mistake: Keeping the more restrictive term XY and ignoring the cases X=1,Y=0 where the original is true. D — Mistake: Dropping X from the product XY, thereby making the output 1 when X=0,Y=1. Common mistake: Do not simplify Boolean expressions using ordinary arithmetic cancellation.",
   "sourceType": "Original GATE-style",
   "options": [
    "X",
@@ -399,7 +411,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "In two’s-complement representation, the most significant bit has:",
   "answer": 2,
-  "explanation": "For n bits, its positional weight is −2^(n−1).",
+  "explanation": "Concept and method: An n-bit two’s-complement word has value −bₙ₋₁2^(n−1)+Σ bᵢ2^i for i=0…n−2. Thus the MSB has negative positional weight: C. For example, 1000 in 4 bits equals −8, while 0001 equals 1. A — Mistake: Treating the MSB as a sign-only bit that contributes nothing to the positional value. B — Mistake: Using unsigned place weights, for which the MSB is +2^(n−1). D — Mistake: Treating two’s complement like an unspecified sign flag rather than a defined weighted representation. Common mistake: Two’s complement is not unsigned binary or sign-magnitude encoding.",
   "sourceType": "Original GATE-style",
   "options": [
    "Weight zero",
@@ -420,7 +432,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A D flip-flop captures which value on its active clock edge?",
   "answer": 0,
-  "explanation": "A D flip-flop stores the sampled input D.",
+  "explanation": "Concept and method: A D flip-flop copies the value present at D when its active clock edge occurs: Q(next)=D, assuming timing requirements are met and no reset is asserted. Between active edges it retains the last sampled bit. Thus A is correct. B — Mistake: Confusing normal output Q with its complementary output Q̅. C — Mistake: Applying the T flip-flop toggle equation Q(next)=Q XOR T to a D flip-flop. D — Mistake: Assuming an active clock edge is itself a reset, regardless of D. Common mistake: An edge-triggered flip-flop does not continuously follow its input.",
   "sourceType": "Original GATE-style",
   "options": [
    "D",
@@ -444,7 +456,7 @@ window.QUESTIONS = [
    0,
    1
   ],
-  "explanation": "NAND and NOR can individually implement NOT, AND and OR.",
+  "explanation": "Concept and method: A functionally complete gate can construct NOT, AND and OR. NAND(x,x)=¬x; two NAND stages produce AND; using De Morgan’s law on inverted inputs gives OR. Dually NOR(x,x)=¬x, two NOR stages produce OR, and De Morgan gives AND. A and B are correct. XOR alone generates only parity-like affine functions (with constants), and AND alone cannot create NOT. C — Mistake: Assuming XOR is universal just because it can invert an input using constant 1; it cannot create a nonlinear AND function from affine functions. D — Mistake: Confusing an ordinary building block with a complete gate basis; AND-only networks cannot invert their inputs. Common mistake: A gate used frequently in circuits is not necessarily universal.",
   "sourceType": "Original GATE-style",
   "options": [
    "NAND",
@@ -465,12 +477,12 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "What is the largest signed integer representable in 4-bit two’s complement?",
   "answer": 3,
-  "explanation": "The signed range is −2^(4-1) to 2^(4-1)−1; maximum = 7.",
+  "explanation": "Concept and method: For 4-bit two’s complement the sign bit has weight −8. The remaining 3 bits contribute at most 7. To maximise the signed value set the MSB to 0 and all remaining bits to 1: 0111, equal to 2^3−1=7. The minimum is −8, so the positive limit has magnitude one less than the negative limit. D is correct. A — Mistake: Using the magnitude of the most negative value, 8, as though the same positive value were representable. B — Mistake: Interpreting all 4 bits as unsigned and taking 2^4−1. C — Mistake: Reserving two high bits instead of only the sign bit: 2^2−1. Common mistake: The all-ones word is −1, not the largest signed value.",
   "sourceType": "Original GATE-style",
   "options": [
    "8",
-   "9",
-   "6",
+   "15",
+   "3",
    "7"
   ],
   "topicId": "numbers"
@@ -486,10 +498,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "What is the largest signed integer representable in 5-bit two’s complement?",
   "answer": 15,
-  "explanation": "The signed range is −2^(5-1) to 2^(5-1)−1; maximum = 15.",
+  "explanation": "Concept and method: For 5-bit two’s complement the sign bit has weight −16. The remaining 4 bits contribute at most 15. To maximise the signed value set the MSB to 0 and all remaining bits to 1: 01111, equal to 2^4−1=15. The minimum is −16, so the positive limit has magnitude one less than the negative limit. Common mistake: Do not use the unsigned maximum or forget the minus one in the positive limit.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "numbers"
+  "topicId": "numbers",
+  "retired": true
  },
  {
   "id": "cs-dl-007",
@@ -502,15 +515,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "What is the largest signed integer representable in 6-bit two’s complement?",
   "answer": 1,
-  "explanation": "The signed range is −2^(6-1) to 2^(6-1)−1; maximum = 31.",
+  "explanation": "Concept and method: For 6-bit two’s complement the sign bit has weight −32. The remaining 5 bits contribute at most 31. To maximise the signed value set the MSB to 0 and all remaining bits to 1: 011111, equal to 2^5−1=31. The minimum is −32, so the positive limit has magnitude one less than the negative limit. B is correct. A — Mistake: Using the magnitude of the most negative value, 32, as though the same positive value were representable. C — Mistake: Interpreting all 6 bits as unsigned and taking 2^6−1. D — Mistake: Reserving two high bits instead of only the sign bit: 2^4−1. Common mistake: The all-ones word is −1, not the largest signed value.",
   "sourceType": "Original GATE-style",
   "options": [
-   "30",
-   "31",
    "32",
-   "33"
+   "31",
+   "63",
+   "15"
   ],
-  "topicId": "numbers"
+  "topicId": "numbers",
+  "retired": true
  },
  {
   "id": "cs-dl-008",
@@ -523,10 +537,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "What is the largest signed integer representable in 7-bit two’s complement?",
   "answer": 63,
-  "explanation": "The signed range is −2^(7-1) to 2^(7-1)−1; maximum = 63.",
+  "explanation": "Concept and method: For 7-bit two’s complement the sign bit has weight −64. The remaining 6 bits contribute at most 63. To maximise the signed value set the MSB to 0 and all remaining bits to 1: 0111111, equal to 2^6−1=63. The minimum is −64, so the positive limit has magnitude one less than the negative limit. Common mistake: Do not use the unsigned maximum or forget the minus one in the positive limit.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "numbers"
+  "topicId": "numbers",
+  "retired": true
  },
  {
   "id": "cs-dl-009",
@@ -539,10 +554,11 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "What is the largest signed integer representable in 8-bit two’s complement?",
   "answer": 127,
-  "explanation": "The signed range is −2^(8-1) to 2^(8-1)−1; maximum = 127.",
+  "explanation": "Concept and method: For 8-bit two’s complement the sign bit has weight −128. The remaining 7 bits contribute at most 127. To maximise the signed value set the MSB to 0 and all remaining bits to 1: 01111111, equal to 2^7−1=127. The minimum is −128, so the positive limit has magnitude one less than the negative limit. Common mistake: Do not use the unsigned maximum or forget the minus one in the positive limit.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "numbers"
+  "topicId": "numbers",
+  "retired": true
  },
  {
   "id": "cs-dl-010",
@@ -555,10 +571,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "What is the largest signed integer representable in 9-bit two’s complement?",
   "answer": 255,
-  "explanation": "The signed range is −2^(9-1) to 2^(9-1)−1; maximum = 255.",
+  "explanation": "Concept and method: For 9-bit two’s complement the sign bit has weight −256. The remaining 8 bits contribute at most 255. To maximise the signed value set the MSB to 0 and all remaining bits to 1: 011111111, equal to 2^8−1=255. The minimum is −256, so the positive limit has magnitude one less than the negative limit. Common mistake: Do not use the unsigned maximum or forget the minus one in the positive limit.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "numbers"
+  "topicId": "numbers",
+  "retired": true
  },
  {
   "id": "cs-dl-011",
@@ -571,15 +588,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "What is the largest signed integer representable in 10-bit two’s complement?",
   "answer": 2,
-  "explanation": "The signed range is −2^(10-1) to 2^(10-1)−1; maximum = 511.",
+  "explanation": "Concept and method: For 10-bit two’s complement the sign bit has weight −512. The remaining 9 bits contribute at most 511. To maximise the signed value set the MSB to 0 and all remaining bits to 1: 0111111111, equal to 2^9−1=511. The minimum is −512, so the positive limit has magnitude one less than the negative limit. C is correct. A — Mistake: Using the magnitude of the most negative value, 512, as though the same positive value were representable. B — Mistake: Interpreting all 10 bits as unsigned and taking 2^10−1. D — Mistake: Reserving two high bits instead of only the sign bit: 2^8−1. Common mistake: The all-ones word is −1, not the largest signed value.",
   "sourceType": "Original GATE-style",
   "options": [
-   "513",
-   "510",
+   "512",
+   "1023",
    "511",
-   "512"
+   "255"
   ],
-  "topicId": "numbers"
+  "topicId": "numbers",
+  "retired": true
  },
  {
   "id": "cs-dl-012",
@@ -592,15 +610,16 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "What is the largest signed integer representable in 11-bit two’s complement?",
   "answer": 1,
-  "explanation": "The signed range is −2^(11-1) to 2^(11-1)−1; maximum = 1023.",
+  "explanation": "Concept and method: For 11-bit two’s complement the sign bit has weight −1024. The remaining 10 bits contribute at most 1023. To maximise the signed value set the MSB to 0 and all remaining bits to 1: 01111111111, equal to 2^10−1=1023. The minimum is −1024, so the positive limit has magnitude one less than the negative limit. B is correct. A — Mistake: Using the magnitude of the most negative value, 1024, as though the same positive value were representable. C — Mistake: Interpreting all 11 bits as unsigned and taking 2^11−1. D — Mistake: Reserving two high bits instead of only the sign bit: 2^9−1. Common mistake: The all-ones word is −1, not the largest signed value.",
   "sourceType": "Original GATE-style",
   "options": [
-   "1022",
-   "1023",
    "1024",
-   "1025"
+   "1023",
+   "2047",
+   "511"
   ],
-  "topicId": "numbers"
+  "topicId": "numbers",
+  "retired": true
  },
  {
   "id": "cs-dl-013",
@@ -613,15 +632,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "What is the largest signed integer representable in 12-bit two’s complement?",
   "answer": 0,
-  "explanation": "The signed range is −2^(12-1) to 2^(12-1)−1; maximum = 2047.",
+  "explanation": "Concept and method: For 12-bit two’s complement the sign bit has weight −2048. The remaining 11 bits contribute at most 2047. To maximise the signed value set the MSB to 0 and all remaining bits to 1: 011111111111, equal to 2^11−1=2047. The minimum is −2048, so the positive limit has magnitude one less than the negative limit. A is correct. B — Mistake: Using the magnitude of the most negative value, 2048, as though the same positive value were representable. C — Mistake: Interpreting all 12 bits as unsigned and taking 2^12−1. D — Mistake: Reserving two high bits instead of only the sign bit: 2^10−1. Common mistake: The all-ones word is −1, not the largest signed value.",
   "sourceType": "Original GATE-style",
   "options": [
    "2047",
    "2048",
-   "2049",
-   "2046"
+   "4095",
+   "1023"
   ],
-  "topicId": "numbers"
+  "topicId": "numbers",
+  "retired": true
  },
  {
   "id": "cs-dl-014",
@@ -634,7 +654,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A multiplexer has 4 data inputs and one output. What minimum number of binary select lines does it need?",
   "answer": 3,
-  "explanation": "2^s ≥ 4; s=2.",
+  "explanation": "Concept and method: Each binary select wire doubles the number of addressable inputs. With s wires there are 2^s choices. 1 wire gives only 2 choices; 2 wires give 4 choices, enough for 4 inputs. Therefore the minimum s=ceil(log₂ 4)=2. D is correct. A — Mistake: Adding the single output wire to the two select wires, although the question asks only the number of select wires. B — Mistake: Assigning one one-hot selector to every data input instead of binary encoding. C — Mistake: Assuming one selector is enough because there is one output; one binary bit can choose only two inputs. Common mistake: Count select wires, not data inputs, outputs or decoder control wires.",
   "sourceType": "Original GATE-style",
   "options": [
    "3",
@@ -655,10 +675,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A multiplexer has 8 data inputs and one output. What minimum number of binary select lines does it need?",
   "answer": 3,
-  "explanation": "2^s ≥ 8; s=3.",
+  "explanation": "Concept and method: Each binary select wire doubles the number of addressable inputs. With s wires there are 2^s choices. 2 wires give only 4 choices; 3 wires give 8 choices, enough for 8 inputs. Therefore the minimum s=ceil(log₂ 8)=3. Common mistake: The number of inputs is the number of possible addresses, not the number of select wires.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "comb"
+  "topicId": "comb",
+  "retired": true
  },
  {
   "id": "cs-dl-016",
@@ -671,15 +692,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A multiplexer has 16 data inputs and one output. What minimum number of binary select lines does it need?",
   "answer": 1,
-  "explanation": "2^s ≥ 16; s=4.",
+  "explanation": "Concept and method: Each binary select wire doubles the number of addressable inputs. With s wires there are 2^s choices. 3 wires give only 8 choices; 4 wires give 16 choices, enough for 16 inputs. Therefore the minimum s=ceil(log₂ 16)=4. B is correct. A — Mistake: Using only 3 bits, covering 8 rather than 16 choices. C — Mistake: Counting a data-output wire as an additional select line: 4+1. D — Mistake: Using one one-hot select wire per input rather than a binary selection code. Common mistake: Count select wires, not data inputs, outputs or decoder control wires.",
   "sourceType": "Original GATE-style",
   "options": [
    "3",
    "4",
    "5",
-   "6"
+   "16"
   ],
-  "topicId": "comb"
+  "topicId": "comb",
+  "retired": true
  },
  {
   "id": "cs-dl-017",
@@ -692,15 +714,16 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A multiplexer has 32 data inputs and one output. What minimum number of binary select lines does it need?",
   "answer": 0,
-  "explanation": "2^s ≥ 32; s=5.",
+  "explanation": "Concept and method: Each binary select wire doubles the number of addressable inputs. With s wires there are 2^s choices. 4 wires give only 16 choices; 5 wires give 32 choices, enough for 32 inputs. Therefore the minimum s=ceil(log₂ 32)=5. A is correct. B — Mistake: Using only 4 bits, covering 16 rather than 32 choices. C — Mistake: Counting a data-output wire as an additional select line: 5+1. D — Mistake: Using one one-hot select wire per input rather than a binary selection code. Common mistake: Count select wires, not data inputs, outputs or decoder control wires.",
   "sourceType": "Original GATE-style",
   "options": [
    "5",
+   "4",
    "6",
-   "7",
-   "4"
+   "32"
   ],
-  "topicId": "comb"
+  "topicId": "comb",
+  "retired": true
  },
  {
   "id": "cs-dl-018",
@@ -713,10 +736,11 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A multiplexer has 64 data inputs and one output. What minimum number of binary select lines does it need?",
   "answer": 6,
-  "explanation": "2^s ≥ 64; s=6.",
+  "explanation": "Concept and method: Each binary select wire doubles the number of addressable inputs. With s wires there are 2^s choices. 5 wires give only 32 choices; 6 wires give 64 choices, enough for 64 inputs. Therefore the minimum s=ceil(log₂ 64)=6. Common mistake: The number of inputs is the number of possible addresses, not the number of select wires.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "comb"
+  "topicId": "comb",
+  "retired": true
  },
  {
   "id": "cs-dl-019",
@@ -729,10 +753,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A multiplexer has 128 data inputs and one output. What minimum number of binary select lines does it need?",
   "answer": 7,
-  "explanation": "2^s ≥ 128; s=7.",
+  "explanation": "Concept and method: Each binary select wire doubles the number of addressable inputs. With s wires there are 2^s choices. 6 wires give only 64 choices; 7 wires give 128 choices, enough for 128 inputs. Therefore the minimum s=ceil(log₂ 128)=7. Common mistake: The number of inputs is the number of possible addresses, not the number of select wires.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "comb"
+  "topicId": "comb",
+  "retired": true
  },
  {
   "id": "cs-coa-001",
@@ -1087,7 +1112,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Which operator obtains the address of an ordinary C object x?",
   "answer": 1,
-  "explanation": "Unary & is the address-of operator.",
+  "explanation": "Method: Unary & produces a pointer to the object itself, so &x is the address of x. For example, if x has type int, int *p = &x; makes p point to x. Dereferencing p with *p then accesses x, not its address. A — Mistake: Using the indirection operator * to obtain an address; *p accesses the object a valid pointer p points to. It requires a pointer operand. C — Mistake: Confusing access to a member of a pointed-to structure, written p->member, with obtaining the address of the structure or ordinary object. D — Mistake: Confusing how many bytes an object occupies with its location. sizeof(x) gives its size, not its address. Common mistake: Read the declaration and use & for address, * for access through a pointer.",
   "sourceType": "Original GATE-style",
   "options": [
    "*x",
@@ -1108,7 +1133,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Which access rule defines a stack?",
   "answer": 1,
-  "explanation": "Last-in first-out removes the most recently pushed item.",
+  "explanation": "Method: Imagine adding 7, then 4, then 9 to a stack. The top is 9, and successive pops return 9, 4, 7. Last-in first-out (LIFO) means the most recently pushed item is removed first. A — Mistake: Applying the first-in first-out rule of a queue. C — Mistake: Treating an abstract stack as a random-access array instead of restricting access to the top. D — Mistake: Assuming the stack is a max-priority queue that selects by key rather than insertion order. Common mistake: A stack does not sort the values pushed onto it.",
   "sourceType": "Original GATE-style",
   "options": [
    "FIFO",
@@ -1129,7 +1154,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "With a pointer to its head, inserting at the head of a singly linked list takes:",
   "answer": 0,
-  "explanation": "Change the new node’s next pointer, then update head.",
+  "explanation": "Method: Given head and a new node, set new.next to the old head, then assign head = new. This works even when head is null; there is no traversal. A constant number of pointer assignments gives Θ(1) insertion, with the usual assumption that a new node is available. B — Mistake: Assuming locating the front needs a binary search, even though the head pointer is already available. C — Mistake: Charging for traversing the list or shifting array elements, neither of which head insertion requires. D — Mistake: Assuming every existing node must be moved and each move must scan the list again; links to all old nodes except the head entry remain unchanged. Common mistake: Distinguish finding an insertion position from inserting at an already known position.",
   "sourceType": "Original GATE-style",
   "options": [
    "Θ(1)",
@@ -1154,7 +1179,7 @@ window.QUESTIONS = [
    1,
    3
   ],
-  "explanation": "Two children per internal node implies 2I edges and N−1=2I; L=I+1.",
+  "explanation": "Method: Each internal node contributes exactly two outgoing child edges, so E=2I. Every nonempty tree satisfies E=N−1, hence N=2I+1 (odd). Also N=I+L, so L=I+1. A, B and D all follow. C is not required: a root with a leaf on the left and an internal child on the right (which has two leaves) is full but its deepest level is not complete. C — Mistake: Confusing full (each internal node has exactly two children) with perfect (all leaves have the same depth and each level is full). Common mistake: Full, complete and perfect are three different properties; count edges rather than assuming shape.",
   "sourceType": "Original GATE-style",
   "options": [
    "Leaves = internal nodes + 1",
@@ -1175,7 +1200,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Array A starts at byte address 1000; each element occupies 4 bytes. For zero-based indexing, what is the byte address of A[10]?",
   "answer": 1040,
-  "explanation": "Address = base + element_size × index = 1000 + 4×10 = 1040.",
+  "explanation": "Method: A[0] begins at byte 1000. Each successive element starts 4 bytes later, so reach A[10] after 10 advances. Offset = 10 × 4 = 40 bytes. Add the base: 1000 + 40 = 1040. Common mistake: The index is already zero-based; scale by the element size exactly once and include the base.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
   "topicId": "arrays"
@@ -1191,10 +1216,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Array A starts at byte address 1000; each element occupies 8 bytes. For zero-based indexing, what is the byte address of A[7]?",
   "answer": 1056,
-  "explanation": "Address = base + element_size × index = 1000 + 8×7 = 1056.",
+  "explanation": "Method: A[0] begins at byte 1000. Each successive element starts 8 bytes later, so reach A[7] after 7 advances. Offset = 7 × 8 = 56 bytes. Add the base: 1000 + 56 = 1056. Common mistake: The index is already zero-based; scale by the element size exactly once and include the base.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "arrays"
+  "topicId": "arrays",
+  "retired": true
  },
  {
   "id": "cs-ds-007",
@@ -1207,15 +1233,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Array A starts at byte address 1000; each element occupies 2 bytes. For zero-based indexing, what is the byte address of A[18]?",
   "answer": 2,
-  "explanation": "Address = base + element_size × index = 1000 + 2×18 = 1036.",
+  "explanation": "Method: A[0] begins at byte 1000. Each successive element starts 2 bytes later, so reach A[18] after 18 advances. Offset = 18 × 2 = 36 bytes. Add the base: 1000 + 36 = 1036. A — Mistake: Subtracting one from a zero-based index, as though the array started at A[1]. B — Mistake: Using an element count as a byte offset without multiplying by element size. D — Mistake: Returning the byte offset from the beginning of the array without adding the base address. Common mistake: The index is already zero-based; scale by the element size exactly once and include the base.",
   "sourceType": "Original GATE-style",
   "options": [
-   "1038",
-   "1035",
+   "1034",
+   "1018",
    "1036",
-   "1037"
+   "36"
   ],
-  "topicId": "arrays"
+  "topicId": "arrays",
+  "retired": true
  },
  {
   "id": "cs-ds-008",
@@ -1228,10 +1255,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Array A starts at byte address 1000; each element occupies 4 bytes. For zero-based indexing, what is the byte address of A[25]?",
   "answer": 1100,
-  "explanation": "Address = base + element_size × index = 1000 + 4×25 = 1100.",
+  "explanation": "Method: A[0] begins at byte 1000. Each successive element starts 4 bytes later, so reach A[25] after 25 advances. Offset = 25 × 4 = 100 bytes. Add the base: 1000 + 100 = 1100. Common mistake: The index is already zero-based; scale by the element size exactly once and include the base.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "arrays"
+  "topicId": "arrays",
+  "retired": true
  },
  {
   "id": "cs-ds-009",
@@ -1244,15 +1272,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Array A starts at byte address 1000; each element occupies 1 bytes. For zero-based indexing, what is the byte address of A[31]?",
   "answer": 0,
-  "explanation": "Address = base + element_size × index = 1000 + 1×31 = 1031.",
+  "explanation": "Method: A[0] begins at byte 1000. Each successive element starts 1 byte later, so reach A[31] after 31 advances. Offset = 31 × 1 = 31 bytes. Add the base: 1000 + 31 = 1031. B — Mistake: Counting one extra element even though A[0] starts at the base address. C — Mistake: Advancing only one element instead of moving by the requested index. D — Mistake: Treating the index as one-based and subtracting one. Common mistake: The index is already zero-based; scale by the element size exactly once and include the base.",
   "sourceType": "Original GATE-style",
   "options": [
    "1031",
    "1032",
-   "1033",
+   "1001",
    "1030"
   ],
-  "topicId": "arrays"
+  "topicId": "arrays",
+  "retired": true
  },
  {
   "id": "cs-ds-010",
@@ -1265,15 +1294,16 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Array A starts at byte address 1000; each element occupies 8 bytes. For zero-based indexing, what is the byte address of A[13]?",
   "answer": 0,
-  "explanation": "Address = base + element_size × index = 1000 + 8×13 = 1104.",
+  "explanation": "Method: A[0] begins at byte 1000. Each successive element starts 8 bytes later, so reach A[13] after 13 advances. Offset = 13 × 8 = 104 bytes. Add the base: 1000 + 104 = 1104. B — Mistake: Subtracting one from a zero-based index, as though the array started at A[1]. C — Mistake: Using an element count as a byte offset without multiplying by element size. D — Mistake: Returning the byte offset from the beginning of the array without adding the base address. Common mistake: The index is already zero-based; scale by the element size exactly once and include the base.",
   "sourceType": "Original GATE-style",
   "options": [
    "1104",
-   "1105",
-   "1106",
-   "1103"
+   "1096",
+   "1013",
+   "104"
   ],
-  "topicId": "arrays"
+  "topicId": "arrays",
+  "retired": true
  },
  {
   "id": "cs-ds-011",
@@ -1286,10 +1316,11 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Array A starts at byte address 1000; each element occupies 2 bytes. For zero-based indexing, what is the byte address of A[27]?",
   "answer": 1054,
-  "explanation": "Address = base + element_size × index = 1000 + 2×27 = 1054.",
+  "explanation": "Method: A[0] begins at byte 1000. Each successive element starts 2 bytes later, so reach A[27] after 27 advances. Offset = 27 × 2 = 54 bytes. Add the base: 1000 + 54 = 1054. Common mistake: The index is already zero-based; scale by the element size exactly once and include the base.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "arrays"
+  "topicId": "arrays",
+  "retired": true
  },
  {
   "id": "cs-ds-012",
@@ -1302,10 +1333,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Array A starts at byte address 1000; each element occupies 4 bytes. For zero-based indexing, what is the byte address of A[19]?",
   "answer": 1076,
-  "explanation": "Address = base + element_size × index = 1000 + 4×19 = 1076.",
+  "explanation": "Method: A[0] begins at byte 1000. Each successive element starts 4 bytes later, so reach A[19] after 19 advances. Offset = 19 × 4 = 76 bytes. Add the base: 1000 + 76 = 1076. Common mistake: The index is already zero-based; scale by the element size exactly once and include the base.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "arrays"
+  "topicId": "arrays",
+  "retired": true
  },
  {
   "id": "cs-ds-013",
@@ -1318,13 +1350,13 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A perfect binary tree has 3 levels, with the root as level 1. How many nodes are there?",
   "answer": 1,
-  "explanation": "Geometric sum 1+2+…+2^(3-1) = 2^3−1=7.",
+  "explanation": "Method: Since the tree is perfect, each level has twice as many nodes as the previous level. Level 1 has just the root. Summing the 3 level sizes gives 1 + 2 + 4 = 2^3 − 1 = 7 nodes. A — Mistake: Forgetting to subtract one in the geometric series 2^h−1. C — Mistake: Counting only the leaves at the last level, not every node of the tree. D — Mistake: Counting all non-root nodes (edges of the tree) and forgetting the root. Common mistake: Do not use the number of edges from root to leaf as the number of levels: h levels have height h−1 edges.",
   "sourceType": "Original GATE-style",
   "options": [
-   "6",
-   "7",
    "8",
-   "9"
+   "7",
+   "4",
+   "6"
   ],
   "topicId": "trees"
  },
@@ -1339,10 +1371,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A perfect binary tree has 4 levels, with the root as level 1. How many nodes are there?",
   "answer": 15,
-  "explanation": "Geometric sum 1+2+…+2^(4-1) = 2^4−1=15.",
+  "explanation": "Method: Since the tree is perfect, each level has twice as many nodes as the previous level. Level 1 has just the root. Summing the 4 level sizes gives 1 + 2 + 4 + 8 = 2^4 − 1 = 15 nodes. Common mistake: Do not use the number of edges from root to leaf as the number of levels: h levels have height h−1 edges.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "trees"
+  "topicId": "trees",
+  "retired": true
  },
  {
   "id": "cs-ds-015",
@@ -1355,15 +1388,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A perfect binary tree has 5 levels, with the root as level 1. How many nodes are there?",
   "answer": 3,
-  "explanation": "Geometric sum 1+2+…+2^(5-1) = 2^5−1=31.",
+  "explanation": "Method: Since the tree is perfect, each level has twice as many nodes as the previous level. Level 1 has just the root. Summing the 5 level sizes gives 1 + 2 + 4 + 8 + 16 = 2^5 − 1 = 31 nodes. A — Mistake: Forgetting to subtract one in the geometric series 2^h−1. B — Mistake: Counting only the leaves at the last level, not every node of the tree. C — Mistake: Counting all non-root nodes (edges of the tree) and forgetting the root. Common mistake: Do not use the number of edges from root to leaf as the number of levels: h levels have height h−1 edges.",
   "sourceType": "Original GATE-style",
   "options": [
    "32",
-   "33",
+   "16",
    "30",
    "31"
   ],
-  "topicId": "trees"
+  "topicId": "trees",
+  "retired": true
  },
  {
   "id": "cs-ds-016",
@@ -1376,10 +1410,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A perfect binary tree has 6 levels, with the root as level 1. How many nodes are there?",
   "answer": 63,
-  "explanation": "Geometric sum 1+2+…+2^(6-1) = 2^6−1=63.",
+  "explanation": "Method: Since the tree is perfect, each level has twice as many nodes as the previous level. Level 1 has just the root. Summing the 6 level sizes gives 1 + 2 + 4 + 8 + 16 + 32 = 2^6 − 1 = 63 nodes. Common mistake: Do not use the number of edges from root to leaf as the number of levels: h levels have height h−1 edges.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "trees"
+  "topicId": "trees",
+  "retired": true
  },
  {
   "id": "cs-ds-017",
@@ -1392,10 +1427,11 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A perfect binary tree has 7 levels, with the root as level 1. How many nodes are there?",
   "answer": 127,
-  "explanation": "Geometric sum 1+2+…+2^(7-1) = 2^7−1=127.",
+  "explanation": "Method: Since the tree is perfect, each level has twice as many nodes as the previous level. Level 1 has just the root. Summing the 7 level sizes gives 1 + 2 + 4 + 8 + 16 + 32 + 64 = 2^7 − 1 = 127 nodes. Common mistake: Do not use the number of edges from root to leaf as the number of levels: h levels have height h−1 edges.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "trees"
+  "topicId": "trees",
+  "retired": true
  },
  {
   "id": "cs-ds-018",
@@ -1408,10 +1444,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A perfect binary tree has 8 levels, with the root as level 1. How many nodes are there?",
   "answer": 255,
-  "explanation": "Geometric sum 1+2+…+2^(8-1) = 2^8−1=255.",
+  "explanation": "Method: Since the tree is perfect, each level has twice as many nodes as the previous level. Level 1 has just the root. Summing the 8 level sizes gives 1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 = 2^8 − 1 = 255 nodes. Common mistake: Do not use the number of edges from root to leaf as the number of levels: h levels have height h−1 edges.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "trees"
+  "topicId": "trees",
+  "retired": true
  },
  {
   "id": "cs-ds-019",
@@ -1424,15 +1461,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A perfect binary tree has 9 levels, with the root as level 1. How many nodes are there?",
   "answer": 3,
-  "explanation": "Geometric sum 1+2+…+2^(9-1) = 2^9−1=511.",
+  "explanation": "Method: Since the tree is perfect, each level has twice as many nodes as the previous level. Level 1 has just the root. Summing the 9 level sizes gives 1 + 2 + 4 + 8 + 16 + 32 + 64 + 128 + 256 = 2^9 − 1 = 511 nodes. A — Mistake: Forgetting to subtract one in the geometric series 2^h−1. B — Mistake: Counting only the leaves at the last level, not every node of the tree. C — Mistake: Counting all non-root nodes (edges of the tree) and forgetting the root. Common mistake: Do not use the number of edges from root to leaf as the number of levels: h levels have height h−1 edges.",
   "sourceType": "Original GATE-style",
   "options": [
    "512",
-   "513",
+   "256",
    "510",
    "511"
   ],
-  "topicId": "trees"
+  "topicId": "trees",
+  "retired": true
  },
  {
   "id": "cs-alg-001",
@@ -2527,7 +2565,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Which is NOT a Coffman necessary condition for deadlock?",
   "answer": 2,
-  "explanation": "The condition is no preemption, not preemption required.",
+  "explanation": "Method: The four Coffman conditions are mutual exclusion (a resource is held exclusively), hold and wait (holding one resource while requesting another), no preemption (the holder must release it voluntarily), and circular wait (each participant waits for a resource held by the next). The question asks which is NOT necessary: preemption required is the opposite of no preemption, so C is correct. A — Mistake: Treating exclusive ownership as unrelated to deadlocks; it is a necessary Coffman condition. B — Mistake: Confusing waiting alone with hold and wait; holding a resource while waiting is a necessary condition. D — Mistake: Confusing a cycle of resource waits with the mere sharing of a resource; circular wait is a necessary condition. Common mistake: A necessary condition need not be sufficient by itself, and NOT questions require selecting the exception.",
   "sourceType": "Original GATE-style",
   "options": [
    "Mutual exclusion",
@@ -2548,13 +2586,13 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Which listed CPU scheduling algorithm permits time slicing?",
   "answer": 1,
-  "explanation": "Round robin gives processes bounded quanta in a cyclic ready queue.",
+  "explanation": "Method: A scheduling time quantum is a maximum uninterrupted turn while other ready jobs compete. Round robin (RR) dispatches the first ready process, runs it for up to a quantum, then returns an unfinished process to the end of the queue. A timer enables this preemption. B is correct. A — Mistake: Assuming a queue-based FCFS scheduler has a quantum; nonpreemptive FCFS runs a dispatched job until completion or blocking. C — Mistake: Confusing short predicted CPU burst with a fixed time slice; nonpreemptive SJF chooses the shortest ready job but does not interrupt it at a time quantum. D — Mistake: Equating preemption triggered by shorter remaining work with periodic time slicing; SRTF has no fixed quantum in the stated policy. Common mistake: Any preemption is not automatically periodic time slicing.",
   "sourceType": "Original GATE-style",
   "options": [
    "FCFS nonpreemptive",
    "Round robin",
    "Nonpreemptive SJF",
-   "FIFO without timer"
+   "Preemptive SRTF without time quantum"
   ],
   "topicId": "cpu"
  },
@@ -2573,7 +2611,7 @@ window.QUESTIONS = [
    1,
    3
   ],
-  "explanation": "Threads share process memory, code and open files but have their own execution stack.",
+  "explanation": "Method: A process provides shared resources, while each thread is an execution context within that process. Threads use the same virtual address space (A), typically the same descriptor table (B), and the same executable code segment (D). Each thread has its own stack and registers to keep local calls and execution state separate. Although other threads may be able to address a stack via a pointer, a private execution stack is not a shared thread resource in this classification. C — Mistake: Confusing visibility within one address space with ownership of execution context; stacks are allocated per thread. Common mistake: Sharing the address space does not mean all threads use one execution stack.",
   "sourceType": "Original GATE-style",
   "options": [
    "Address space",
@@ -2594,13 +2632,13 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A valid but absent virtual page access normally causes a:",
   "answer": 0,
-  "explanation": "The OS handles nonresident virtual-page accesses using a page fault.",
+  "explanation": "Method: A legitimate virtual page that is not currently resident cannot be translated to an available physical frame. The hardware raises a page fault (A); the kernel can obtain or allocate the frame, update the mapping, then restart the instruction when possible. This assumes the access is permitted and the mapping is absent rather than a protection violation. B — Mistake: Confusing a missing translation cache entry with a missing physical page. Here no resident mapping is available. C — Mistake: Confusing not-resident with forbidden permission; the access is valid. D — Mistake: Confusing the physical CPU data cache with virtual page residency; an ordinary cache miss alone cannot establish a missing frame mapping. Common mistake: A TLB miss can be handled by finding a resident mapping; it does not alone imply a page fault.",
   "sourceType": "Original GATE-style",
   "options": [
    "Page fault",
-   "Cache hit",
-   "System deadlock",
-   "Compiler syntax error"
+   "TLB miss resolved from a resident mapping only",
+   "Protection violation for a forbidden access",
+   "Hardware data-cache miss only"
   ],
   "topicId": "memory"
  },
@@ -2615,7 +2653,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A virtual address has 12 bits and page size is 2^8 bytes. How many bits are in the virtual page number?",
   "answer": 4,
-  "explanation": "Offset requires 8 bits; VPN requires 12−8=4.",
+  "explanation": "Method: A byte-addressed page holds 2^8 bytes, so exactly 8 low-order bits select a byte within one page. The virtual address has 12 bits; the remaining 12−8=4 high-order bits identify the virtual page number (VPN). There are 2^4=16 virtual pages, but the question asks for the bit width, not the page count. Common mistake: Subtract log₂(page size in bytes), not page size in bytes itself; use virtual, not physical, address width.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
   "topicId": "memory"
@@ -2631,10 +2669,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A virtual address has 16 bits and page size is 2^10 bytes. How many bits are in the virtual page number?",
   "answer": 6,
-  "explanation": "Offset requires 10 bits; VPN requires 16−10=6.",
+  "explanation": "Method: A byte-addressed page holds 2^10 bytes, so exactly 10 low-order bits select a byte within one page. The virtual address has 16 bits; the remaining 16−10=6 high-order bits identify the virtual page number (VPN). There are 2^6=64 virtual pages, but the question asks for the bit width, not the page count. Common mistake: Subtract log₂(page size in bytes), not page size in bytes itself; use virtual, not physical, address width.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "memory"
+  "topicId": "memory",
+  "retired": true
  },
  {
   "id": "cs-os-007",
@@ -2647,15 +2686,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A virtual address has 20 bits and page size is 2^12 bytes. How many bits are in the virtual page number?",
   "answer": 3,
-  "explanation": "Offset requires 12 bits; VPN requires 20−12=8.",
+  "explanation": "Method: A byte-addressed page holds 2^12 bytes, so exactly 12 low-order bits select a byte within one page. The virtual address has 20 bits; the remaining 20−12=8 high-order bits identify the virtual page number (VPN). There are 2^8=256 virtual pages, but the question asks for the bit width, not the page count. A — Mistake: Using the page-offset width instead of the VPN width. B — Mistake: Using all virtual address bits, including the offset. C — Mistake: Reporting the number of virtual pages (2^8) rather than the number of bits required to encode them. Common mistake: Subtract log₂(page size in bytes), not page size in bytes itself; use virtual, not physical, address width.",
   "sourceType": "Original GATE-style",
   "options": [
-   "9",
-   "10",
-   "7",
+   "12",
+   "20",
+   "256",
    "8"
   ],
-  "topicId": "memory"
+  "topicId": "memory",
+  "retired": true
  },
  {
   "id": "cs-os-008",
@@ -2668,10 +2708,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A virtual address has 24 bits and page size is 2^12 bytes. How many bits are in the virtual page number?",
   "answer": 12,
-  "explanation": "Offset requires 12 bits; VPN requires 24−12=12.",
+  "explanation": "Method: A byte-addressed page holds 2^12 bytes, so exactly 12 low-order bits select a byte within one page. The virtual address has 24 bits; the remaining 24−12=12 high-order bits identify the virtual page number (VPN). There are 2^12=4096 virtual pages, but the question asks for the bit width, not the page count. Common mistake: Subtract log₂(page size in bytes), not page size in bytes itself; use virtual, not physical, address width.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "memory"
+  "topicId": "memory",
+  "retired": true
  },
  {
   "id": "cs-os-009",
@@ -2684,15 +2725,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A virtual address has 32 bits and page size is 2^12 bytes. How many bits are in the virtual page number?",
   "answer": 1,
-  "explanation": "Offset requires 12 bits; VPN requires 32−12=20.",
+  "explanation": "Method: A byte-addressed page holds 2^12 bytes, so exactly 12 low-order bits select a byte within one page. The virtual address has 32 bits; the remaining 32−12=20 high-order bits identify the virtual page number (VPN). There are 2^20=1048576 virtual pages, but the question asks for the bit width, not the page count. A — Mistake: Using the page-offset width instead of the VPN width. C — Mistake: Including the offset in the VPN by reporting the whole virtual-address width. D — Mistake: Reporting the number of virtual pages (2^20) rather than its binary index width. Common mistake: Subtract log₂(page size in bytes), not page size in bytes itself; use virtual, not physical, address width.",
   "sourceType": "Original GATE-style",
   "options": [
-   "19",
+   "12",
    "20",
-   "21",
-   "22"
+   "32",
+   "1048576"
   ],
-  "topicId": "memory"
+  "topicId": "memory",
+  "retired": true
  },
  {
   "id": "cs-os-010",
@@ -2705,15 +2747,16 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A virtual address has 16 bits and page size is 2^8 bytes. How many bits are in the virtual page number?",
   "answer": 1,
-  "explanation": "Offset requires 8 bits; VPN requires 16−8=8.",
+  "explanation": "Method: A byte-addressed page holds 2^8 bytes, so exactly 8 low-order bits select a byte within one page. The virtual address has 16 bits; the remaining 16−8=8 high-order bits identify the virtual page number (VPN). There are 2^8=256 virtual pages, but the question asks for the bit width, not the page count. A — Mistake: Reporting the full address width without removing offset bits. C — Mistake: Confusing the number of virtual pages with the width of their identifiers. D — Mistake: Adding the offset width to the address width rather than subtracting it. Common mistake: Subtract log₂(page size in bytes), not page size in bytes itself; use virtual, not physical, address width.",
   "sourceType": "Original GATE-style",
   "options": [
-   "7",
+   "16",
    "8",
-   "9",
-   "10"
+   "256",
+   "24"
   ],
-  "topicId": "memory"
+  "topicId": "memory",
+  "retired": true
  },
  {
   "id": "cs-os-011",
@@ -2726,10 +2769,11 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A virtual address has 20 bits and page size is 2^10 bytes. How many bits are in the virtual page number?",
   "answer": 10,
-  "explanation": "Offset requires 10 bits; VPN requires 20−10=10.",
+  "explanation": "Method: A byte-addressed page holds 2^10 bytes, so exactly 10 low-order bits select a byte within one page. The virtual address has 20 bits; the remaining 20−10=10 high-order bits identify the virtual page number (VPN). There are 2^10=1024 virtual pages, but the question asks for the bit width, not the page count. Common mistake: Subtract log₂(page size in bytes), not page size in bytes itself; use virtual, not physical, address width.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "memory"
+  "topicId": "memory",
+  "retired": true
  },
  {
   "id": "cs-os-012",
@@ -2742,10 +2786,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A virtual address has 28 bits and page size is 2^14 bytes. How many bits are in the virtual page number?",
   "answer": 14,
-  "explanation": "Offset requires 14 bits; VPN requires 28−14=14.",
+  "explanation": "Method: A byte-addressed page holds 2^14 bytes, so exactly 14 low-order bits select a byte within one page. The virtual address has 28 bits; the remaining 28−14=14 high-order bits identify the virtual page number (VPN). There are 2^14=16384 virtual pages, but the question asks for the bit width, not the page count. Common mistake: Subtract log₂(page size in bytes), not page size in bytes itself; use virtual, not physical, address width.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "memory"
+  "topicId": "memory",
+  "retired": true
  },
  {
   "id": "cs-os-013",
@@ -2758,13 +2803,13 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Three jobs with arrival time 0 and CPU bursts 2, 4, 6 execute FCFS in that order. Find total waiting time.",
   "answer": 2,
-  "explanation": "Waiting times: 0, 2, 6; total = 8.",
+  "explanation": "Method: All jobs arrive at time 0 and FCFS follows the given order. Job 1 starts at 0 and finishes at 2; job 2 starts at 2 and finishes at 6; job 3 starts at 6 and finishes at 12. Waiting time is start time minus arrival for these nonpreemptive CPU-only jobs: 0, 2, 6. Summing gives 8. A — Mistake: Summing completion times (2+6+12=20), which equal turnaround times for arrival 0, not waiting times. B — Mistake: Reporting only the third job’s waiting time 6, instead of summing all waits. D — Mistake: Summing the CPU burst durations 2+4+6=12 instead of non-running ready-queue time. Common mistake: For simultaneous arrivals, do not include the last job’s own burst in its waiting time. Total waiting time differs from the average.",
   "sourceType": "Original GATE-style",
   "options": [
-   "10",
-   "7",
+   "20",
+   "6",
    "8",
-   "9"
+   "12"
   ],
   "topicId": "cpu"
  },
@@ -2779,10 +2824,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Three jobs with arrival time 0 and CPU bursts 3, 2, 5 execute FCFS in that order. Find total waiting time.",
   "answer": 8,
-  "explanation": "Waiting times: 0, 3, 5; total = 8.",
+  "explanation": "Method: All jobs arrive at time 0 and FCFS follows the given order. Job 1 starts at 0 and finishes at 3; job 2 starts at 3 and finishes at 5; job 3 starts at 5 and finishes at 10. Waiting time is start time minus arrival for these nonpreemptive CPU-only jobs: 0, 3, 5. Summing gives 8. Common mistake: For simultaneous arrivals, do not include the last job’s own burst in its waiting time. Total waiting time differs from the average.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "cpu"
+  "topicId": "cpu",
+  "retired": true
  },
  {
   "id": "cs-os-015",
@@ -2795,15 +2841,16 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Three jobs with arrival time 0 and CPU bursts 4, 6, 8 execute FCFS in that order. Find total waiting time.",
   "answer": 0,
-  "explanation": "Waiting times: 0, 4, 10; total = 14.",
+  "explanation": "Method: All jobs arrive at time 0 and FCFS follows the given order. Job 1 starts at 0 and finishes at 4; job 2 starts at 4 and finishes at 10; job 3 starts at 10 and finishes at 18. Waiting time is start time minus arrival for these nonpreemptive CPU-only jobs: 0, 4, 10. Summing gives 14. B — Mistake: Summing the completion/turnaround times (4+10+18=32) rather than waiting times. C — Mistake: Reporting only the last job’s wait 10 instead of all three waits. D — Mistake: Reporting total CPU burst 4+6+8=18, which is execution time rather than waiting time. Common mistake: For simultaneous arrivals, do not include the last job’s own burst in its waiting time. Total waiting time differs from the average.",
   "sourceType": "Original GATE-style",
   "options": [
    "14",
-   "15",
-   "16",
-   "13"
+   "32",
+   "10",
+   "18"
   ],
-  "topicId": "cpu"
+  "topicId": "cpu",
+  "retired": true
  },
  {
   "id": "cs-os-016",
@@ -2816,10 +2863,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Three jobs with arrival time 0 and CPU bursts 5, 3, 7 execute FCFS in that order. Find total waiting time.",
   "answer": 13,
-  "explanation": "Waiting times: 0, 5, 8; total = 13.",
+  "explanation": "Method: All jobs arrive at time 0 and FCFS follows the given order. Job 1 starts at 0 and finishes at 5; job 2 starts at 5 and finishes at 8; job 3 starts at 8 and finishes at 15. Waiting time is start time minus arrival for these nonpreemptive CPU-only jobs: 0, 5, 8. Summing gives 13. Common mistake: For simultaneous arrivals, do not include the last job’s own burst in its waiting time. Total waiting time differs from the average.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "cpu"
+  "topicId": "cpu",
+  "retired": true
  },
  {
   "id": "cs-os-017",
@@ -2832,10 +2880,11 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Three jobs with arrival time 0 and CPU bursts 6, 2, 9 execute FCFS in that order. Find total waiting time.",
   "answer": 14,
-  "explanation": "Waiting times: 0, 6, 8; total = 14.",
+  "explanation": "Method: All jobs arrive at time 0 and FCFS follows the given order. Job 1 starts at 0 and finishes at 6; job 2 starts at 6 and finishes at 8; job 3 starts at 8 and finishes at 17. Waiting time is start time minus arrival for these nonpreemptive CPU-only jobs: 0, 6, 8. Summing gives 14. Common mistake: For simultaneous arrivals, do not include the last job’s own burst in its waiting time. Total waiting time differs from the average.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "cpu"
+  "topicId": "cpu",
+  "retired": true
  },
  {
   "id": "cs-os-018",
@@ -2848,10 +2897,11 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Three jobs with arrival time 0 and CPU bursts 2, 7, 4 execute FCFS in that order. Find total waiting time.",
   "answer": 11,
-  "explanation": "Waiting times: 0, 2, 9; total = 11.",
+  "explanation": "Method: All jobs arrive at time 0 and FCFS follows the given order. Job 1 starts at 0 and finishes at 2; job 2 starts at 2 and finishes at 9; job 3 starts at 9 and finishes at 13. Waiting time is start time minus arrival for these nonpreemptive CPU-only jobs: 0, 2, 9. Summing gives 11. Common mistake: For simultaneous arrivals, do not include the last job’s own burst in its waiting time. Total waiting time differs from the average.",
   "sourceType": "Original GATE-style",
   "tolerance": 0,
-  "topicId": "cpu"
+  "topicId": "cpu",
+  "retired": true
  },
  {
   "id": "cs-db-001",
@@ -6494,7 +6544,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "How many truth assignments to p and q satisfy p → q?",
   "answer": 3,
-  "explanation": "Only true implying false fails among the four assignments.",
+  "explanation": "Concept and method: Implication p→q equals ¬p∨q. For (p,q)=(F,F),(F,T),(T,F),(T,T), its truth values are T,T,F,T. Exactly three assignments satisfy it. Common mistake: Do not interpret implication as conjunction; a false antecedent makes the implication true.",
   "sourceType": "Original GATE-style",
   "topicId": "logic"
  },
@@ -6509,7 +6559,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "What is the order of 3 in the additive group modulo 12?",
   "answer": 4,
-  "explanation": "The first positive multiple divisible by 12 is 4 × 3.",
+  "explanation": "Concept and method: In the additive group Z₁₂ the identity is 0. The order of 3 is the smallest positive k for which 3k≡0 mod 12. The successive residues are 3,6,9,0, so k=4. Equivalently, order=12/gcd(12,3)=4. Common mistake: Do not use multiplicative powers or confuse the element’s order with the order of the entire group.",
   "sourceType": "Original GATE-style",
   "topicId": "groups"
  },
@@ -6524,7 +6574,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "How many edges are in the complete bipartite graph K(3,5)?",
   "answer": 15,
-  "explanation": "Each of three left vertices connects to all five right vertices.",
+  "explanation": "Concept and method: K(3,5) has two vertex sets with 3 and 5 vertices. Every left vertex is connected to every right vertex, and there are no edges within either set. Counting from the left gives 3×5=15 distinct edges. Common mistake: Do not use C(8,2), which includes within-part edges, or count each cross-edge twice.",
   "sourceType": "Original GATE-style",
   "topicId": "graph-theory"
  },
@@ -6539,7 +6589,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "If a₀ = 1 and aₙ = 2aₙ₋₁ + 1, what is a₄?",
   "answer": 31,
-  "explanation": "Successive values are 3, 7, 15 and 31.",
+  "explanation": "Concept and method: A recurrence gives each term from earlier terms. Starting at a₀=1, calculate a₁=2×1+1=3, a₂=2×3+1=7, a₃=2×7+1=15, a₄=2×15+1=31. Equivalently bₙ=aₙ+1 satisfies bₙ=2bₙ₋₁, so aₙ=2^(n+1)−1. Common mistake: Do not count a₀ as the first recurrence application or omit the +1.",
   "sourceType": "Original GATE-style",
   "topicId": "recurrences"
  },
@@ -6554,7 +6604,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A 3 by 3 matrix has trace 9 and two eigenvalues 1 and 3. Find the remaining eigenvalue counting multiplicities.",
   "answer": 5,
-  "explanation": "The trace equals the sum, leaving 9 − 1 − 3.",
+  "explanation": "Concept and method: Trace is the sum of diagonal entries and equals the sum of all eigenvalues over the complex numbers, counting algebraic multiplicities. If the third is λ, 1+3+λ=9, so λ=5. Common mistake: Do not use the product of eigenvalues, which corresponds to the determinant, rather than their sum.",
   "sourceType": "Original GATE-style",
   "topicId": "eigen"
  },
@@ -6569,7 +6619,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A fair die shows a number larger than one. What is the conditional probability of six?",
   "answer": 0.2,
-  "explanation": "Five equally likely faces remain, of which one is six.",
+  "explanation": "Concept and method: The conditioning event removes face 1. Its five equally likely outcomes are {2,3,4,5,6}; exactly one is six. Equivalently P(6|>1)=(1/6)/(5/6)=1/5=0.2. Common mistake: Once conditioned, use the restricted sample space, not all six faces.",
   "sourceType": "Original GATE-style",
   "topicId": "prob"
  },
@@ -6584,7 +6634,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "How many bits differ between 101101 and 011110?",
   "answer": 4,
-  "explanation": "Their XOR is 110011, containing four ones.",
+  "explanation": "Concept and method: Bitwise XOR is 1 exactly where corresponding bits differ. Align the six-bit words: 101101 XOR 011110 = 110011. The first, second, fifth and sixth positions differ, so the Hamming distance is 4. Common mistake: Do not interpret the XOR result as a binary number; count its set bits.",
   "sourceType": "Original GATE-style",
   "topicId": "numbers"
  },
@@ -6599,7 +6649,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "How many flip-flops are minimally required to encode seven distinct states?",
   "answer": 3,
-  "explanation": "Two bits encode four states and three encode eight.",
+  "explanation": "Concept and method: An encoding with k flip-flops represents at most 2^k distinct binary states. For seven states, 2²=4 is insufficient and 2³=8 is sufficient, leaving one unused code. Minimum is 3. Common mistake: Round log₂(7) up, not down; this is a capacity requirement, not a transition diagram.",
   "sourceType": "Original GATE-style",
   "topicId": "seq"
  },
@@ -6614,9 +6664,10 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "How many select inputs does a standard 4-to-1 multiplexer need?",
   "answer": 2,
-  "explanation": "Two binary selectors distinguish four data inputs.",
+  "explanation": "Concept and method: A 4-to-1 multiplexer needs an address for each of its four data inputs. With two selector wires the input codes 00, 01, 10, 11 uniquely select the four inputs. A single wire only selects two. Answer is 2. Common mistake: Do not count four data inputs as four binary select signals.",
   "sourceType": "Original GATE-style",
-  "topicId": "comb"
+  "topicId": "comb",
+  "retired": true
  },
  {
   "id": "cs-dl-concept-04",
@@ -6629,7 +6680,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "For three binary inputs, how many assignments give XOR output 1?",
   "answer": 4,
-  "explanation": "There are three assignments with one high input and one with three.",
+  "explanation": "Concept and method: Three-input XOR outputs 1 for odd parity. The assignments 001, 010, 100 and 111 contain an odd number of 1s, giving four true assignments. The other four assignments have even parity. Common mistake: XOR with more than two inputs is odd parity, not exactly-one-high.",
   "sourceType": "Original GATE-style",
   "topicId": "boolean"
  },
@@ -6644,7 +6695,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "In a four-variable K-map, how many literals remain in a product term for a group of four adjacent cells?",
   "answer": 2,
-  "explanation": "The two varying variables drop out of the term.",
+  "explanation": "Concept and method: A valid four-cell group in a four-variable Karnaugh map is a rectangular power-of-two group, possibly wrapping at the edges. Four cells represent 2² combinations: two variables vary and disappear, while two stay fixed and form the product term. Thus 4−log₂(4)=2 literals remain. Common mistake: Adjacency alone is insufficient: an arbitrary four-cell L shape is not a valid group; eliminate only variables that change throughout a valid group.",
   "sourceType": "Original GATE-style",
   "topicId": "kmap"
  },
@@ -6659,7 +6710,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "How many output bits including carry suffice for unsigned addition of two 8-bit numbers in the worst case?",
   "answer": 9,
-  "explanation": "The maximum sum 510 lies between 256 and 511 inclusive.",
+  "explanation": "Concept and method: Each unsigned 8-bit operand ranges from 0 to 2⁸−1=255. The maximum sum is 255+255=510, which in binary is 111111110. Eight output bits hold at most 255; nine bits hold up to 511. Minimum width including carry is 9. Common mistake: An n-bit adder may normally display n sum bits, but the full unsigned result needs the carry-out bit.",
   "sourceType": "Original GATE-style",
   "topicId": "comb"
  },
@@ -6764,7 +6815,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "In C, int a[4] is declared locally. What is sizeof a divided by sizeof a[0] in that scope?",
   "answer": 4,
-  "explanation": "The entire array occupies four element sizes.",
+  "explanation": "Method: Let an int occupy s bytes, whatever the implementation chooses. sizeof a is 4s bytes because a is the actual complete local array object. sizeof a[0] is s bytes. Cancelling s gives 4; no assumption about integer width is needed. Common mistake: An array parameter written int a[] in a function is adjusted to a pointer, so sizeof within that function would measure the pointer, not the original array.",
   "sourceType": "Original GATE-style",
   "topicId": "c"
  },
@@ -6779,7 +6830,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "A function f(n) calls f(n−1) once for n positive and stops at zero. How many calls including f(5) occur for f(5)?",
   "answer": 6,
-  "explanation": "Arguments 5 through 0 produce six calls.",
+  "explanation": "Method: Trace f(5) → f(4) → f(3) → f(2) → f(1) → f(0). The last invocation stops and makes no recursive call. Counting the initial invocation and base case gives 6 calls. Common mistake: The number of recursive calls issued by the function bodies is 5; the number of invocations including the initial call is 6.",
   "sourceType": "Original GATE-style",
   "topicId": "recursion"
  },
@@ -6794,7 +6845,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Insert 5, 3, 7, 4 into an empty ordinary BST. What is the depth of 4 if root depth is zero?",
   "answer": 2,
-  "explanation": "The search path goes from 5 to 3 to 4.",
+  "explanation": "Method: 5 becomes the root. 3 goes left of 5, 7 right of 5. To insert 4, compare with 5 (go left) and then with 3 (go right). The root-to-4 path is 5 → 3 → 4, containing two edges, so the depth is 2. Common mistake: Depth counts edges from the root, not nodes; here the path contains three nodes.",
   "sourceType": "Original GATE-style",
   "topicId": "bst"
  },
@@ -6809,7 +6860,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "In a zero-based binary heap, what is the parent index of index 12?",
   "answer": 5,
-  "explanation": "The parent is floor((12 − 1)/2).",
+  "explanation": "Method: For a zero-based heap, the children of parent p are 2p+1 and 2p+2 when they exist. Because 12 is even it is a right child: solve 2p+2 = 12 to get p=5. Equivalently, floor((12−1)/2)=5. Common mistake: Using floor(i/2) is the one-based parent formula and gives the wrong index for even zero-based child indices.",
   "sourceType": "Original GATE-style",
   "topicId": "heap"
  },
@@ -6824,7 +6875,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "For a simple undirected graph with seven edges, how many ones appear in its adjacency matrix?",
   "answer": 14,
-  "explanation": "Each edge appears once in each direction.",
+  "explanation": "Method: A simple undirected graph has no loops and an edge {u,v} puts one at A[u][v] and one at A[v][u]. No separate edge duplicates those entries. Seven edges create 7 × 2 = 14 ones; all diagonal entries are zero. Common mistake: Do not count only the upper triangular half of the symmetric matrix when the question asks for the entire matrix.",
   "sourceType": "Original GATE-style",
   "topicId": "graphs"
  },
@@ -6839,7 +6890,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "Evaluate the postfix expression 2 3 4 + * using a stack.",
   "answer": 14,
-  "explanation": "Add 3 and 4 first, then multiply the result by 2.",
+  "explanation": "Method: Push 2, then 3, then 4; the stack from bottom to top is [2,3,4]. The + pops 4 and 3, pushes 3+4=7, leaving [2,7]. The * pops 7 and 2, pushes 2×7=14. One value remains, the result. Common mistake: Evaluate operators as soon as encountered; for subtraction or division, the first value popped is the right operand.",
   "sourceType": "Original GATE-style",
   "topicId": "stacks"
  },
@@ -7124,7 +7175,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Three jobs arrive together and run in FCFS order with bursts 3, 3 and 9. What is their mean waiting time?",
   "answer": 3,
-  "explanation": "Waiting times 0, 3 and 6 sum to 9 across three jobs.",
+  "explanation": "Method: Given FCFS order and equal arrival times, the first burst starts immediately, the second starts after 3 time units, and the third starts after 6. Their waits are 0, 3, 6; total waiting is 9 and the requested mean is 9/3=3. Common mistake: Mean waiting time requires division by the number of jobs. Turnaround also includes the job’s own CPU burst.",
   "sourceType": "Original GATE-style",
   "topicId": "cpu"
  },
@@ -7139,7 +7190,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "Starting from one process, how many processes exist after three consecutive successful fork calls executed by every process, with no exits?",
   "answer": 8,
-  "explanation": "Each fork doubles the process count.",
+  "explanation": "Method: Each successful fork creates one child while the caller continues; both continue at the following instruction. Starting at count 1, after the first fork round there are 2 processes; after the second round there are 4; after the third round there are 8. Count all 8, including the original. Common mistake: Do not add just one per source-level call: the calls execute in every existing process.",
   "sourceType": "Original GATE-style",
   "topicId": "process"
  },
@@ -7154,7 +7205,7 @@ window.QUESTIONS = [
   "marks": 1,
   "prompt": "How many FIFO page faults occur with two initially empty frames and references 1,2,1,3,1?",
   "answer": 4,
-  "explanation": "The third access hits. Loading page 3 evicts the oldest page 1, causing a final miss.",
+  "explanation": "Method: Represent FIFO frames as a queue, oldest first. Request 1: miss → [1]. Request 2: miss → [1,2]. Request 1: hit → [1,2] unchanged. Request 3: miss, evict 1 → [2,3]. Request 1: miss, evict 2 → [3,1]. Four references fault. Common mistake: FIFO uses insertion age; a hit does not make a page newly loaded as it would influence recency under LRU.",
   "sourceType": "Original GATE-style",
   "topicId": "memory"
  },
@@ -7169,7 +7220,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A counting semaphore starts at 4. After two successful waits and one signal with no other operations, what is its value?",
   "answer": 3,
-  "explanation": "Wait decrements and signal increments, giving 4 − 2 + 1.",
+  "explanation": "Method: A successful wait atomically decrements a positive semaphore count; a signal increments it in this no-waiter sequence. Starting at 4, the first wait gives 3, the second gives 2, then signal gives 3. No blocking occurs. Common mistake: A counting semaphore is not restricted to 0 and 1 as a binary semaphore is.",
   "sourceType": "Original GATE-style",
   "topicId": "sync"
  },
@@ -7184,7 +7235,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A file of 8193 bytes uses 4096-byte data blocks. How many data blocks are allocated if the file has no holes?",
   "answer": 3,
-  "explanation": "Two blocks hold 8192 bytes and a third holds the last byte.",
+  "explanation": "Method: Each data block stores 4096 bytes. Two blocks have room for only 8192 bytes, one byte short of the file length. The final byte requires a third data block. Equivalently ceil(8193/4096)=3. This counts allocated data blocks in the stated ordinary fixed-block, no-hole model, not metadata blocks. Common mistake: Integer division rounds down; even a partly occupied final block requires one whole data block.",
   "sourceType": "Original GATE-style",
   "topicId": "files"
  },
@@ -7199,7 +7250,7 @@ window.QUESTIONS = [
   "marks": 2,
   "prompt": "A disk head at track 40 serves tracks 10 then 30 in FCFS order. What is its total travel in tracks?",
   "answer": 50,
-  "explanation": "The two travel distances are 30 and 20.",
+  "explanation": "Method: FCFS serves requests in the specified order: the head moves 40→10, a distance |40−10|=30 tracks; then 10→30, a distance |10−30|=20. Total mechanical travel is 30+20=50 tracks. Common mistake: Head movement is distance, so opposite directions never cancel.",
   "sourceType": "Original GATE-style",
   "topicId": "io-scheduling"
  },
@@ -8114,7 +8165,7 @@ window.QUESTIONS = [
  "marks": 2,
  "prompt": "The divisors of 36 are ordered by divisibility. How many cover relations (edges of the Hasse diagram) are there?",
  "answer": 12,
- "explanation": "36=2²·3², so the poset is a product of two 3-element chains. Edges = 2·3 + 3·2 = 12.",
+ "explanation": "Concept and method: Write each divisor as 2^i3^j where i,j∈{0,1,2}. A cover changes exactly one exponent by +1; a larger jump has an intermediate divisor. For i there are 2 increments for each of 3 j-values, giving 6 covers. For j there are another 6. Total=12. Common mistake: Do not draw transitive divisibility edges in a Hasse diagram or count each edge twice.",
  "sourceType": "Original GATE-style",
  "topicId": "orders"
 },
@@ -8133,7 +8184,7 @@ window.QUESTIONS = [
   2,
   3
  ],
- "explanation": "lcm(4,6)=12 is not in the set and no member is divisible by both, so the join does not exist. gcd(4,6)=2. Neither 4 nor 6 is above everything.",
+ "explanation": "Concept and method: Under divisibility, 1 divides every member, so A is true. The common lower bounds of 4 and 6 are 1 and 2; greatest is 2, hence C. There is no member divisible by both 4 and 6 and therefore no greatest element, proving D. The pair has no upper bound: every common multiple is divisible by 12, and none is listed. B — Mistake: Using lcm(4,6)=12 as though 12 belonged to the given poset, although no common upper bound exists there. Common mistake: A join is a least upper bound within the stated poset, not an element outside it.",
  "sourceType": "Original GATE-style",
  "options": [
   "1 is the least element",
@@ -8154,7 +8205,7 @@ window.QUESTIONS = [
  "marks": 2,
  "prompt": "Find the value of k that makes f continuous at x=0, where f(x)=(1−cos 4x)/x² for x≠0 and f(0)=k.",
  "answer": 8,
- "explanation": "1−cos 4x behaves like (4x)²/2 = 8x², so the limit is 8.",
+ "explanation": "Concept and method: Continuity at 0 requires k=lim (1−cos4x)/x². Use 1−cosθ=2sin²(θ/2): the expression is 2sin²(2x)/x²=8[sin(2x)/(2x)]². As x→0 the bracket tends to 1 (radians), so k=8. Common mistake: Do not substitute x=0 directly into 0/0, or forget the squared factor from 2x.",
  "sourceType": "Original GATE-style",
  "topicId": "limits"
 },
@@ -8169,7 +8220,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "At x=0 the function f(x)=x·|x| is:",
  "answer": 2,
- "explanation": "The difference quotient is h|h|/h=|h|, which tends to 0 from both sides.",
+ "explanation": "Concept and method: Because |x·|x||=x², f(x)→0=f(0), so f is continuous. The derivative at zero is lim[h|h|−0]/h=lim|h|=0. Both one-sided limits agree; C is correct. A — Mistake: Assuming non-differentiability of |x| implies discontinuity of the product. B — Mistake: Applying the corner of |x| directly to x|x| without checking its difference quotient. D — Mistake: Differentiating x as if the other factor were a constant 1, rather than using the derivative limit. Common mistake: A product involving |x| need not inherit its corner.",
  "sourceType": "Original GATE-style",
  "options": [
   "Discontinuous",
@@ -8190,7 +8241,7 @@ window.QUESTIONS = [
  "marks": 2,
  "prompt": "What is the maximum value of f(x)=x³−6x²+9x+1 on the closed interval [0,5]?",
  "answer": 21,
- "explanation": "f′=3(x−1)(x−3). Check f(0)=1, f(1)=5, f(3)=1, f(5)=21. The maximum is at an endpoint.",
+ "explanation": "Concept and method: A polynomial on a closed interval reaches its maximum at a critical point or endpoint. f′(x)=3(x−1)(x−3), giving x=1,3. Evaluate f(0)=1,f(1)=5,f(3)=1,f(5)=21. Largest value=21, at x=5. Common mistake: Do not stop at the local maximum at x=1; check both endpoints and distinguish the point x=5 from its value.",
  "sourceType": "Original GATE-style",
  "topicId": "extrema"
 },
@@ -8205,7 +8256,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "A rectangle has perimeter 36. What is its largest possible area?",
  "answer": 81,
- "explanation": "Sides x and 18−x give area x(18−x), maximised at x=9: area 81.",
+ "explanation": "Concept and method: Let sides be x and 18−x because twice their sum is 36. Area=x(18−x)=81−(x−9)². The squared term is nonnegative, so the area cannot exceed 81, attained by the 9×9 square. Common mistake: Use half of the perimeter as the side sum, not 36.",
  "sourceType": "Original GATE-style",
  "topicId": "extrema"
 },
@@ -8220,7 +8271,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "For f(x)=x² on [1,5], find the point c guaranteed by the mean value theorem.",
  "answer": 3,
- "explanation": "The average slope is (25−1)/4=6, and f′(c)=2c=6 gives c=3.",
+ "explanation": "Concept and method: A polynomial is continuous on [1,5] and differentiable inside. The mean value theorem requires f′(c)=(f(5)−f(1))/(5−1)=(25−1)/4=6. Since f′(c)=2c, c=3 lies inside (1,5). Common mistake: The required point is c, not the secant slope 6.",
  "sourceType": "Original GATE-style",
  "topicId": "mvt"
 },
@@ -8235,7 +8286,7 @@ window.QUESTIONS = [
  "marks": 2,
  "prompt": "Evaluate the integral of |x−2| from x=0 to x=5.",
  "answer": 6.5,
- "explanation": "The graph gives two triangles with areas 2·2/2=2 and 3·3/2=4.5. Their total is 6.5.",
+ "explanation": "Concept and method: Split at x=2, where x−2 changes sign. On [0,2], |x−2|=2−x and integral is [2x−x²/2]₀²=2. On [2,5], |x−2|=x−2 and integral is [(x−2)²/2]₂⁵=4.5. Sum=6.5. Common mistake: Do not integrate x−2 over the whole interval: that would subtract area below the axis.",
  "sourceType": "Original GATE-style",
  "topicId": "mvt"
 },
@@ -8250,7 +8301,7 @@ window.QUESTIONS = [
  "marks": 2,
  "prompt": "X is Binomial(5, 0.4). What is P(X = 2)?",
  "answer": 0.3456,
- "explanation": "C(5,2)·0.4²·0.6³ = 10·0.16·0.216 = 0.3456.",
+ "explanation": "Concept and method: For five independent Bernoulli trials, exactly two successes can occupy C(5,2)=10 sequences. Each has probability 0.4²×0.6³. Therefore P(X=2)=10×0.16×0.216=0.3456. Common mistake: Do not omit the number of success positions, or use the cumulative probability of at most two.",
  "sourceType": "Original GATE-style",
  "tolerance": 0.0005,
  "topicId": "rv"
@@ -8266,7 +8317,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "X is Poisson with mean 3. What is E[X²]?",
  "answer": 12,
- "explanation": "E[X²]=Var(X)+(E[X])²=3+9=12.",
+ "explanation": "Concept and method: A Poisson variable with parameter λ=3 has E[X]=3 and Var(X)=3. Rearrange Var(X)=E[X²]−(E[X])²: E[X²]=3+3²=12. Common mistake: E[X²] is not generally equal to (E[X])².",
  "sourceType": "Original GATE-style",
  "topicId": "rv"
 },
@@ -8281,7 +8332,7 @@ window.QUESTIONS = [
  "marks": 2,
  "prompt": "Find the population standard deviation of the data 2, 4, 4, 4, 5, 5, 7, 9.",
  "answer": 2,
- "explanation": "The mean is 5. Squared deviations sum to 32, and √(32/8)=2.",
+ "explanation": "Concept and method: The eight values sum to 40, so mean=5. Deviations are −3,−1,−1,−1,0,0,2,4. Their squares sum to 9+1+1+1+0+0+4+16=32. Population variance=32/8=4; population SD=√4=2. Common mistake: Divide by n for population variance, not n−1, and take its square root.",
  "sourceType": "Original GATE-style",
  "topicId": "stats"
 },
@@ -8296,7 +8347,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "For the data 3, 7, 7, 8, 10, 25, what is mean minus median?",
  "answer": 2.5,
- "explanation": "The mean is 60/6=10. The median is (7+8)/2=7.5. The difference is 2.5.",
+ "explanation": "Concept and method: The sum is 60, hence mean=60/6=10. The sorted list already has six entries, so median=(third+fourth)/2=(7+8)/2=7.5. Mean minus median=2.5. Common mistake: For even n, average the two central terms; the repeated value 7 is the mode, not the median.",
  "sourceType": "Original GATE-style",
  "topicId": "stats"
 },
@@ -8459,9 +8510,10 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "A C program calls fork() three times in sequence, and every call succeeds. How many new child processes are created in total?",
  "answer": 7,
- "explanation": "The number of processes doubles each time: 2³=8, including the original, so 7 are new.",
+ "explanation": "Method: With every call succeeding and both parent and child continuing through the remaining calls, the first fork creates 1 child, the second round 2 children, and the third round 4 children. Total new children are 1+2+4=7; including the original process there would be 8. Common mistake: Distinguish total new child processes from all processes, including the caller.",
  "sourceType": "Original GATE-style",
- "topicId": "syscall"
+ "topicId": "syscall",
+ "retired": true
 },
 {
  "id": "cs-os-gap-02",
@@ -8474,7 +8526,7 @@ window.QUESTIONS = [
  "marks": 1,
  "prompt": "Which event necessarily transfers control from user mode to kernel mode?",
  "answer": 1,
- "explanation": "A system call enters the kernel through a controlled trap. The other operations run in user mode.",
+ "explanation": "Method: A system-call trap is a controlled hardware entry into a kernel handler, changing the privilege mode (B). Kernel code checks the requested service and can return to the same user thread. Ordinary user instructions do not inherently request this entry. A — Mistake: Confusing a normal function call and return sequence with privileged trap entry; a function can execute entirely in user mode. C — Mistake: Treating ordinary arithmetic as a privileged instruction; register addition is normally allowed in user mode. D — Mistake: Confusing a memory operand with a mandatory system-call entry. An ordinary permitted cached access does not inherently trap. Common mistake: Mode switch does not imply a switch to a different process.",
  "sourceType": "Original GATE-style",
  "options": [
   "Calling a user-defined function",
@@ -9744,6 +9796,1239 @@ window.QUESTIONS = [
   "T"
  ],
  "topicId": "spatial"
+},
+{
+ "id": "cs-dl-quality-01",
+ "track": "CS",
+ "subject": "cs-dl",
+ "topic": "Boolean algebra & algebraic reduction",
+ "title": "Boolean algebra & algebraic reduction",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Using Boolean algebra, which expression equals (A+BC)′?",
+ "answer": 2,
+ "explanation": "Concept and method: Apply De Morgan to the outer OR: (A+BC)′=A′(BC)′. Apply De Morgan to the inner AND: (BC)′=B′+C′. Therefore the result is A′(B′+C′). For A=1 the entire result is always 0, as it must be. C is correct. A — Mistake: Complementing individual variables but leaving both the outer OR and inner AND unchanged. B — Mistake: Negating all literals but changing the inner product into another product instead of OR. D — Mistake: Forgetting to complement A when distributing the negation. Common mistake: Apply De Morgan’s law one level at a time, flipping each AND/OR.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "A′+B′C′",
+  "A′B′C′",
+  "A′(B′+C′)",
+  "A(B′+C′)"
+ ],
+ "topicId": "boolean"
+},
+{
+ "id": "cs-dl-quality-02",
+ "track": "CS",
+ "subject": "cs-dl",
+ "topic": "Karnaugh maps & tabular minimization",
+ "title": "Karnaugh maps & tabular minimization",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "For F(A,B,C)=Σm(0,2,4,6), with A the most significant bit and C the least significant bit, what is the minimal sum-of-products form?",
+ "answer": 3,
+ "explanation": "Concept and method: The binary minterms 000,010,100,110 all have C=0. Both A and B take both values, and all four cells form a valid K-map group. Eliminate A and B; the constant low input C gives C′. Check: all even minterms are covered and all odd minterms excluded. D is correct. A — Mistake: Keeping A instead of eliminating it even though A changes between minterms 0 and 4. B — Mistake: Keeping B despite it changing between minterms 0 and 2. C — Mistake: Ignoring the complement for the constant low variable C. Common mistake: A literal survives a group only when its variable is fixed; a constant 0 becomes a complemented literal.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "A′",
+  "B′",
+  "C",
+  "C′"
+ ],
+ "topicId": "kmap"
+},
+{
+ "id": "cs-dl-quality-03",
+ "track": "CS",
+ "subject": "cs-dl",
+ "topic": "Karnaugh maps & tabular minimization",
+ "title": "Karnaugh maps & tabular minimization",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "For F(A,B,C)=Σm(1,3,7), with don’t-care minterm d(5), which is a minimum sum-of-products expression? A is the most significant bit.",
+ "answer": 0,
+ "explanation": "Concept and method: Minterms 1,3,7 have binary forms 001,011,111; the don’t-care 5=101 can be treated as 1. Together they form all four odd minterms, a valid four-cell group. Only C remains fixed at 1, giving one literal C and no specified zero is covered. A is correct. B — Mistake: Refusing to use the don’t-care to make a larger group; the expression is correct for required ones but is not minimum. C — Mistake: Grouping the even cells by reversing the meaning of the fixed variable C; these are specified zeros. D — Mistake: Grouping only by B=1, leaving required minterm 1 uncovered and including specified zeros 2 and 6. Common mistake: Don’t-cares can be used when they simplify the function but specified zeros must never be included in an SOP group.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "C",
+  "A′C+BC",
+  "C′",
+  "B"
+ ],
+ "topicId": "kmap"
+},
+{
+ "id": "cs-dl-quality-04",
+ "track": "CS",
+ "subject": "cs-dl",
+ "topic": "Sequential circuit design",
+ "title": "Sequential circuit design",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A JK flip-flop starts at Q=0. On four successive active clock edges, the (J,K) pairs are (1,0), (1,1), (0,0), (0,1). What are the four Q values just after the respective edges?",
+ "answer": 1,
+ "explanation": "Concept and method: Use the JK next-state rule: (1,0) sets Q=1; (1,1) toggles it to 0; (0,0) holds 0; (0,1) resets to 0. The state after each edge becomes the old state for the next edge. B is correct. A — Mistake: Treating J=K=1 as set or hold instead of toggle. C — Mistake: Incorrectly treating the J-only set input as hold, while correctly toggling on J=K=1 and resetting on K-only. D — Mistake: Reversing the reset action for J=0,K=1 and incorrectly setting Q to 1. Common mistake: Use the old Q at the edge when applying toggle or hold.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "1,1,1,0",
+  "1,0,0,0",
+  "0,1,1,0",
+  "1,0,0,1"
+ ],
+ "topicId": "seq"
+},
+{
+ "id": "cs-dl-quality-05",
+ "track": "CS",
+ "subject": "cs-dl",
+ "topic": "Sequential circuit design",
+ "title": "Sequential circuit design",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A synchronous circuit uses two D flip-flops Q₁,Q₀. Their inputs are D₀=¬Q₀ and D₁=Q₁ XOR Q₀. Starting at Q₁Q₀=00, what is the state just after the second active clock edge?",
+ "answer": 2,
+ "explanation": "Concept and method: Both D inputs are evaluated from the state before each edge. From 00: D₁=0 XOR 0=0, D₀=1, so the first edge gives 01. From 01: D₁=0 XOR 1=1, D₀=0, so the second edge gives 10. The remaining count sequence is 11,00. C is correct. A — Mistake: Updating only Q₀ and incorrectly holding Q₁ constant, so Q₀ toggles twice and returns to 0. B — Mistake: Evaluating one extra clock edge: the third transition produces 11. D — Mistake: Reporting the state after the first edge rather than the second. Common mistake: Synchronous D flip-flops sample simultaneously, not sequentially within the same edge.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "00",
+  "11",
+  "10",
+  "01"
+ ],
+ "topicId": "seq"
+},
+{
+ "id": "cs-dl-quality-06",
+ "track": "CS",
+ "subject": "cs-dl",
+ "topic": "Combinational circuit design",
+ "title": "Combinational circuit design",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A full adder receives A=1, B=0 and carry-in Cᵢₙ=1. What is the ordered pair (sum bit S, carry-out Cₒᵤₜ)?",
+ "answer": 0,
+ "explanation": "Concept and method: The full addition is 1+0+1=2, binary 10. Thus S=0 and carry-out=1. Equations give S=A XOR B XOR Cᵢₙ=0 and Cₒᵤₜ=AB+ACᵢₙ+BCᵢₙ=1. A is correct. B — Mistake: Ignoring Cᵢₙ, so a half adder on A and B produces sum 1 and carry 0. C — Mistake: Using OR in place of XOR to compute the sum bit while computing the carry correctly. D — Mistake: Using the right three-input parity for the sum but using AB alone for carry, dropping carry-in terms. Common mistake: The binary sum includes the third input; sum parity and carry majority are different operations.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "(0,1)",
+  "(1,0)",
+  "(1,1)",
+  "(0,0)"
+ ],
+ "topicId": "comb"
+},
+{
+ "id": "cs-dl-quality-07",
+ "track": "CS",
+ "subject": "cs-dl",
+ "topic": "Fixed/floating-point representation & arithmetic",
+ "title": "Fixed/floating-point representation & arithmetic",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Add 0110 and 0011 using a 4-bit two’s-complement adder that discards carry-out. Which statement gives the stored result and whether signed overflow occurs?",
+ "answer": 3,
+ "explanation": "Concept and method: The operands represent +6 and +3. Their mathematical sum is +9, outside the signed four-bit range −8 to +7. Binary addition stores 1001, which decodes as −8+1=−7. The operands are both positive but the stored result is negative, so signed overflow occurs even though unsigned carry-out is zero. D is correct. A — Mistake: Checking only carry-out like unsigned arithmetic, missing signed overflow. B — Mistake: Assuming automatic saturation to the maximum +7, although the stated adder wraps. C — Mistake: Discarding the sign-bit column as if it were an extra carry-out, rather than retaining all four output bits. Common mistake: Signed overflow and unsigned carry-out are not the same flag.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "1001, no overflow",
+  "0111, overflow",
+  "0001, overflow",
+  "1001, overflow"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "cs-dl-quality-08",
+ "track": "CS",
+ "subject": "cs-dl",
+ "topic": "Fixed/floating-point representation & arithmetic",
+ "title": "Fixed/floating-point representation & arithmetic",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "An IEEE 754 binary32 value has sign bit 1, biased exponent 129 and fraction bits 01000000000000000000000. What decimal value does this normalized number represent?",
+ "answer": 2,
+ "explanation": "Concept and method: Binary32 normalized value = (−1)^s × (1+fraction) × 2^(E−127). Here sign=negative, fraction=.01₂=1/4, and unbiased exponent=129−127=2. Value=−1.25×4=−5. C is correct. A — Mistake: Ignoring the sign bit and returning the positive magnitude. B — Mistake: Decoding the significand but forgetting to scale by 2². D — Mistake: Keeping the implicit leading 1 but ignoring all explicit fraction bits: −1×4. Common mistake: Subtract the exponent bias and include the implicit leading 1 for a normal number.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "5",
+  "−1.25",
+  "−5",
+  "−4"
+ ],
+ "topicId": "numbers"
+},
+{
+ "id": "cs-math-quality-01",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Propositional & predicate logic",
+ "title": "Propositional & predicate logic",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Which formula is logically equivalent to ¬(p → q)?",
+ "answer": 1,
+ "explanation": "Concept and method: Replace p→q by ¬p∨q. Negating with De Morgan’s law gives p∧¬q, option B. An implication is false exactly when its antecedent is true and consequent false. A — Mistake: Switching the antecedent and consequent before negating (negation of the converse). C — Mistake: Rewriting the implication but forgetting to negate it. D — Mistake: Negating the literals without changing OR to AND under De Morgan’s law. Common mistake: Negate both terms and swap OR to AND.",
+ "sourceType": "Original GATE-style",
+ "topicId": "logic",
+ "options": [
+  "¬p∧q",
+  "p∧¬q",
+  "¬p∨q",
+  "p∨¬q"
+ ]
+},
+{
+ "id": "cs-math-quality-02",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Propositional & predicate logic",
+ "title": "Propositional & predicate logic",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "On a nonempty domain, what is the negation of ∀x ∃y R(x,y)?",
+ "answer": 2,
+ "explanation": "Concept and method: The original asserts that every x has a witness y. To falsify it, some x must have no witness. Move NOT past each quantifier, flipping ∀ to ∃ and ∃ to ∀, then negate R. Result ∃x ∀y ¬R(x,y), option C. A — Mistake: Negating only the predicate while leaving both quantifiers unchanged. B — Mistake: Flipping the outer universal quantifier but failing to flip the inner existential. D — Mistake: Flipping the inner existential but keeping the outer universal. Common mistake: Swap each quantifier and negate the innermost predicate.",
+ "sourceType": "Original GATE-style",
+ "topicId": "logic",
+ "options": [
+  "∀x ∃y ¬R(x,y)",
+  "∃x ∃y ¬R(x,y)",
+  "∃x ∀y ¬R(x,y)",
+  "∀x ∀y ¬R(x,y)"
+ ]
+},
+{
+ "id": "cs-math-quality-03",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Monoids & groups",
+ "title": "Monoids & groups",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "On the integers define a ★ b = a+b+1. What is the inverse of 5 under ★?",
+ "answer": 2,
+ "explanation": "Concept and method: The operation is closed and associative: both parenthesizations give a+b+c+2. Its identity e solves a+e+1=a, hence e=−1. The inverse b of 5 must satisfy 5+b+1=−1, giving b=−7. Check b★5=−1 as well; C is correct. A — Mistake: Using the usual additive inverse instead of the inverse under ★. B — Mistake: Solving 5★b=0 instead of the actual identity −1. D — Mistake: Returning the identity of the group rather than the inverse of the stated element. Common mistake: Find the identity for the specified operation before solving for the inverse.",
+ "sourceType": "Original GATE-style",
+ "topicId": "groups",
+ "options": [
+  "−5",
+  "−6",
+  "−7",
+  "−1"
+ ]
+},
+{
+ "id": "cs-math-quality-04",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Monoids & groups",
+ "title": "Monoids & groups",
+ "type": "MSQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Consider {0,1,2,3,4,5} with multiplication modulo 6. Which properties hold? Select all that apply.",
+ "answer": [
+  0,
+  1,
+  3
+ ],
+ "explanation": "Concept and method: Multiplication followed by reduction modulo 6 stays inside the set (closure), is associative, and has identity 1. Thus A, B and D hold and the structure is a monoid. But 2 times any residue is even modulo 6, so it never equals 1. Therefore not every element has an inverse and this is not a group. C — Mistake: Assuming the presence of identity guarantees inverses; non-units such as 2 and 0 have none. Common mistake: A monoid with an identity need not have inverses for all elements.",
+ "sourceType": "Original GATE-style",
+ "topicId": "groups",
+ "options": [
+  "Associativity",
+  "Identity 1",
+  "Every element has an inverse",
+  "Closure"
+ ]
+},
+{
+ "id": "cs-math-quality-05",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Recurrences & generating functions",
+ "title": "Recurrences & generating functions",
+ "type": "NAT",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Let a₀=2, a₁=3, and aₙ=aₙ₋₁+2aₙ₋₂ for n≥2. Find a₄.",
+ "answer": 27,
+ "explanation": "Concept and method: This is a second-order recurrence: each new term uses two earlier terms. a₂=3+2×2=7; a₃=7+2×3=13; a₄=13+2×7=27. The initial pair is essential. Common mistake: Do not replace aₙ₋₂ by aₙ₋₁ or start at n=1 when the recurrence applies from n=2.",
+ "sourceType": "Original GATE-style",
+ "topicId": "recurrences"
+},
+{
+ "id": "cs-math-quality-06",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Recurrences & generating functions",
+ "title": "Recurrences & generating functions",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "For the formal power series A(x)=(1+x)/(1−x)², what is the coefficient of x⁴?",
+ "answer": 3,
+ "explanation": "Concept and method: The geometric series 1/(1−x)=Σ xⁿ. Squaring it gives coefficient n+1 at xⁿ, because there are n+1 pairs of nonnegative exponents summing to n. Multiplying by 1+x adds the coefficients at x⁴ and x³: 5+4=9. D is correct. A — Mistake: Ignoring the numerator term x and using only the coefficient of x⁴ in (1−x)⁻². B — Mistake: Adding 5 twice instead of shifting the second coefficient to x³. C — Mistake: Using only the shifted term x/(1−x)² and forgetting the constant term in the numerator. Common mistake: Multiplication by x shifts a coefficient by one position.",
+ "sourceType": "Original GATE-style",
+ "topicId": "recurrences",
+ "options": [
+  "5",
+  "10",
+  "4",
+  "9"
+ ]
+},
+{
+ "id": "cs-math-quality-07",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Eigenvalues, eigenvectors & LU decomposition",
+ "title": "Eigenvalues, eigenvectors & LU decomposition",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "For A = [[3,2],[0,1]], which vector is an eigenvector corresponding to λ=1?",
+ "answer": 1,
+ "explanation": "Concept and method: Solve (A−I)v=0. For v=(x,y), the first row requires 2x+2y=0, so x=−y. Choose y=1, yielding (−1,1). Direct multiplication gives A(−1,1)=(−1,1). B is correct. A — Mistake: Choosing the eigenvector for the other eigenvalue λ=3. C — Mistake: Losing the minus sign when solving x+y=0. D — Mistake: Assuming every coordinate basis vector is an eigenvector of a triangular matrix; the off-diagonal entry mixes components. Common mistake: An eigenvector must be nonzero and satisfy Av=λv for the specified eigenvalue.",
+ "sourceType": "Original GATE-style",
+ "topicId": "eigen",
+ "options": [
+  "(1,0)",
+  "(−1,1)",
+  "(1,1)",
+  "(0,1)"
+ ]
+},
+{
+ "id": "cs-math-quality-08",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Eigenvalues, eigenvectors & LU decomposition",
+ "title": "Eigenvalues, eigenvectors & LU decomposition",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "For A = [[2,4],[3,7]], perform LU decomposition without row exchanges with L having unit diagonal. What is U₂₂?",
+ "answer": 0,
+ "explanation": "Concept and method: The elimination multiplier is l₂₁=3/2. Subtract (3/2) times row 1 from row 2: [3,7]−(3/2)[2,4]=[0,1]. Hence U=[[2,4],[0,1]] and L=[[1,0],[3/2,1]]. Their product is A. A is correct. B — Mistake: Copying the original bottom-right entry without elimination. C — Mistake: Using multiplier 3 rather than 3/2: 7−3×4=−5. D — Mistake: Adding the elimination correction instead of subtracting: 7+(3/2)×4=13. Common mistake: Use the multiplier a₂₁/a₁₁, not a₂₁ alone.",
+ "sourceType": "Original GATE-style",
+ "topicId": "eigen",
+ "options": [
+  "1",
+  "7",
+  "−5",
+  "13"
+ ]
+},
+{
+ "id": "cs-math-quality-09",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Sets, relations & functions",
+ "title": "Sets, relations & functions",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Let f:{1,2,3}→{a,b,c} with f(1)=a, f(2)=a, f(3)=b. Which description is correct?",
+ "answer": 3,
+ "explanation": "Concept and method: Injectivity requires distinct inputs to have distinct images, but f(1)=f(2). Surjectivity requires each target element to have a preimage, but c has none. The function has neither property, so D is correct. A — Mistake: Assuming equal finite domain/codomain sizes automatically give a bijection. B — Mistake: Confusing uniqueness of an image for each input with injectivity. C — Mistake: Counting every domain element as mapped (totality) instead of checking that every codomain element is attained. Common mistake: Being a well-defined function does not imply one-to-one or onto.",
+ "sourceType": "Original GATE-style",
+ "topicId": "sets",
+ "options": [
+  "Injective and surjective",
+  "Injective but not surjective",
+  "Surjective but not injective",
+  "Neither injective nor surjective"
+ ]
+},
+{
+ "id": "cs-math-quality-10",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Partial orders & lattices",
+ "title": "Partial orders & lattices",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "In the inclusion poset of all subsets of {a,b,c}, what is the join of {a,b} and {b,c}?",
+ "answer": 2,
+ "explanation": "Concept and method: A join is the least common upper bound. An upper bound must contain both sets, so it contains their union {a,b,c}. The union itself is an upper bound and is least among them. C is correct. A — Mistake: Computing the meet (intersection) rather than the join. B — Mistake: Using symmetric difference, which removes the common element b. D — Mistake: Choosing one operand even though it does not contain the other. Common mistake: Join is union in a powerset lattice; meet is intersection.",
+ "sourceType": "Original GATE-style",
+ "topicId": "orders",
+ "options": [
+  "{b}",
+  "{a,c}",
+  "{a,b,c}",
+  "{a,b}"
+ ]
+},
+{
+ "id": "cs-math-quality-11",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Connectivity, matching & colouring",
+ "title": "Connectivity, matching & colouring",
+ "type": "NAT",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A bipartite graph has left vertices a,b,c and right vertices x,y,z. Its only edges are a–x, b–x, c–y and c–z. What is the size of a maximum matching?",
+ "answer": 2,
+ "explanation": "Concept and method: A matching is a set of edges with no common endpoints. Both a and b can only use x, so at most one of them is matched. Vertex c can use y or z but only one. Thus the size is at most 2, and {a–x,c–y} achieves 2. Common mistake: Do not count edges that share a vertex, or assume equal part sizes imply a perfect matching.",
+ "sourceType": "Original GATE-style",
+ "topicId": "graph-theory"
+},
+{
+ "id": "cs-math-quality-12",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Limits, continuity & differentiation",
+ "title": "Limits, continuity & differentiation",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Let f(x)=(2x+1)³. Find f′(1).",
+ "answer": 0,
+ "explanation": "Concept and method: The outer function is u³, derivative 3u², and the inner function u=2x+1 has derivative 2. By the chain rule f′(x)=6(2x+1)². At x=1 this equals 6×9=54. A is correct. B — Mistake: Differentiating the outer cube but omitting the inner derivative 2. C — Mistake: Using (2x+1)²×2 while forgetting the outer power coefficient 3. D — Mistake: Dropping the remaining squared factor and returning only 3×2. Common mistake: Multiply by the inner derivative as well as the outer derivative.",
+ "sourceType": "Original GATE-style",
+ "topicId": "limits",
+ "options": [
+  "54",
+  "27",
+  "18",
+  "6"
+ ]
+},
+{
+ "id": "cs-math-quality-13",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Maxima & minima",
+ "title": "Maxima & minima",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A differentiable function on ℝ has derivative f′(x)=(x+2)²(x−1). Which stationary point is a strict local minimum?",
+ "answer": 2,
+ "explanation": "Concept and method: Stationary points occur at x=−2 and x=1. The squared factor is positive away from −2. Hence f′ is negative on both sides of −2, so there is no extremum there. At 1, f′ changes from negative to positive, making x=1 a strict local minimum. C is correct. A — Mistake: Mistaking the double root of f′ for a minimum even though its sign does not change. B — Mistake: Classifying every zero of the derivative as a minimum. D — Mistake: Assuming all stationary points are inflection points because one is a repeated root of f′; at 1 the sign changes from negative to positive. Common mistake: A zero derivative is necessary at interior differentiable extrema, not sufficient.",
+ "sourceType": "Original GATE-style",
+ "topicId": "extrema",
+ "options": [
+  "Only x=−2",
+  "Both x=−2 and x=1",
+  "Only x=1",
+  "Neither stationary point"
+ ]
+},
+{
+ "id": "cs-math-quality-14",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Mean value theorem & integration",
+ "title": "Mean value theorem & integration",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Evaluate the definite integral ∫ from 0 to 1 of 2x/(1+x²) dx.",
+ "answer": 1,
+ "explanation": "Concept and method: Use substitution u=1+x², so du=2x dx. The bounds become u=1 and u=2, giving ∫₁² du/u=ln2−ln1=ln2. B is correct. A — Mistake: Integrating the numerator 2x alone and ignoring the denominator. C — Mistake: Keeping the extra factor 2 after replacing 2x dx by du. D — Mistake: Misreading the substitution as u=1+2x (using the numerator 2x to create u), so x=1 gives 3 rather than 2. Common mistake: Change both bounds and the differential when substituting.",
+ "sourceType": "Original GATE-style",
+ "topicId": "mvt",
+ "options": [
+  "1",
+  "ln 2",
+  "2 ln 2",
+  "ln 3"
+ ]
+},
+{
+ "id": "cs-math-quality-15",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Conditional probability & Bayes theorem",
+ "title": "Conditional probability & Bayes theorem",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Factory A supplies one-third of a shop’s items and B supplies two-thirds. Defect rates are 6% in A and 3% in B. Given a randomly selected item is defective, what is the probability it came from A?",
+ "answer": 2,
+ "explanation": "Concept and method: P(A∩D)=(1/3)×0.06=0.02; P(B∩D)=(2/3)×0.03=0.02. The total defect probability is 0.04. Bayes gives P(A|D)=0.02/0.04=1/2. C is correct. A — Mistake: Returning the prior probability P(A) without conditioning on the observed defect. B — Mistake: Normalizing the two defect rates 0.06/(0.06+0.03) as if factory production shares were equal. D — Mistake: Confusing P(D|A) with the requested reverse conditional P(A|D). Common mistake: Weight the conditional defect rates by the production proportions before normalizing.",
+ "sourceType": "Original GATE-style",
+ "topicId": "prob",
+ "options": [
+  "1/3",
+  "2/3",
+  "1/2",
+  "0.06"
+ ]
+},
+{
+ "id": "cs-math-quality-16",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Random variables & core distributions",
+ "title": "Random variables & core distributions",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A continuous random variable X is uniform on [2,6]. What is P(3<X<5)?",
+ "answer": 3,
+ "explanation": "Concept and method: The density is 1/(6−2)=1/4 on the interval. The event has length 5−3=2, so probability=2×1/4=1/2. D is correct. Since X is continuous, including the endpoints would not change the probability. A — Mistake: Reporting interval length without multiplying by the probability density. B — Mistake: Dividing the event length by 6 instead of the support length 6−2. C — Mistake: Returning the density at a point rather than integrating across the event interval. Common mistake: Use interval length times density, not a count of integer values.",
+ "sourceType": "Original GATE-style",
+ "topicId": "rv",
+ "options": [
+  "2",
+  "1/3",
+  "1/4",
+  "1/2"
+ ]
+},
+{
+ "id": "cs-math-quality-17",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Mean, median, mode & standard deviation",
+ "title": "Mean, median, mode & standard deviation",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Five students have a mean score of 60 and fifteen other students have a mean score of 80. What is the mean of all twenty students?",
+ "answer": 0,
+ "explanation": "Concept and method: Convert each mean to a total: 5×60=300 and 15×80=1200. Combined total=1500 over 20 students, so mean=75. A is correct. B — Mistake: Averaging group means equally instead of weighting by group size. C — Mistake: Adding the means without dividing by the total number of students. D — Mistake: Swapping the group-size weights: (15×60+5×80)/20=65. Common mistake: Means of groups of unequal sizes need weights proportional to their sizes.",
+ "sourceType": "Original GATE-style",
+ "topicId": "stats",
+ "options": [
+  "75",
+  "70",
+  "140",
+  "65"
+ ]
+},
+{
+ "id": "cs-math-quality-18",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Combinatorial counting",
+ "title": "Combinatorial counting",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A four-character code uses only A, B and C; characters may repeat. How many such codes contain C at least once?",
+ "answer": 2,
+ "explanation": "Concept and method: Count all 3⁴=81 codes. The complement of “at least one C” is “no C”, giving 2⁴=16 codes using only A and B. Subtract: 81−16=65, option C. A — Mistake: Counting every possible code, including those containing no C. B — Mistake: Returning the complement itself rather than removing it. D — Mistake: Counting exactly one C (4 choices for its position and 2³ choices elsewhere), excluding codes with more than one C. Common mistake: “At least one” includes multiple appearances; count the complement when that is easier.",
+ "sourceType": "Original GATE-style",
+ "topicId": "combinatorics",
+ "options": [
+  "81",
+  "16",
+  "65",
+  "32"
+ ]
+},
+{
+ "id": "cs-math-quality-19",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Combinatorial counting",
+ "title": "Combinatorial counting",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Five distinct books A, B, C, D and E are arranged on a shelf. How many linear arrangements have A and B adjacent, in either order?",
+ "answer": 1,
+ "explanation": "Concept and method: Treat A and B as one block. The block and C, D and E form four distinct objects, giving 4!=24 permutations. Inside the block either AB or BA is allowed, doubling the count to 48; option B. A — Mistake: Counting block arrangements but forgetting the two possible internal orders. C — Mistake: Counting all 5! permutations and ignoring adjacency. D — Mistake: Returning arrangements where A and B are not adjacent, 5!−2×4!=72, instead of those where they are adjacent. Common mistake: A block has its own internal orders, and “adjacent” is not the same as “nonadjacent”.",
+ "sourceType": "Original GATE-style",
+ "topicId": "combinatorics",
+ "options": [
+  "24",
+  "48",
+  "120",
+  "72"
+ ]
+},
+{
+ "id": "cs-math-quality-20",
+ "track": "CS",
+ "subject": "cs-math",
+ "topic": "Matrices, determinants & linear systems",
+ "title": "Matrices, determinants & linear systems",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Let A be a real 3×4 matrix of rank 2. What is the dimension of the solution space of the homogeneous system Ax=0?",
+ "answer": 3,
+ "explanation": "Concept and method: The homogeneous solution space is the null space of the linear map from ℝ⁴ to ℝ³. By rank–nullity, rank(A)+nullity(A)=number of columns=4. Thus nullity=4−2=2, option D. In row echelon form exactly two pivot variables leave two free variables. A — Mistake: Subtracting rank from the number of rows instead of the number of unknowns (3−2). B — Mistake: Treating all four variables as free even though two pivot constraints are independent. C — Mistake: Assuming a homogeneous system has only the zero solution regardless of rank. Common mistake: Rank plus nullity is the domain dimension (the column count), not the codomain dimension.",
+ "sourceType": "Original GATE-style",
+ "topicId": "matrices",
+ "options": [
+  "1",
+  "4",
+  "0",
+  "2"
+ ]
+},
+{
+ "id": "cs-ds-quality-01",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "C programming",
+ "title": "C programming",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "In C, void adjust(int x, int *p) { x = 9; *p += 2; } is called with int a = 3, b = 7; adjust(a, &b); What are (a,b) after the call?",
+ "answer": 0,
+ "explanation": "Method: The scalar argument a is copied into parameter x, initially 3. Assigning x=9 changes only that local copy. The pointer p is also a copy, but points to the original b, so *p += 2 changes b from 7 to 9. Thus (a,b)=(3,9). B — Mistake: Assuming C copies neither scalar nor pointer arguments and that changing x changes a. C — Mistake: Confusing a copy of the pointer with a copy of the object it points to; writes through p still reach b. D — Mistake: Reversing the two cases: treating the scalar as passed by reference but the pointed-to object as copied. Common mistake: C passes all arguments by value; that still allows mutation of a caller’s object through a pointer argument.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "(3,9)",
+  "(9,9)",
+  "(3,7)",
+  "(9,7)"
+ ],
+ "topicId": "c"
+},
+{
+ "id": "cs-ds-quality-02",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "C programming",
+ "title": "C programming",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "In C, int next(void) { static int n = 2; n += 3; return n; } is called twice in separate statements: int a = next(); int b = next(); What are (a,b)?",
+ "answer": 1,
+ "explanation": "Method: The block-scope static object n is initialized once to 2 and retains its value across calls. First call updates n to 5 and returns 5. Second call starts at 5, updates n to 8 and returns 8. A — Mistake: Treating a static local as an automatic local initialized afresh on every call. C — Mistake: Assuming the function returns the old value before the addition, though the += statement is executed before return. D — Mistake: Assuming n uses implicit zero-initialization despite the explicit initializer 2. Common mistake: Scope determines where a name is visible; static storage duration determines how long its object exists.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "(5,5)",
+  "(5,8)",
+  "(2,5)",
+  "(3,6)"
+ ],
+ "topicId": "c"
+},
+{
+ "id": "cs-ds-quality-03",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "C programming",
+ "title": "C programming",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "In C, execute int x = 0, y = 4; int z = (x != 0 && ++y > 4); What are (y,z) afterward?",
+ "answer": 2,
+ "explanation": "Method: x != 0 is false. Logical AND evaluates its right operand only if the left operand is true. Therefore ++y is never executed and y stays 4. The expression evaluates to int 0, so z=0. A — Mistake: Treating the expression as if the right-hand comparison alone decides the result, eagerly incrementing y and ignoring that the left-hand condition is false. B — Mistake: Evaluating both operands eagerly as though && were a bitwise operator, while still applying AND to their truth values. D — Mistake: Confusing logical AND with logical implication: treating the false left condition as sufficient for a true result, without evaluating the right operand. Common mistake: Do not confuse logical && and bitwise &. With && the first operand can suppress a side effect in the second.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "(5,1)",
+  "(5,0)",
+  "(4,0)",
+  "(4,1)"
+ ],
+ "topicId": "c"
+},
+{
+ "id": "cs-ds-quality-04",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Recursion",
+ "title": "Recursion",
+ "type": "NAT",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "For the C function int f(int n) { if (n == 0) return 1; return n + 2*f(n-1); }, what is f(3)?",
+ "answer": 19,
+ "explanation": "Method: First f(3) needs f(2); f(2) needs f(1); f(1) needs f(0). Unwind from the base: f(0)=1, f(1)=1+2×1=3, f(2)=2+2×3=8 and f(3)=3+2×8=19. Common mistake: Do not ignore the multiplication by 2 at each return or substitute zero for the base-case result of 1.",
+ "sourceType": "Original GATE-style",
+ "tolerance": 0,
+ "topicId": "recursion"
+},
+{
+ "id": "cs-ds-quality-05",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Recursion",
+ "title": "Recursion",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "For int g(int n) { if (n <= 1) return 1; return g(n-1) + g(n-2); }, how many function invocations (including the initial and base-case calls) does evaluating g(4) make, with no memoization?",
+ "answer": 3,
+ "explanation": "Method: Count one invocation for each node in the recursion tree. Let C(n) denote the count. C(0)=C(1)=1, C(2)=1+1+1=3, C(3)=1+3+1=5, C(4)=1+5+3=9. The returned value is a different quantity. A — Mistake: Counting only the five leaves (or the returned value, which also happens to be 5 here), omitting the internal function invocations. B — Mistake: Counting only the four non-base-case invocations, omitting leaves. C — Mistake: Assuming every path reaches depth three and counting a perfect binary tree, even though some paths stop at g(1) sooner. Common mistake: A binary recursion tree need not be perfect, and the number of calls is not the result computed by the function.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "5",
+  "4",
+  "15",
+  "9"
+ ],
+ "topicId": "recursion"
+},
+{
+ "id": "cs-ds-quality-06",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Arrays",
+ "title": "Arrays",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A zero-based 3 × 5 array uses row-major order, with base byte address 200 and 2 bytes per element. What is the starting byte address of A[2][3]?",
+ "answer": 0,
+ "explanation": "Method: Each entire previous row has 5 elements. Before A[2][3] there are 2×5+3=13 elements, so the byte offset is 13×2=26. Address = 200+26=226. B — Mistake: Using column-major offset 2+3×3=11 rather than the specified row-major order. C — Mistake: Adding the 13-element offset to a byte address without converting to bytes. D — Mistake: Using the number of rows (3) as the row stride: (2×3+3)×2 gives 18 bytes. Common mistake: For row-major order, multiply the row index by the number of columns.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "226",
+  "222",
+  "213",
+  "218"
+ ],
+ "topicId": "arrays"
+},
+{
+ "id": "cs-ds-quality-07",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Arrays",
+ "title": "Arrays",
+ "type": "NAT",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "An array holds [11,22,33,44,55] in indices 0 through 4 and has spare capacity. To insert 99 at index 2 while preserving the order of the existing elements, how many existing elements must be shifted?",
+ "answer": 3,
+ "explanation": "Method: Elements at indices 2, 3 and 4 must move one position right. Shift right-to-left: 55 to index 5, then 44 to index 4, then 33 to index 3. Write 99 at index 2. The new array is [11,22,99,33,44,55], so three existing elements shifted. Common mistake: Do not count the write of the new element as a shifted existing element. Move right-to-left to avoid overwriting values.",
+ "sourceType": "Original GATE-style",
+ "tolerance": 0,
+ "topicId": "arrays"
+},
+{
+ "id": "cs-ds-quality-08",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Stacks & queues",
+ "title": "Stacks & queues",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A circular queue has capacity 5 and uses a count to distinguish full from empty. Its front index is 4, count is 3 (occupied indices 4,0,1), and the next insertion index is 2. Perform dequeue, enqueue, enqueue. What are (front, next insertion index) afterward?",
+ "answer": 0,
+ "explanation": "Method: Dequeue removes index 4 and moves front to (4+1) mod 5=0; count becomes 2. The first enqueue writes index 2, next becomes 3, count 3. The next enqueue writes index 3, next becomes 4, count 4. Hence (0,4). B — Mistake: Forgetting the next insertion index must advance after both enqueues. C — Mistake: Keeping the original front even after dequeuing its element. D — Mistake: Skipping index 0 during wraparound, mistakenly using 1 as the first index. Common mistake: The next insertion index points to the next free slot, not to the most recently enqueued element.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "(0,4)",
+  "(0,3)",
+  "(4,4)",
+  "(1,4)"
+ ],
+ "topicId": "stacks"
+},
+{
+ "id": "cs-ds-quality-09",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Linked lists",
+ "title": "Linked lists",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "In a nonempty singly linked list, pointer p refers to an existing node and p->next is non-null. Pointer t refers to a fresh node, not yet linked. Which sequence inserts t immediately after p without losing the remaining list?",
+ "answer": 2,
+ "explanation": "Method: Save the existing successor by assigning t->next = p->next first. Only then redirect p->next to t. The path p → old successor becomes p → t → old successor, preserving all later nodes. A — Mistake: Overwriting p->next before saving its old value; t->next then points to t itself, forming a self-cycle. B — Mistake: Linking t back to its predecessor rather than its successor, creating the two-node cycle p → t → p. D — Mistake: Treating insertion after p as append-at-tail; nulling t->next cuts off the original successor and later nodes. Common mistake: Pointer update order matters whenever the old link is needed for another assignment.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "p->next = t; t->next = p->next;",
+  "t->next = p; p->next = t;",
+  "t->next = p->next; p->next = t;",
+  "t->next = NULL; p->next = t;"
+ ],
+ "topicId": "linked"
+},
+{
+ "id": "cs-ds-quality-10",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Linked lists",
+ "title": "Linked lists",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A singly linked structure has links A→B, B→C, C→D, D→B. Floyd’s slow and fast pointers both start at A. At each iteration slow traverses one link, fast two links, and only then equality is checked. At which node do they first meet?",
+ "answer": 3,
+ "explanation": "Method: After iteration 1, slow=B, fast=C. After iteration 2, slow=C, fast=B. After iteration 3, slow=D, fast=D. Thus the first meeting after moving is D. The cycle entry is B, which is not the initial meeting point. A — Mistake: Counting the shared starting location before the algorithm has performed its first move. B — Mistake: Assuming Floyd’s first meeting necessarily occurs at the cycle entry. C — Mistake: Mistaking fast’s first position or slow’s second position for a simultaneous match. Common mistake: Check positions after both pointers move. The separate reset-and-walk phase finds the cycle entry.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "topicId": "linked"
+},
+{
+ "id": "cs-ds-quality-11",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Tree fundamentals",
+ "title": "Tree fundamentals",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A binary tree has root A, left child B and right child C. B has only a right child D; C has only a left child E. What is its postorder traversal?",
+ "answer": 1,
+ "explanation": "Method: Postorder visits the left subtree, then the right subtree, then the root. Left subtree B has D as its only child, so output D B. Right subtree C has E as its only child, so output E C. Output the root A last: D B E C A. A — Mistake: Using preorder (node, left, right) instead of postorder. C — Mistake: Using inorder (left, node, right), where the root is visited between subtrees. D — Mistake: Using breadth-first/level-order traversal instead of postorder’s depth-first rule. Common mistake: A leaf is emitted when reached; an internal node is emitted only after both subtrees have completed.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "A B D C E",
+  "D B E C A",
+  "B D A E C",
+  "A B C D E"
+ ],
+ "topicId": "trees"
+},
+{
+ "id": "cs-ds-quality-12",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Binary search trees",
+ "title": "Binary search trees",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A BST has root 50 with left child 30 and right child 80. Node 80 has left child 60 and right child 90; 60 has only right child 65. Delete key 50 using the inorder successor (copy its key into the root, then delete the original successor node). What are (new root key, parent key of 65)?",
+ "answer": 2,
+ "explanation": "Method: The successor is the minimum key in the right subtree: go 50 → 80 → 60. Copy 60 to the root. Delete the original 60 by replacing its link from 80 with its only child 65. The new root key is 60 and 65 is now the left child of 80. A — Mistake: Taking the immediate right child 80 rather than the leftmost node in the right subtree, leaving the old successor in place. B — Mistake: Taking the inorder predecessor 30 instead of the required successor. D — Mistake: Assuming the old successor’s child follows the copied key to the root; copy changes only the key at the root, while the original successor’s child replaces it locally. Common mistake: The inorder successor is not always the right child; find the minimum of the right subtree and reconnect any child of the removed successor.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "(80,60)",
+  "(30,60)",
+  "(60,80)",
+  "(60,60)"
+ ],
+ "topicId": "bst"
+},
+{
+ "id": "cs-ds-quality-13",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Binary search trees",
+ "title": "Binary search trees",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "An ordinary BST contains distinct keys. A successful search for 42 follows comparisons from the root until it finds 42. Which possible search path respects BST ordering?",
+ "answer": 0,
+ "explanation": "Method: 42<50 (left to 20), 42>20 (right to 40), 42>40 (right to 45), 42<45 (left to 42). All visited keys also satisfy the bounds set by ancestors: 20 and 40 are below 50; 45 is between 40 and 50; 42 is between 40 and 45. B — Mistake: Checking only the most recent comparison and ignoring the ancestor upper bound 50: a node 60 cannot be in 50’s left subtree. C — Mistake: Turning left at 20 despite 42>20. D — Mistake: Turning left at 30 despite 42>30, violating the search rule. Common mistake: Every subtree inherits all bounds imposed by its ancestors, not just the parent comparison.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "50, 20, 40, 45, 42",
+  "50, 20, 60, 42",
+  "50, 20, 10, 42",
+  "10, 70, 30, 25, 42"
+ ],
+ "topicId": "bst"
+},
+{
+ "id": "cs-ds-quality-14",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Binary heaps",
+ "title": "Binary heaps",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "The zero-based array [2,5,4,9,7,6] represents a min-heap. Insert key 1 using ordinary append and sift-up. What is the resulting heap array?",
+ "answer": 1,
+ "explanation": "Method: Append 1 at index 6. Its parent is floor((6−1)/2)=2, holding 4, so swap. Array is [2,5,1,9,7,6,4]. Index 2 has parent 0 holding 2; swap again. Array is [1,5,2,9,7,6,4] and key 1 has reached the root. A — Mistake: Maintaining the complete shape by appending but skipping the heap-order repair. C — Mistake: Sifting up just one level and stopping while 1 is still below the larger root. D — Mistake: Using the one-based parent formula floor(i/2) on zero-based indices, incorrectly swapping first with index 3 instead of 2. Common mistake: The zero-based parent index is floor((i−1)/2); a heap need not be globally sorted.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "[2,5,4,9,7,6,1]",
+  "[1,5,2,9,7,6,4]",
+  "[2,5,1,9,7,6,4]",
+  "[1,2,4,5,7,6,9]"
+ ],
+ "topicId": "heap"
+},
+{
+ "id": "cs-ds-quality-15",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Binary heaps",
+ "title": "Binary heaps",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "What is the tight worst-case running time of building a binary min-heap of n arbitrary keys by Floyd’s bottom-up method (sift down from the last internal node to the root)?",
+ "answer": 0,
+ "explanation": "Method: The cost to sift down a node is at most proportional to its height. About half the nodes are leaves (height 0), a quarter have height at most 1, and progressively fewer have large heights. More precisely, the number of nodes of height at least h is at most n/2^h. The sum of heights is bounded by n∑(1/2^h) for h≥1, which is O(n). In the worst case the procedure performs at least one comparison for each of the floor(n/2) internal nodes, giving Ω(n), so the tight bound is Θ(n). B — Mistake: Counting only one root sift-down rather than all internal positions. C — Mistake: Charging every node the maximum O(log n) sift cost or confusing Floyd’s method with repeated worst-case insertion; that upper bound is not tight. D — Mistake: Assuming each node is sifted by a linear scan of all other keys; sifting follows a single root-to-leaf path. Common mistake: Do not multiply by the maximum height when most nodes have tiny height.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "Θ(n)",
+  "Θ(log n)",
+  "Θ(n log n)",
+  "Θ(n²)"
+ ],
+ "topicId": "heap"
+},
+{
+ "id": "cs-ds-quality-16",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Graph data structures",
+ "title": "Graph data structures",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A directed graph on A,B,C has adjacency matrix [[0,1,0],[0,0,1],[1,1,0]] in that order, where row i is the source and column j the destination. What are (indegree, outdegree) of B?",
+ "answer": 0,
+ "explanation": "Method: Column B has entries 1,0,1: edges A→B and C→B, hence indegree 2. Row B has entries 0,0,1: one edge B→C, hence outdegree 1. B — Mistake: Reversing the row-source convention and interchanging indegree and outdegree. C — Mistake: Assuming every edge entering B also leaves B as in an undirected graph. D — Mistake: Using the row sum to compute both in- and outdegree, overlooking incoming edges. Common mistake: In a directed graph rows and columns need not be symmetric; count them separately.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "(2,1)",
+  "(1,2)",
+  "(2,2)",
+  "(1,1)"
+ ],
+ "topicId": "graphs"
+},
+{
+ "id": "cs-ds-quality-17",
+ "track": "CS",
+ "subject": "cs-ds",
+ "topic": "Graph data structures",
+ "title": "Graph data structures",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A directed graph has V vertices and E=O(V) edges. A task stores the graph and repeatedly enumerates all outgoing neighbors of a specified vertex, with no auxiliary index. Which representation and reasoning best match these requirements?",
+ "answer": 1,
+ "explanation": "Method: A list stores one collection per vertex and one entry per directed edge, needing Θ(V+E)=Θ(V) space in this sparse case. Access the vertex’s collection and visit exactly its outgoing edge entries: Θ(1+outdegree(v)) including access to an empty list. A matrix needs Θ(V²) storage and a row scan to enumerate neighbors. A — Mistake: Confusing constant-time membership testing of a specified pair with listing every neighbor; scanning the full row costs Θ(V). C — Mistake: Treating a dense matrix as a sparse representation; even missing edges have cells. D — Mistake: Assuming a list has direct access by destination vertex without an index; membership can require traversing its entries. Common mistake: Choose a data structure according to the operations you will actually perform.",
+ "sourceType": "Original GATE-style",
+ "options": [
+  "Adjacency matrix: checking one edge in Θ(1) also enumerates all neighbors in Θ(1).",
+  "Adjacency list: Θ(V+E) space, and listing neighbors of v costs Θ(1+outdegree(v)).",
+  "Adjacency matrix: it stores only existing edges and takes Θ(V+E) space.",
+  "Adjacency list: without an index, checking arbitrary edge (u,v) is always Θ(1)."
+ ],
+ "topicId": "graphs"
+},
+{
+ "id": "cs-os-quality-01",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "System calls",
+ "title": "System calls",
+ "type": "NAT",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A running user thread enters the kernel through a system call and returns successfully to the same thread in user mode. No interrupts, blocking, or scheduling events occur. How many user/kernel privilege-mode transitions occur in this round trip?",
+ "answer": 2,
+ "explanation": "Method: There is one user→kernel transition when the controlled entry executes, and one kernel→user transition upon return. The executing thread remains the same throughout; total mode transitions are 2. Common mistake: Counting only entry ignores return. Counting context switches instead gives 0 but the question asks for changes of privilege mode.",
+ "sourceType": "Original GATE-style",
+ "topicId": "syscall",
+ "tolerance": 0
+},
+{
+ "id": "cs-os-quality-02",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "System calls",
+ "title": "System calls",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A user program calls read with a destination buffer that is not writable by that program. Which action protects the system when servicing this request?",
+ "answer": 1,
+ "explanation": "Method: Entering the kernel does not authorize arbitrary access on the caller’s behalf. The kernel validates the user buffer and handles invalid access safely, for example by rejecting the request rather than granting new access. B is correct. A — Mistake: Treating kernel privilege as permission for the user request to access arbitrary memory. C — Mistake: Confusing a safe kernel-mediated copy with disabling page-level access controls for the user. D — Mistake: Confusing the temporary privilege mode change with granting the user permanent kernel privileges. Common mistake: User-space validity and the kernel’s own privilege are different things.",
+ "sourceType": "Original GATE-style",
+ "topicId": "syscall",
+ "options": [
+  "Trust the pointer because the CPU is now in kernel mode",
+  "Check the user buffer’s accessibility and handle invalid access safely",
+  "Make all kernel pages user-writable until the call returns",
+  "Leave the caller’s CPU privilege raised after returning"
+ ]
+},
+{
+ "id": "cs-os-quality-03",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "Processes, threads & IPC",
+ "title": "Processes, threads & IPC",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "An ordinary variable x has value 5 before fork. In the child, x is assigned 9. In the original parent, x is then read. The variable is in private process memory, not in a shared mapping; no IPC changes it. What value does the parent read?",
+ "answer": 2,
+ "explanation": "Method: After fork, parent and child have logically distinct private address spaces, initially containing the same data. Copy-on-write may share a frame until a write, but it preserves this isolation. The child’s assignment affects only its own private x. The parent therefore reads 5 (C). A — Mistake: Treating the child process as another thread sharing the parent’s variables. B — Mistake: Assuming process creation reinitializes the existing parent’s ordinary data. D — Mistake: Assuming a data race on what are logically distinct private memory locations. Common mistake: Neither identical virtual addresses nor temporary copy-on-write frame sharing imply a shared writable process variable.",
+ "sourceType": "Original GATE-style",
+ "topicId": "process",
+ "options": [
+  "9, because fork creates threads",
+  "0, because fork resets parent variables",
+  "5, because the writes are private",
+  "Undefined because the parent and child race on x"
+ ]
+},
+{
+ "id": "cs-os-quality-04",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "Processes, threads & IPC",
+ "title": "Processes, threads & IPC",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "Two processes explicitly map the same shared memory segment and exchange messages by writing records there. What additional mechanism is normally needed when they may access a record concurrently?",
+ "answer": 0,
+ "explanation": "Method: Shared memory gives both processes a way to refer to the same data. It does not itself order concurrent writes and reads. A suitable process-shared synchronization mechanism coordinates publication and reading of the records. A is correct. B — Mistake: Replacing shared storage with private copies, which prevents shared-memory communication. C — Mistake: Assuming separately owned locks exclude one another; both processes must coordinate using the same synchronization mechanism. D — Mistake: Assuming mapping establishes mutual exclusion or memory ordering by itself. Common mistake: Shared addressability is not synchronization.",
+ "sourceType": "Original GATE-style",
+ "topicId": "process",
+ "options": [
+  "A process-shared synchronization mechanism",
+  "Two independent private copies of the segment",
+  "An independent private lock in each process",
+  "No extra mechanism: memory mapping serializes all accesses"
+ ]
+},
+{
+ "id": "cs-os-quality-05",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "Concurrency & synchronization",
+ "title": "Concurrency & synchronization",
+ "type": "NAT",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A shared counter starts at 4. Two threads each execute three abstract operations: read the counter locally, add 1 locally, and write the local result. Both reads complete before either write. The individual reads and writes are atomic but the whole read-modify-write sequence is not. What is the final counter value?",
+ "answer": 5,
+ "explanation": "Method: Both reads retrieve 4. Each thread independently computes 5. The first write stores 5; the second overwrites it with 5. The final value is 5, losing one of the two increments. This is an abstract interleaving with specified atomic events, not a claim about undefined non-atomic C races. Common mistake: Atomic individual reads and writes do not make a compound increment atomic.",
+ "sourceType": "Original GATE-style",
+ "topicId": "sync",
+ "tolerance": 0
+},
+{
+ "id": "cs-os-quality-06",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "Concurrency & synchronization",
+ "title": "Concurrency & synchronization",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A semaphore S starts at 0. Thread A initializes a result, then signals S exactly once. Thread B calls wait(S) before using that result. No other operations touch S. Under ordinary blocking semaphore semantics, which property follows?",
+ "answer": 1,
+ "explanation": "Method: With S initially 0, a premature wait blocks B until A signals. If A signals first, a subsequent wait can consume that one permit. In either order, B passes its wait only after A has completed initialization and signalled. B is correct. A — Mistake: Reversing the producer-to-consumer dependency; the zero count prevents this premature access. C — Mistake: Confusing semaphore signal with a synchronous rendezvous; ordinary signal need not wait for a consumer. D — Mistake: Assuming every wait on a counting semaphore is nonblocking even when no permit exists. Common mistake: A zero-initialized semaphore can express event ordering; a positive initial value might allow early access.",
+ "sourceType": "Original GATE-style",
+ "topicId": "sync",
+ "options": [
+  "B necessarily reads the result before A initializes it",
+  "B can pass its wait only after A signals",
+  "A blocks in signal until B enters wait",
+  "The wait always succeeds immediately because S is a counting semaphore"
+ ]
+},
+{
+ "id": "cs-os-quality-07",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "Deadlock",
+ "title": "Deadlock",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "There is one resource type and 1 free instance. Processes P0, P1, P2 hold respectively 2, 1, 2 instances and have declared maxima 4, 2, 5. Assume after a process gets its remaining need it can complete and release all its resources. Which order is safe under Banker’s algorithm?",
+ "answer": 2,
+ "explanation": "Method: Remaining needs are P0=4−2=2, P1=2−1=1, P2=5−2=3. Initial work=1, so only P1 can finish first. It releases its original allocation 1, giving work=2. P0 now finishes and releases 2, giving work=4. P2 needs 3 and can finish, so P1,P0,P2 is safe (C). A — Mistake: Selecting P0 by process order despite its remaining need 2 exceeding initial work 1. B — Mistake: Assuming the first completion makes every remaining process feasible; after P1, work is only 2, less than P2’s need 3. D — Mistake: Comparing P2’s need against total system capacity rather than initially free work. Common mistake: Compare remaining need against currently available work; on a successful completion add the old allocation back, not the whole maximum.",
+ "sourceType": "Original GATE-style",
+ "topicId": "deadlock",
+ "options": [
+  "P0,P1,P2",
+  "P1,P2,P0",
+  "P1,P0,P2",
+  "P2,P1,P0"
+ ]
+},
+{
+ "id": "cs-os-quality-08",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "Deadlock",
+ "title": "Deadlock",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "All exclusive resources have distinct numeric ranks. Every process must request resources strictly in increasing rank order while holding any resources. Which Coffman condition does this policy directly rule out?",
+ "answer": 3,
+ "explanation": "Method: A wait cycle would require each successive held/requested resource rank along the cycle to be strictly larger, eventually returning to its starting rank. That is impossible. This ordering rule breaks circular wait (D), which is sufficient for deadlock prevention even if the other conditions remain. A — Mistake: Assuming ordered access makes exclusive resources shareable; each can still have one owner. B — Mistake: Assuming a process must release existing resources before requesting the next one; the stated rule permits holding lower-ranked resources. C — Mistake: Assuming the scheduler can forcibly take resources away; ordering makes no such guarantee. Common mistake: Preventing deadlock needs to break one necessary condition, not necessarily all four.",
+ "sourceType": "Original GATE-style",
+ "topicId": "deadlock",
+ "options": [
+  "Mutual exclusion",
+  "Hold and wait",
+  "No preemption",
+  "Circular wait"
+ ]
+},
+{
+ "id": "cs-os-quality-09",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "CPU scheduling",
+ "title": "CPU scheduling",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Three CPU-only processes P1, P2 and P3 have (arrival, burst) times (0,8), (1,4), (2,2). Use preemptive shortest remaining time first, breaking ties by earlier arrival; context switching costs zero. What is P2’s total waiting time?",
+ "answer": 1,
+ "explanation": "Method: Run P1 from 0 to 1 (remaining 7), P2 from 1 to 2 (remaining 3), P3 from 2 to 4 (finishes), P2 from 4 to 7 (finishes), and P1 from 7 to 14. P2 waits during 2→4 only; equivalently completion 7−arrival 1−burst 4=2. B is correct. A — Mistake: Reporting P2’s turnaround time 7−1=6, including its CPU execution. C — Mistake: Reporting P2’s absolute completion time 7 instead of its waiting time. D — Mistake: Reporting P2’s initial response time 1−1=0 and forgetting it is preempted later. Common mistake: Response time is only the delay until first dispatch; waiting time includes later ready-queue intervals.",
+ "sourceType": "Original GATE-style",
+ "topicId": "cpu",
+ "options": [
+  "6",
+  "2",
+  "7",
+  "0"
+ ]
+},
+{
+ "id": "cs-os-quality-10",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "CPU scheduling",
+ "title": "CPU scheduling",
+ "type": "NAT",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "Three CPU-only jobs P1, P2, P3 arrive at time 0 with bursts 5, 3, 1 and initial ready-queue order P1,P2,P3. Round robin uses quantum 2 and zero switching cost; an unfinished job is appended to the queue. What is the sum of their waiting times?",
+ "answer": 13,
+ "explanation": "Method: Schedule P1 0–2, P2 2–4, P3 4–5 (done), P1 5–7, P2 7–8 (done), P1 8–9 (done). Completion times for P1,P2,P3 are 9,8,5. Since all arrive at 0, waiting times are 9−5=4, 8−3=5, 5−1=4, giving sum 13. Common mistake: Do not count CPU running time as waiting, and requeue an unfinished process rather than letting it keep the CPU.",
+ "sourceType": "Original GATE-style",
+ "topicId": "cpu",
+ "tolerance": 0
+},
+{
+ "id": "cs-os-quality-11",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "I/O scheduling",
+ "title": "I/O scheduling",
+ "type": "NAT",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A disk head starts at track 50. All pending requests are tracks 70, 46, 10, 55. SSTF serves the nearest pending request; if ever tied, choose the smaller track. There are no new requests. What total head movement occurs?",
+ "answer": 88,
+ "explanation": "Method: At 50 the closest request is 46 (distance 4). At 46, distance to 55=9, to 70=24 and to 10=36; select 55. From 55 choose 70 at distance 15 over 10 at distance 45. Finally go to 10 at distance 60. Sum=4+9+15+60=88 tracks. Common mistake: SSTF chooses nearest from the current head position after every request, not from the original position.",
+ "sourceType": "Original GATE-style",
+ "topicId": "io-scheduling",
+ "tolerance": 0
+},
+{
+ "id": "cs-os-quality-12",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "I/O scheduling",
+ "title": "I/O scheduling",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A disk has tracks 0 through 199. The head starts at 50, moving upward, and pending requests are 20,80,120. Use SCAN that travels to the physical upper end before reversing; no new requests arrive. Stop as soon as all requests have been served. What is total head movement?",
+ "answer": 3,
+ "explanation": "Method: Serve 80 and 120 while moving upward, then continue to the physical end at 199. Reverse and stop after serving 20. Total path is (199−50)+(199−20)=149+179=328 tracks. D is correct. A — Mistake: Applying LOOK: reversing at request 120 rather than the upper end 199 produces (120−50)+(120−20)=170. B — Mistake: Applying FCFS to the listed order 20,80,120, giving 30+60+40=130. C — Mistake: Counting only upward movement 199−50=149 and ignoring the lower pending request. Common mistake: SCAN goes to a physical end before reversal in the stated model; LOOK reverses at the furthest pending request.",
+ "sourceType": "Original GATE-style",
+ "topicId": "io-scheduling",
+ "options": [
+  "170",
+  "130",
+  "149",
+  "328"
+ ]
+},
+{
+ "id": "cs-os-quality-13",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "Memory management & virtual memory",
+ "title": "Memory management & virtual memory",
+ "type": "MCQ",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A byte-addressed machine uses 256-byte pages. Virtual address 0x25B maps virtual page 0x2 to physical frame 0x6. What is the physical byte address?",
+ "answer": 2,
+ "explanation": "Method: Page size 256=0x100 means the low two hex digits form the offset: 0x5B. Translation replaces the virtual page number with frame 0x6 while preserving this offset. Physical address = 0x6×0x100+0x5B=0x65B. C is correct. A — Mistake: Returning the virtual address unchanged instead of translating its page number. B — Mistake: Returning only the aligned physical frame start and dropping the offset. D — Mistake: Adding frame number 0x6 directly to offset 0x5B as if the frame number were its byte base. Common mistake: A frame number is an index of page-sized blocks, not itself a byte address.",
+ "sourceType": "Original GATE-style",
+ "topicId": "memory",
+ "options": [
+  "0x25B",
+  "0x600",
+  "0x65B",
+  "0x061"
+ ]
+},
+{
+ "id": "cs-os-quality-14",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "Memory management & virtual memory",
+ "title": "Memory management & virtual memory",
+ "type": "NAT",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "A system uses a single-level page table, with all pages resident. TLB lookup takes 10 ns and always occurs first. Memory access takes 100 ns. A TLB hit needs one data memory access; a miss needs one additional memory access to the page table before the data access. The TLB hit rate is 80%. What is the effective average access time in ns?",
+ "answer": 130,
+ "explanation": "Method: A hit takes 10+100=110 ns. A miss takes 10+100+100=210 ns. The average over the two cases is 0.8×110+0.2×210=88+42=130 ns. No disk access or page-fault latency applies because every page is resident. Common mistake: Weight hit and miss paths by their probabilities; include the TLB lookup in both paths under the given serial lookup assumption.",
+ "sourceType": "Original GATE-style",
+ "topicId": "memory",
+ "tolerance": 0
+},
+{
+ "id": "cs-os-quality-15",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "File systems",
+ "title": "File systems",
+ "type": "NAT",
+ "difficulty": "Moderate",
+ "marks": 2,
+ "prompt": "An inode has 4 direct data-block pointers and one single-indirect pointer. Data blocks and the single-indirect pointer block are 1024 bytes each; each pointer is 4 bytes. Assume no holes and no other addressing levels. What is the largest file size in bytes?",
+ "answer": 266240,
+ "explanation": "Method: The indirect block has 1024/4=256 pointer entries, each addressed to a data block. Four direct pointers plus 256 indirect data pointers address 260 data blocks total. Each contributes 1024 bytes of file data, yielding 260×1024=266240 bytes. Common mistake: The indirect pointer block itself is metadata; it does not count as a file data block.",
+ "sourceType": "Original GATE-style",
+ "topicId": "files",
+ "tolerance": 0
+},
+{
+ "id": "cs-os-quality-16",
+ "track": "CS",
+ "subject": "cs-os",
+ "topic": "File systems",
+ "title": "File systems",
+ "type": "MCQ",
+ "difficulty": "Foundation",
+ "marks": 1,
+ "prompt": "A disk file uses pure linked allocation without an auxiliary index: its directory entry stores the first data-block address, and each data block stores a pointer to the next. Why is random access to a distant logical data block inefficient in this design?",
+ "answer": 0,
+ "explanation": "Method: To reach logical block k, the system must follow next-block pointers from the first block through the predecessor blocks. The address of a distant block cannot be calculated by adding k to the first physical block address. Thus A is correct. B — Mistake: Confusing linked allocation with contiguous allocation, which requires consecutive physical blocks. C — Mistake: Confusing linked allocation with an indirect index-block scheme; the next pointer is in the current linked data block. D — Mistake: Confusing disk scheduling order with logical file order; next pointers define logical sequence regardless of physical track order. Common mistake: Linked allocation keeps data in logical order through pointers, not necessarily in consecutive physical blocks.",
+ "sourceType": "Original GATE-style",
+ "topicId": "files",
+ "options": [
+  "The chain must be traversed through earlier blocks",
+  "All physical blocks must be contiguous, causing external fragmentation",
+  "A separate index block must be read before every data-block pointer",
+  "Physical blocks must be sorted by track number before interpreting the file’s byte order"
+ ]
 }
 ];
 

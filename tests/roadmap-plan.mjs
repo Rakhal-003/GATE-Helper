@@ -93,11 +93,18 @@ test('weekly snapshot keeps progress, overrides and priorities without mutating 
 });
 
 test('completed practice counts once, skipped answers do not, statuses share canonical keys',()=>{
-  const q=QUESTIONS.find(q=>q.subject==='cs-math'&&q.topicId==='logic');
+  const pool=QUESTIONS.filter(q=>q.subject==='cs-math'&&q.topicId==='logic'&&!q.retired);
+  assert.ok(pool.length>=3);
+  const [q,r,s]=pool;
   assert.equal(run({},{attempts:[{id:q.id,status:'skipped',correct:null}]}).completed,0);
-  const attempted={attempts:[{id:q.id,status:'incorrect'},{questionId:q.id,correct:true}]};
+  const attempted={attempts:[{id:q.id,status:'incorrect'},{questionId:q.id,correct:true},{id:q.id,correct:true}]};
+  const progress={logic:{status:'learning'}};
   assert.equal(run({},attempted).completed,0);
-  assert.equal(run({},{...attempted,progress:{logic:{status:'learning'}}}).completed,1);
+  assert.equal(run({},{...attempted,progress}).completed,0);
+  assert.equal(run({},{progress,attempts:[...attempted.attempts,{id:r.id,correct:true}]}).completed,0);
+  assert.equal(run({},{progress,attempts:[...attempted.attempts,{id:r.id,correct:true},{id:s.id,correct:true}]}).completed,1);
+  // A one-question topic still requires just one distinct correct answer.
+  assert.equal(run({questions:[q]},{...attempted,progress}).completed,1);
   assert.equal(run({track:'DA'},attempted).completed,0);
   assert.equal(run({track:'DA'},{progress:{logic:{status:'practiced'}}}).completed,1);
 });
@@ -209,7 +216,7 @@ test('both tracks mix lessons across subjects even with a saved single-subject w
 });
 
 test('retired GA questions retain correct-attempt credit but are never assigned as new practice',()=>{
- const old=QUESTIONS.filter(q=>q.retired&&q.topicId==='numbers').slice(0,3);
+ const old=QUESTIONS.filter(q=>q.subject==='ga'&&q.retired&&q.topicId==='numbers').slice(0,3);
  const settings={knownSubjects:knownSubjects.filter(id=>id!=='ga'),hoursPerWeek:100,topicHours:.25,graph:{}};
  const progress={'ga:numbers':{status:'learning'}};
  const before=run(settings,{progress,attempts:old.slice(0,2).map(q=>({id:q.id,correct:true}))});

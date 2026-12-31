@@ -10,85 +10,85 @@ For each draft, check the topic against the syllabus before assigning work. For 
 
 **Engineering Mathematics · Sets, relations & functions**
 
-Review missing diagram. Existing practice items — 2. Use the key `cs-math/sets`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-math/sets`.
 
 ## cs-math-orders
 
 **Engineering Mathematics · Partial orders & lattices**
 
-Review missing diagram. Existing practice items — 2. Use the key `cs-math/orders`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-math/orders`.
 
 ## cs-math-groups
 
 **Engineering Mathematics · Monoids & groups**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `cs-math/groups`.
+Review missing diagram, simulator. Existing practice items — 3. Use the key `cs-math/groups`.
 
 ## cs-math-graph-theory
 
 **Engineering Mathematics · Connectivity, matching & colouring**
 
-Review missing simulator. Existing practice items — 2. Use the key `cs-math/graph-theory`.
+Review missing simulator. Existing practice items — 3. Use the key `cs-math/graph-theory`.
 
 ## cs-math-recurrences
 
 **Engineering Mathematics · Recurrences & generating functions**
 
-Review missing diagram. Existing practice items — 1. Use the key `cs-math/recurrences`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-math/recurrences`.
 
 ## cs-math-matrices
 
 **Engineering Mathematics · Matrices, determinants & linear systems**
 
-Review missing diagram. Existing practice items — 7. Use the key `cs-math/matrices`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-math/matrices`.
 
 ## cs-math-eigen
 
 **Engineering Mathematics · Eigenvalues, eigenvectors & LU decomposition**
 
-Review missing diagram. Existing practice items — 1. Use the key `cs-math/eigen`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-math/eigen`.
 
 ## cs-math-limits
 
 **Engineering Mathematics · Limits, continuity & differentiation**
 
-Review missing diagram. Existing practice items — 2. Use the key `cs-math/limits`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-math/limits`.
 
 ## cs-math-extrema
 
 **Engineering Mathematics · Maxima & minima**
 
-Review missing diagram. Existing practice items — 2. Use the key `cs-math/extrema`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-math/extrema`.
 
 ## cs-math-mvt
 
 **Engineering Mathematics · Mean value theorem & integration**
 
-Review missing diagram, simulator. Existing practice items — 2. Use the key `cs-math/mvt`.
+Review missing diagram, simulator. Existing practice items — 3. Use the key `cs-math/mvt`.
 
 ## cs-math-rv
 
 **Engineering Mathematics · Random variables & core distributions**
 
-Review missing diagram. Existing practice items — 2. Use the key `cs-math/rv`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-math/rv`.
 
 ## cs-math-stats
 
 **Engineering Mathematics · Mean, median, mode & standard deviation**
 
-Review missing diagram. Existing practice items — 2. Use the key `cs-math/stats`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-math/stats`.
 
 ## cs-dl-seq
 
 **Digital Logic · Sequential circuit design**
 
-Review missing diagram. Existing practice items — 2. Use the key `cs-dl/seq`.
+Review missing diagram. Existing practice items — 4. Use the key `cs-dl/seq`.
 
 ## cs-dl-numbers
 
 **Digital Logic · Fixed/floating-point representation & arithmetic**
 
-Review missing diagram. Existing practice items — 11. Use the key `cs-dl/numbers`.
+Review missing diagram. Existing practice items — 5. Use the key `cs-dl/numbers`.
 
 ## cs-coa-isa
 
@@ -130,19 +130,19 @@ Review missing diagram. Existing practice items — 1. Use the key `cs-coa/io`.
 
 **Programming & Data Structures · C programming**
 
-Review missing diagram. Existing practice items — 2. Use the key `cs-ds/c`.
+Review missing diagram. Existing practice items — 5. Use the key `cs-ds/c`.
 
 ## cs-ds-recursion
 
 **Programming & Data Structures · Recursion**
 
-Review missing diagram. Existing practice items — 1. Use the key `cs-ds/recursion`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-ds/recursion`.
 
 ## cs-ds-bst
 
 **Programming & Data Structures · Binary search trees**
 
-Review missing diagram. Existing practice items — 1. Use the key `cs-ds/bst`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-ds/bst`.
 
 ## cs-alg-search
 
@@ -268,43 +268,43 @@ Review missing diagram, simulator. Existing practice items — 1. Use the key `c
 
 **Operating Systems · System calls**
 
-Review missing diagram, simulator. Existing practice items — 2. Use the key `cs-os/syscall`.
+Review missing diagram, simulator. Existing practice items — 3. Use the key `cs-os/syscall`.
 
 ## cs-os-process
 
 **Operating Systems · Processes, threads & IPC**
 
-Review missing diagram, simulator. Existing practice items — 2. Use the key `cs-os/process`.
+Review missing diagram, simulator. Existing practice items — 4. Use the key `cs-os/process`.
 
 ## cs-os-sync
 
 **Operating Systems · Concurrency & synchronization**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `cs-os/sync`.
+Review missing diagram, simulator. Existing practice items — 3. Use the key `cs-os/sync`.
 
 ## cs-os-deadlock
 
 **Operating Systems · Deadlock**
 
-Review missing diagram. Existing practice items — 1. Use the key `cs-os/deadlock`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-os/deadlock`.
 
 ## cs-os-cpu
 
 **Operating Systems · CPU scheduling**
 
-Review missing diagram. Existing practice items — 8. Use the key `cs-os/cpu`.
+Review missing diagram. Existing practice items — 5. Use the key `cs-os/cpu`.
 
 ## cs-os-io-scheduling
 
 **Operating Systems · I/O scheduling**
 
-Review missing diagram. Existing practice items — 1. Use the key `cs-os/io-scheduling`.
+Review missing diagram. Existing practice items — 3. Use the key `cs-os/io-scheduling`.
 
 ## cs-os-files
 
 **Operating Systems · File systems**
 
-Review missing diagram, simulator. Existing practice items — 1. Use the key `cs-os/files`.
+Review missing diagram, simulator. Existing practice items — 3. Use the key `cs-os/files`.
 
 ## cs-db-er
 

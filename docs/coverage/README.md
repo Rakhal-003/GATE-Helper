@@ -4,7 +4,7 @@ Across 18 subjects, 152 of 152 topic rows have notes, 51 have a linked diagram n
 
 Open Study Library (#library) for the named subject and its diagram. Diagram cells identify a related node in the subject overview, not a dedicated illustration. A lab covers at least one concept in its row. For example, Graph traversal covers BFS and DFS, and the separate Dijkstra lab covers nonnegative weighted paths. A dash means no mapped resource of that kind. Practice counts include variants and do not establish quality or exam frequency.
 
-The generator matches each note by title and nonempty body, and all 512 questions by subject and topic ID. Shared topics have separate CS and DA entries. Diagram links are curated in [the generator](../../scripts/coverage.mjs); simulation links come from the runtime catalogue. See [local issue drafts](ISSUES.md) for missing resources. No per-topic marks were supplied.
+The generator matches each note by title and nonempty body, and all 521 questions by subject and topic ID. Shared topics have separate CS and DA entries. Diagram links are curated in [the generator](../../scripts/coverage.mjs); simulation links come from the runtime catalogue. See [local issue drafts](ISSUES.md) for missing resources. No per-topic marks were supplied.
 
 From the project root, run `node scripts/coverage.mjs` to regenerate both documents or `node scripts/coverage.mjs --check` to detect drift.
 
@@ -14,21 +14,21 @@ Subject diagram — Mathematics foundations
 
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
-| Propositional & predicate logic | Yes | Discrete logic | Propositional truth tables | 1 | — |
-| Sets, relations & functions | Yes | — | Set operations | 2 | [Open](ISSUES.md#cs-math-sets) |
-| Partial orders & lattices | Yes | — | Divisibility and Hasse diagrams | 2 | [Open](ISSUES.md#cs-math-orders) |
-| Monoids & groups | Yes | — | — | 1 | [Open](ISSUES.md#cs-math-groups) |
-| Connectivity, matching & colouring | Yes | Graphs/counting | — | 2 | [Open](ISSUES.md#cs-math-graph-theory) |
-| Combinatorial counting | Yes | Graphs/counting | Combinations and Pascal triangle | 8 | — |
-| Recurrences & generating functions | Yes | — | Recurrence expansion | 1 | [Open](ISSUES.md#cs-math-recurrences) |
-| Matrices, determinants & linear systems | Yes | — | Gaussian elimination | 7 | [Open](ISSUES.md#cs-math-matrices) |
-| Eigenvalues, eigenvectors & LU decomposition | Yes | — | Symmetric eigenvectors | 1 | [Open](ISSUES.md#cs-math-eigen) |
-| Limits, continuity & differentiation | Yes | — | Secant to tangent | 2 | [Open](ISSUES.md#cs-math-limits) |
-| Maxima & minima | Yes | — | Single-variable optimization | 2 | [Open](ISSUES.md#cs-math-extrema) |
-| Mean value theorem & integration | Yes | — | — | 2 | [Open](ISSUES.md#cs-math-mvt) |
-| Conditional probability & Bayes theorem | Yes | Probability | Bayes theorem | 2 | — |
-| Random variables & core distributions | Yes | — | Binomial mass and cumulative probability, Continuous density and interval area | 2 | [Open](ISSUES.md#cs-math-rv) |
-| Mean, median, mode & standard deviation | Yes | — | Descriptive statistics | 2 | [Open](ISSUES.md#cs-math-stats) |
+| Propositional & predicate logic | Yes | Discrete logic | Propositional truth tables | 3 | — |
+| Sets, relations & functions | Yes | — | Set operations | 3 | [Open](ISSUES.md#cs-math-sets) |
+| Partial orders & lattices | Yes | — | Divisibility and Hasse diagrams | 3 | [Open](ISSUES.md#cs-math-orders) |
+| Monoids & groups | Yes | — | — | 3 | [Open](ISSUES.md#cs-math-groups) |
+| Connectivity, matching & colouring | Yes | Graphs/counting | — | 3 | [Open](ISSUES.md#cs-math-graph-theory) |
+| Combinatorial counting | Yes | Graphs/counting | Combinations and Pascal triangle | 3 | — |
+| Recurrences & generating functions | Yes | — | Recurrence expansion | 3 | [Open](ISSUES.md#cs-math-recurrences) |
+| Matrices, determinants & linear systems | Yes | — | Gaussian elimination | 3 | [Open](ISSUES.md#cs-math-matrices) |
+| Eigenvalues, eigenvectors & LU decomposition | Yes | — | Symmetric eigenvectors | 3 | [Open](ISSUES.md#cs-math-eigen) |
+| Limits, continuity & differentiation | Yes | — | Secant to tangent | 3 | [Open](ISSUES.md#cs-math-limits) |
+| Maxima & minima | Yes | — | Single-variable optimization | 3 | [Open](ISSUES.md#cs-math-extrema) |
+| Mean value theorem & integration | Yes | — | — | 3 | [Open](ISSUES.md#cs-math-mvt) |
+| Conditional probability & Bayes theorem | Yes | Probability | Bayes theorem | 3 | — |
+| Random variables & core distributions | Yes | — | Binomial mass and cumulative probability, Continuous density and interval area | 3 | [Open](ISSUES.md#cs-math-rv) |
+| Mean, median, mode & standard deviation | Yes | — | Descriptive statistics | 3 | [Open](ISSUES.md#cs-math-stats) |
 
 ## Digital Logic (cs-dl)
 
@@ -36,11 +36,11 @@ Subject diagram — Circuit design flow
 
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
-| Boolean algebra & algebraic reduction | Yes | Boolean expression | Logic gates | 2 | — |
-| Karnaugh maps & tabular minimization | Yes | K-map | 3-variable Karnaugh map | 1 | — |
-| Combinational circuit design | Yes | Gate circuit | Ripple-carry full adder | 9 | — |
-| Sequential circuit design | Yes | — | D flip-flop edge capture | 2 | [Open](ISSUES.md#cs-dl-seq) |
-| Fixed/floating-point representation & arithmetic | Yes | — | Two’s complement encoding | 11 | [Open](ISSUES.md#cs-dl-numbers) |
+| Boolean algebra & algebraic reduction | Yes | Boolean expression | Logic gates | 3 | — |
+| Karnaugh maps & tabular minimization | Yes | K-map | 3-variable Karnaugh map | 3 | — |
+| Combinational circuit design | Yes | Gate circuit | Ripple-carry full adder | 4 | — |
+| Sequential circuit design | Yes | — | D flip-flop edge capture | 4 | [Open](ISSUES.md#cs-dl-seq) |
+| Fixed/floating-point representation & arithmetic | Yes | — | Two’s complement encoding | 5 | [Open](ISSUES.md#cs-dl-numbers) |
 
 ## Computer Organization & Architecture (cs-coa)
 
@@ -62,15 +62,15 @@ Subject diagram — Structure selection
 
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
-| C programming | Yes | — | Array address calculation | 2 | [Open](ISSUES.md#cs-ds-c) |
-| Recursion | Yes | — | Recursion stack | 1 | [Open](ISSUES.md#cs-ds-recursion) |
-| Arrays | Yes | Array | Array address calculation | 8 | — |
-| Stacks & queues | Yes | Stack/queue | Stack & queue | 2 | — |
-| Linked lists | Yes | Linked list | Singly linked list operations | 1 | — |
-| Tree fundamentals | Yes | Tree | BST insertion & traversals | 8 | — |
-| Binary search trees | Yes | — | BST insertion & traversals | 1 | [Open](ISSUES.md#cs-ds-bst) |
-| Binary heaps | Yes | Heap | Max-heap insertion | 1 | — |
-| Graph data structures | Yes | Graph | Graph · matrix & list | 1 | — |
+| C programming | Yes | — | Array address calculation | 5 | [Open](ISSUES.md#cs-ds-c) |
+| Recursion | Yes | — | Recursion stack | 3 | [Open](ISSUES.md#cs-ds-recursion) |
+| Arrays | Yes | Array | Array address calculation | 3 | — |
+| Stacks & queues | Yes | Stack/queue | Stack & queue | 3 | — |
+| Linked lists | Yes | Linked list | Singly linked list operations | 3 | — |
+| Tree fundamentals | Yes | Tree | BST insertion & traversals | 3 | — |
+| Binary search trees | Yes | — | BST insertion & traversals | 3 | [Open](ISSUES.md#cs-ds-bst) |
+| Binary heaps | Yes | Heap | Max-heap insertion | 3 | — |
+| Graph data structures | Yes | Graph | Graph · matrix & list | 3 | — |
 
 ## Algorithms (cs-alg)
 
@@ -121,14 +121,14 @@ Subject diagram — Virtual translation
 
 | Topic | Note | Diagram node | Visual Lab | Questions | Draft |
 | --- | --- | --- | --- | ---: | --- |
-| System calls | Yes | — | — | 2 | [Open](ISSUES.md#cs-os-syscall) |
-| Processes, threads & IPC | Yes | — | — | 2 | [Open](ISSUES.md#cs-os-process) |
-| Concurrency & synchronization | Yes | — | — | 1 | [Open](ISSUES.md#cs-os-sync) |
-| Deadlock | Yes | — | Banker’s safety check | 1 | [Open](ISSUES.md#cs-os-deadlock) |
-| CPU scheduling | Yes | — | CPU scheduling | 8 | [Open](ISSUES.md#cs-os-cpu) |
-| I/O scheduling | Yes | — | Disk head scheduling | 1 | [Open](ISSUES.md#cs-os-io-scheduling) |
-| Memory management & virtual memory | Yes | Page table | Page replacement | 10 | — |
-| File systems | Yes | — | — | 1 | [Open](ISSUES.md#cs-os-files) |
+| System calls | Yes | — | — | 3 | [Open](ISSUES.md#cs-os-syscall) |
+| Processes, threads & IPC | Yes | — | — | 4 | [Open](ISSUES.md#cs-os-process) |
+| Concurrency & synchronization | Yes | — | — | 3 | [Open](ISSUES.md#cs-os-sync) |
+| Deadlock | Yes | — | Banker’s safety check | 3 | [Open](ISSUES.md#cs-os-deadlock) |
+| CPU scheduling | Yes | — | CPU scheduling | 5 | [Open](ISSUES.md#cs-os-cpu) |
+| I/O scheduling | Yes | — | Disk head scheduling | 3 | [Open](ISSUES.md#cs-os-io-scheduling) |
+| Memory management & virtual memory | Yes | Page table | Page replacement | 5 | — |
+| File systems | Yes | — | — | 3 | [Open](ISSUES.md#cs-os-files) |
 
 ## Databases (cs-db)
 

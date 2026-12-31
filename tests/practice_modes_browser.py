@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     assert a["id"]==q["id"] and a["status"]=="skipped" and a["correct"] is None and a["points"]==0 and a["answer"] is None
     assert page.evaluate("GD.state.mistakes.length")==mistakes
     expect(page.locator('.as-decision-report')).to_contain_text("1 skipped")
-    count=page.evaluate("QUESTIONS.filter(q=>q.type==='MCQ').length")
+    count=page.evaluate("QUESTIONS.filter(q=>q.type==='MCQ' && !q.retired).length")
     page.locator('[data-filter="status"]').select_option('Unattempted')
     assert int(page.locator('.as-count-badge').inner_text().split()[0])==count # skipped does not reduce unattempted count
     page.locator('#as-confidence').select_option('Not sure')

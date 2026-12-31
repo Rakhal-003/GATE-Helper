@@ -4,14 +4,14 @@ The current milestone is 12 distinct prompt templates in every subject. The long
 
 | Subject | v4 templates | Now | Variants | Items | To reach 40 |
 |---|---:|---:|---:|---:|---:|
-| cs-math | 19 | 25 | 12 | 37 | 15 |
-| cs-dl | 6 | 12 | 13 | 25 | 28 |
+| cs-math | 39 | 45 | 0 | 45 | 0 |
+| cs-dl | 14 | 19 | 0 | 19 | 21 |
 | cs-coa | 8 | 14 | 12 | 26 | 26 |
-| cs-ds | 6 | 12 | 13 | 25 | 28 |
+| cs-ds | 23 | 29 | 0 | 29 | 11 |
 | cs-alg | 8 | 14 | 12 | 26 | 26 |
 | cs-toc | 9 | 15 | 12 | 27 | 25 |
 | cs-compiler | 9 | 15 | 12 | 27 | 25 |
-| cs-os | 8 | 14 | 12 | 26 | 26 |
+| cs-os | 23 | 29 | 0 | 29 | 11 |
 | cs-db | 8 | 14 | 12 | 26 | 26 |
 | cs-cn | 8 | 14 | 12 | 26 | 26 |
 | da-prob | 12 | 18 | 12 | 30 | 22 |
@@ -35,38 +35,38 @@ Solve without consulting the stored answer. Compare the result and any tolerance
 | cs-math-004 | ☐ | ☐ | ☐ | Pending |
 | cs-math-005 | ☐ | ☐ | ☐ | Pending |
 | cs-math-006 | ☐ | ☐ | ☐ | Pending |
-| cs-math-007 | ☐ | ☐ | ☐ | Pending |
-| cs-math-008 | ☐ | ☐ | ☐ | Pending |
-| cs-math-009 | ☐ | ☐ | ☐ | Pending |
-| cs-math-010 | ☐ | ☐ | ☐ | Pending |
-| cs-math-011 | ☐ | ☐ | ☐ | Pending |
-| cs-math-012 | ☐ | ☐ | ☐ | Pending |
-| cs-math-013 | ☐ | ☐ | ☐ | Pending |
+| cs-math-007 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-math-008 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-math-009 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-math-010 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-math-011 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-math-012 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-math-013 | ☐ | ☐ | ☐ | Archived · pending |
 | cs-math-014 | ☐ | ☐ | ☐ | Pending |
-| cs-math-015 | ☐ | ☐ | ☐ | Pending |
-| cs-math-016 | ☐ | ☐ | ☐ | Pending |
-| cs-math-017 | ☐ | ☐ | ☐ | Pending |
-| cs-math-018 | ☐ | ☐ | ☐ | Pending |
-| cs-math-019 | ☐ | ☐ | ☐ | Pending |
+| cs-math-015 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-math-016 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-math-017 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-math-018 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-math-019 | ☐ | ☐ | ☐ | Archived · pending |
 | cs-dl-001 | ☐ | ☐ | ☐ | Pending |
 | cs-dl-002 | ☐ | ☐ | ☐ | Pending |
 | cs-dl-003 | ☐ | ☐ | ☐ | Pending |
 | cs-dl-004 | ☐ | ☐ | ☐ | Pending |
 | cs-dl-005 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-006 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-007 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-008 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-009 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-010 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-011 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-012 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-013 | ☐ | ☐ | ☐ | Pending |
+| cs-dl-006 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-dl-007 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-dl-008 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-dl-009 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-dl-010 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-dl-011 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-dl-012 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-dl-013 | ☐ | ☐ | ☐ | Archived · pending |
 | cs-dl-014 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-015 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-016 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-017 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-018 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-019 | ☐ | ☐ | ☐ | Pending |
+| cs-dl-015 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-dl-016 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-dl-017 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-dl-018 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-dl-019 | ☐ | ☐ | ☐ | Archived · pending |
 | cs-coa-001 | ☐ | ☐ | ☐ | Pending |
 | cs-coa-002 | ☐ | ☐ | ☐ | Pending |
 | cs-coa-003 | ☐ | ☐ | ☐ | Pending |
@@ -90,20 +90,20 @@ Solve without consulting the stored answer. Compare the result and any tolerance
 | cs-ds-003 | ☐ | ☐ | ☐ | Pending |
 | cs-ds-004 | ☐ | ☐ | ☐ | Pending |
 | cs-ds-005 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-006 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-007 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-008 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-009 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-010 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-011 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-012 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-006 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-ds-007 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-ds-008 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-ds-009 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-ds-010 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-ds-011 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-ds-012 | ☐ | ☐ | ☐ | Archived · pending |
 | cs-ds-013 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-014 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-015 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-016 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-017 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-018 | ☐ | ☐ | ☐ | Pending |
-| cs-ds-019 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-014 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-ds-015 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-ds-016 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-ds-017 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-ds-018 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-ds-019 | ☐ | ☐ | ☐ | Archived · pending |
 | cs-alg-001 | ☐ | ☐ | ☐ | Pending |
 | cs-alg-002 | ☐ | ☐ | ☐ | Pending |
 | cs-alg-003 | ☐ | ☐ | ☐ | Pending |
@@ -165,19 +165,19 @@ Solve without consulting the stored answer. Compare the result and any tolerance
 | cs-os-003 | ☐ | ☐ | ☐ | Pending |
 | cs-os-004 | ☐ | ☐ | ☐ | Pending |
 | cs-os-005 | ☐ | ☐ | ☐ | Pending |
-| cs-os-006 | ☐ | ☐ | ☐ | Pending |
-| cs-os-007 | ☐ | ☐ | ☐ | Pending |
-| cs-os-008 | ☐ | ☐ | ☐ | Pending |
-| cs-os-009 | ☐ | ☐ | ☐ | Pending |
-| cs-os-010 | ☐ | ☐ | ☐ | Pending |
-| cs-os-011 | ☐ | ☐ | ☐ | Pending |
-| cs-os-012 | ☐ | ☐ | ☐ | Pending |
+| cs-os-006 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-os-007 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-os-008 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-os-009 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-os-010 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-os-011 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-os-012 | ☐ | ☐ | ☐ | Archived · pending |
 | cs-os-013 | ☐ | ☐ | ☐ | Pending |
-| cs-os-014 | ☐ | ☐ | ☐ | Pending |
-| cs-os-015 | ☐ | ☐ | ☐ | Pending |
-| cs-os-016 | ☐ | ☐ | ☐ | Pending |
-| cs-os-017 | ☐ | ☐ | ☐ | Pending |
-| cs-os-018 | ☐ | ☐ | ☐ | Pending |
+| cs-os-014 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-os-015 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-os-016 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-os-017 | ☐ | ☐ | ☐ | Archived · pending |
+| cs-os-018 | ☐ | ☐ | ☐ | Archived · pending |
 | cs-db-001 | ☐ | ☐ | ☐ | Pending |
 | cs-db-002 | ☐ | ☐ | ☐ | Pending |
 | cs-db-003 | ☐ | ☐ | ☐ | Pending |
@@ -374,7 +374,7 @@ Solve without consulting the stored answer. Compare the result and any tolerance
 | cs-math-concept-06 | ☐ | ☐ | ☐ | Pending |
 | cs-dl-concept-01 | ☐ | ☐ | ☐ | Pending |
 | cs-dl-concept-02 | ☐ | ☐ | ☐ | Pending |
-| cs-dl-concept-03 | ☐ | ☐ | ☐ | Pending |
+| cs-dl-concept-03 | ☐ | ☐ | ☐ | Archived · pending |
 | cs-dl-concept-04 | ☐ | ☐ | ☐ | Pending |
 | cs-dl-concept-05 | ☐ | ☐ | ☐ | Pending |
 | cs-dl-concept-06 | ☐ | ☐ | ☐ | Pending |
@@ -494,7 +494,7 @@ Solve without consulting the stored answer. Compare the result and any tolerance
 | cs-toc-gap-02 | ☐ | ☐ | ☐ | Pending |
 | cs-compiler-gap-01 | ☐ | ☐ | ☐ | Pending |
 | cs-compiler-gap-02 | ☐ | ☐ | ☐ | Pending |
-| cs-os-gap-01 | ☐ | ☐ | ☐ | Pending |
+| cs-os-gap-01 | ☐ | ☐ | ☐ | Archived · pending |
 | cs-os-gap-02 | ☐ | ☐ | ☐ | Pending |
 | cs-db-gap-01 | ☐ | ☐ | ☐ | Pending |
 | cs-db-gap-02 | ☐ | ☐ | ☐ | Pending |
@@ -561,3 +561,64 @@ Solve without consulting the stored answer. Compare the result and any tolerance
 | ga-reasoned-18 | ☐ | ☐ | ☐ | Pending |
 | ga-reasoned-19 | ☐ | ☐ | ☐ | Pending |
 | ga-reasoned-20 | ☐ | ☐ | ☐ | Pending |
+| cs-dl-quality-01 | ☐ | ☐ | ☐ | Pending |
+| cs-dl-quality-02 | ☐ | ☐ | ☐ | Pending |
+| cs-dl-quality-03 | ☐ | ☐ | ☐ | Pending |
+| cs-dl-quality-04 | ☐ | ☐ | ☐ | Pending |
+| cs-dl-quality-05 | ☐ | ☐ | ☐ | Pending |
+| cs-dl-quality-06 | ☐ | ☐ | ☐ | Pending |
+| cs-dl-quality-07 | ☐ | ☐ | ☐ | Pending |
+| cs-dl-quality-08 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-01 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-02 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-03 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-04 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-05 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-06 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-07 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-08 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-09 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-10 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-11 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-12 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-13 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-14 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-15 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-16 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-17 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-18 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-19 | ☐ | ☐ | ☐ | Pending |
+| cs-math-quality-20 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-01 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-02 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-03 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-04 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-05 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-06 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-07 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-08 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-09 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-10 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-11 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-12 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-13 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-14 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-15 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-16 | ☐ | ☐ | ☐ | Pending |
+| cs-ds-quality-17 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-01 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-02 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-03 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-04 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-05 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-06 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-07 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-08 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-09 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-10 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-11 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-12 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-13 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-14 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-15 | ☐ | ☐ | ☐ | Pending |
+| cs-os-quality-16 | ☐ | ☐ | ☐ | Pending |
